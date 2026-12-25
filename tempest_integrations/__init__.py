@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     from tempest_integrations import subscriptions as subscriptions
     from tempest_integrations import testing as testing
 
-__version__: str = "0.1.0"
+__version__: str = "0.1.1"
 """Version of the installed distribution, kept equal to ``pyproject.toml``."""
 
 __all__: list[str] = [
