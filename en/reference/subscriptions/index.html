@@ -1,0 +1,5179 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="API reference of tempest_integrations.subscriptions, generated from the docstrings.">
+      
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/subscriptions/">
+      
+      
+        <link rel="prev" href="../storage/">
+      
+      
+        <link rel="next" href="../testing/">
+      
+      
+        
+          <link rel="alternate" href="../../../reference/subscriptions/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>tempest_integrations.subscriptions - tempest-integrations</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tempest_integrationssubscriptions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="tempest-integrations" class="md-header__button md-logo" aria-label="tempest-integrations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-integrations
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              tempest_integrations.subscriptions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../reference/subscriptions/" hreflang="pt" class="md-select__link">
+              Português (BR)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-integrations" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-integrations
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="tempest-integrations" class="md-nav__button md-logo" aria-label="tempest-integrations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-integrations
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-integrations" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-integrations
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/apify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/google-drive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/linkedin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LinkedIn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/mercado-pago/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mercado Pago
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/openpix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenPix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/pix-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pix with several providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/places/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/revenuecat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RevenueCat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/stripe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stripe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing with fakes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/zap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    zap (WhatsApp)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../from-sdk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming from tempest-fastapi-sdk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.messaging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../payment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.payment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../places/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scraping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.scraping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.subscriptions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.subscriptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.REVENUECAT_API_BASE_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REVENUECAT_API_BASE_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RevenueCatClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient.get_subscriber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_subscriber
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.revenuecat_http_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        revenuecat_http_client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatevents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatEventTypeEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEventTypeEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatPeriodTypeEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatPeriodTypeEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatEnvironmentEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEnvironmentEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatStoreEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatStoreEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatReasonEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatReasonEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatschemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatExperiment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatWebhook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEntitlement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatSubscription
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatSubscriber
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatCustomerInfo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatsnapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionStatusEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SubscriptionStatusEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SubscriptionSnapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.normalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalize
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatwebhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.webhooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_AUTHORIZATION_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REVENUECAT_AUTHORIZATION_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_SIGNATURE_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REVENUECAT_SIGNATURE_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.DEFAULT_SIGNATURE_TOLERANCE_SECONDS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_SIGNATURE_TOLERANCE_SECONDS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.verify_authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify_authorization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.parse_signature_header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_signature_header
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.sign_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sign_payload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.verify_signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify_signature
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.parse_webhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_webhook
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.REVENUECAT_API_BASE_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REVENUECAT_API_BASE_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RevenueCatClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient.get_subscriber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_subscriber
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.client.revenuecat_http_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        revenuecat_http_client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatevents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatEventTypeEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEventTypeEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatPeriodTypeEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatPeriodTypeEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatEnvironmentEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEnvironmentEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatStoreEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatStoreEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatReasonEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatReasonEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatschemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatExperiment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatWebhook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatEntitlement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatSubscription
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatSubscriber
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RevenueCatCustomerInfo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatsnapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionStatusEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SubscriptionStatusEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SubscriptionSnapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.normalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalize
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssubscriptionsrevenuecatwebhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.subscriptions.revenuecat.webhooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_AUTHORIZATION_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REVENUECAT_AUTHORIZATION_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_SIGNATURE_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REVENUECAT_SIGNATURE_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.DEFAULT_SIGNATURE_TOLERANCE_SECONDS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEFAULT_SIGNATURE_TOLERANCE_SECONDS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.verify_authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify_authorization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.parse_signature_header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_signature_header
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.sign_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sign_payload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.verify_signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify_signature
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.webhooks.parse_webhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_webhook
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tempest_integrationssubscriptions">tempest_integrations.subscriptions<a class="headerlink" href="#tempest_integrationssubscriptions" title="Permanent link">&para;</a></h1>
+<p>Generated from the docstrings. Back to the <a href="../">reference index</a>.</p>
+<h2 id="tempest_integrationssubscriptionsrevenuecatclient"><code>tempest_integrations.subscriptions.revenuecat.client</code><a class="headerlink" href="#tempest_integrationssubscriptionsrevenuecatclient" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>A minimal RevenueCat REST v1 client, for reconciliation.</p>
+<p>The webhooks page recommends "calling the <code>GET /subscribers</code> REST API
+endpoint after receiving any webhook", so the customer's state always comes
+in one format (https://www.revenuecat.com/docs/integrations/webhooks). That
+is the one call this client makes.</p>
+<p>From the v1 reference (https://www.revenuecat.com/docs/api-v1):</p>
+<ul>
+<li>base URL <code>https://api.revenuecat.com/v1</code>;</li>
+<li><code>Authorization: Bearer &lt;api key&gt;</code>; <code>subscriber_attributes</code> comes back
+  "only ... with a secret API key" — and a secret key belongs on the server,
+  never in the app;</li>
+<li>URL parameters such as <code>app_user_id</code> must be URL-encoded. App User IDs
+  carry characters like <code>$</code> and <code>:</code> (<code>$RCAnonymousID:...</code>), so this
+  client encodes every character outside the unreserved set.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">The endpoint is <em>Get or Create</em></p>
+<p>The Customers reference names it "Get or Create Customer": an
+<code>app_user_id</code> RevenueCat has never seen is <strong>created</strong> and answered
+with <code>201</code>. Reconcile only ids that came from a webhook or from your own
+users table; a typo here makes a customer.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.client.REVENUECAT_API_BASE_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">REVENUECAT_API_BASE_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.subscriptions.revenuecat.client.REVENUECAT_API_BASE_URL" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">REVENUECAT_API_BASE_URL</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"https://api.revenuecat.com/v1"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Base URL of the REST API v1, from https://www.revenuecat.com/docs/api-v1.</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatClient</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The RevenueCat calls a subscription backend needs from the server.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>client = RevenueCatClient(revenuecat_http_client("sk_..."))
+info = await client.get_subscriber("user-1456")
+info.subscriber.entitlements.keys()</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient.get_subscriber" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_subscriber</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.subscriptions.revenuecat.client.RevenueCatClient.get_subscriber" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_subscriber</span><span class="p">(</span><span class="n">app_user_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RevenueCatCustomerInfo</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a customer's current info (<code>GET /subscribers/{app_user_id}</code>).</p>
+<p>Does not send <code>X-Platform</code>: the reference says not to set it "if
+you are calling the getter for informational purposes or using a
+secret API key", because it updates the customer's <code>last_seen</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>app_user_id</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The App User ID (any of the subscriber's
+aliases works).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>RevenueCatCustomerInfo</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="RevenueCatCustomerInfo (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo">RevenueCatCustomerInfo</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The customer info. A <code>201</code> (customer</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="RevenueCatCustomerInfo (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo">RevenueCatCustomerInfo</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>just created — see the module warning) parses the same way.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>app_user_id</code> is empty, <code>.</code> or <code>..</code> — the
+path would collapse to <code>/subscribers/</code>, or the HTTP client
+would resolve the dot segment and send the request to
+another endpoint with the secret key.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="httpx.HTTPStatusError">HTTPStatusError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>For any non-2xx answer (<code>401</code> for a bad
+key, <code>400</code> for a malformed id).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.client.revenuecat_http_client" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">revenuecat_http_client</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.client.revenuecat_http_client" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">revenuecat_http_client</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">REVENUECAT_API_BASE_URL</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">retry_policy</span><span class="p">:</span> <span class="n">RetryPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">transport</span><span class="p">:</span> <span class="n">AsyncBaseTransport</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HTTPClient</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the :class:<code>~tempest_common.http.HTTPClient</code> RevenueCat expects.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>api_key</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A <strong>secret</strong> API key (<code>sk_...</code>) from the dashboard.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>base_url</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>API host; override only for a proxy or a recorded
+fixture server.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="REVENUECAT_API_BASE_URL
+
+
+  
+      module-attribute
+   (tempest_integrations.subscriptions.revenuecat.client.REVENUECAT_API_BASE_URL)" href="#tempest_integrations.subscriptions.revenuecat.client.REVENUECAT_API_BASE_URL">REVENUECAT_API_BASE_URL</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>timeout</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-request timeout, seconds.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>retry_policy</code>
+            </td>
+            <td>
+                  <code><span title="tempest_common.http.RetryPolicy">RetryPolicy</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Retry behaviour; <code>None</code> keeps
+<code>HTTPClient</code>'s default. The only call is a read, so retrying
+is safe.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>transport</code>
+            </td>
+            <td>
+                  <code><span title="httpx.AsyncBaseTransport">AsyncBaseTransport</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Transport override —
+<code>httpx.MockTransport</code> in tests.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>HTTPClient</code></td>            <td>
+                  <code><span title="tempest_common.http.HTTPClient">HTTPClient</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A client with <code>Authorization: Bearer &lt;key&gt;</code> and JSON</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><span title="tempest_common.http.HTTPClient">HTTPClient</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>accept headers set.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_integrationssubscriptionsrevenuecatevents"><code>tempest_integrations.subscriptions.revenuecat.events</code><a class="headerlink" href="#tempest_integrationssubscriptionsrevenuecatevents" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>The closed vocabularies of a RevenueCat webhook, as enums.</p>
+<p>Every value here is copied from RevenueCat's "Event Types and Fields" page,
+vendored byte for byte in <code>vendor/revenuecat-webhook-event-types.md</code>
+(source: https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields).
+<code>tests/integrations/subscriptions/revenuecat/test_vendored_docs.py</code> parses
+that file and fails when a value here is missing from it or the page lists
+one this module does not have — so a refresh of the vendored page that adds
+an event type is a failing test, not a silent gap.</p>
+<p>The page also says, under "Future Proofing" on
+https://www.revenuecat.com/docs/integrations/webhooks, that new fields and
+event types may be added "without changing the API version". That is why the
+webhook models keep these fields as <code>str</code> and the enums are for comparing:
+a :class:<code>~tempest_common.enums.BaseStrEnum</code> member compares equal to
+its string value, and a value this release does not know still parses.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.events.RevenueCatEventTypeEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatEventTypeEnum</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatEventTypeEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p>Every <code>event.type</code> the RevenueCat documentation lists.</p>
+<p>Grouped as the documentation groups them. <code>SUBSCRIBER_ALIAS</code> is marked
+deprecated there ("New projects don't receive this webhook") and stays
+here because older projects still do.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.events.RevenueCatPeriodTypeEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatPeriodTypeEnum</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatPeriodTypeEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p><code>period_type</code> of a subscription lifecycle event.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.events.RevenueCatEnvironmentEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatEnvironmentEnum</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatEnvironmentEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p><code>environment</code> — decided by the store transaction, not by RevenueCat.</p>
+<p>The webhooks page says RevenueCat "itself does not have sandbox and
+production environments", so the same customer can carry both.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.events.RevenueCatStoreEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatStoreEnum</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatStoreEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p><code>store</code> the purchase belongs to.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.events.RevenueCatReasonEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatReasonEnum</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.events.RevenueCatReasonEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p>Reason of a <code>CANCELLATION</code> or of an <code>EXPIRATION</code>.</p>
+<p>One vocabulary for both fields, as the documentation's "Cancellation and
+Expiration Reasons" table has it. <code>SUBSCRIPTION_PAUSED</code> appears only on
+<code>EXPIRATION</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_integrationssubscriptionsrevenuecatschemas"><code>tempest_integrations.subscriptions.revenuecat.schemas</code><a class="headerlink" href="#tempest_integrationssubscriptionsrevenuecatschemas" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Models for the RevenueCat webhook body and the v1 customer info.</p>
+<p>Hand-written, and <strong>thin on purpose</strong>. Two reasons, both measured:</p>
+<ul>
+<li>The webhook page describes the body in prose tables, not in a schema, and
+  says to "parse defensively: treat <strong>Sometimes</strong> fields as optional keys,
+  and don't assume <strong>Always</strong> fields are non-null"
+  (https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields).
+  So every field here is optional except <code>id</code> and <code>type</code>: the id is
+  what a service deduplicates on.</li>
+<li>The OpenAPI document the v1 reference links to
+  (https://www.revenuecat.com/docs/redocusaurus/openapi-v1.yaml) was
+  downloaded on 2026-10-15 and declares <code>paths: {}</code> — 4157 bytes, no
+  operation and no schema to generate from. The customer info model below is
+  copied from the "Customer Info Model" page instead
+  (https://www.revenuecat.com/docs/api-v1/customer-info-model).</li>
+</ul>
+<p>Every model sets <code>extra="allow"</code>: RevenueCat "may add new fields ... without
+changing the API version" (https://www.revenuecat.com/docs/integrations/webhooks),
+and a partial model that dropped them would lose the half this package does
+not name.</p>
+<p><strong><code>subscriber_attributes</code> is excluded from <code>model_dump()</code>.</strong> It is the
+map where an app puts <code>$email</code>, <code>$phoneNumber</code> and whatever else it
+attached to the customer (the sample <code>INITIAL_PURCHASE</code> carries an
+<code>$email</code>). It is still readable as an attribute, but a payload built with
+<code>model_dump()</code> — which is what <code>tempest-fastapi-sdk</code>'s
+<code>make_revenuecat_webhook_router</code> stores — leaves it out unless you put it
+back on purpose.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatExperiment</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>One entry of an event's <code>experiments</code> array.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment.experiment_id">experiment_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID of the experiment.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment.experiment_variant">experiment_variant</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Variant the subscriber was in.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment.enrolled_at_ms">enrolled_at_ms</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Enrollment time, epoch milliseconds.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatEvent</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>The <code>event</code> object of a RevenueCat webhook (format <code>1.0</code>).</p>
+<p>Field names and meanings come from the documentation's field tables. Only
+the fields that drive a decision are named; the rest (<code>price</code>,
+<code>tax_percentage</code>, <code>adjustments</code>, ...) stay readable through
+<code>model_extra</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.id">id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Unique id of the event. "Retries reuse the same <code>id</code>" —
+this is the inbox's idempotency key.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.type">type</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The event type, as delivered. Compare with
+:class:<code>~tempest_integrations.subscriptions.revenuecat.RevenueCatEventTypeEnum</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.event_timestamp_ms">event_timestamp_ms</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the event was generated.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.app_id">app_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dashboard app the event belongs to.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.app_user_id">app_user_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Last seen App User ID.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.original_app_user_id">original_app_user_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First App User ID used.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.aliases">aliases</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every App User ID the subscriber used. The
+documentation says to search both this and
+<code>original_app_user_id</code> when looking a user up.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.product_id">product_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Product of the subscription.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.new_product_id">new_product_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Product switched to, on some
+<code>PRODUCT_CHANGE</code> events.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.entitlement_ids">entitlement_ids</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Entitlements of the product. <code>null</code> in
+the payload becomes <code>[]</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.period_type">period_type</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>TRIAL</code>, <code>INTRO</code>, <code>NORMAL</code>, ...</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.purchased_at_ms">purchased_at_ms</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Purchase time, epoch milliseconds.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.expiration_at_ms">expiration_at_ms</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>End of the period; <code>None</code> for
+lifetime and non-subscription purchases.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.grace_period_expiration_at_ms">grace_period_expiration_at_ms</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Only on
+<code>BILLING_ISSUE</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.auto_resume_at_ms">auto_resume_at_ms</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Only on <code>SUBSCRIPTION_PAUSED</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.environment">environment</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>SANDBOX</code> or <code>PRODUCTION</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.store">store</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Store of the purchase.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.transaction_id">transaction_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Store transaction id.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.original_transaction_id">original_transaction_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First transaction of the
+subscription.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.cancel_reason">cancel_reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Only on <code>CANCELLATION</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.expiration_reason">expiration_reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Only on <code>EXPIRATION</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.is_trial_conversion">is_trial_conversion</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Only on <code>RENEWAL</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.experiments">experiments</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="RevenueCatExperiment (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatExperiment">RevenueCatExperiment</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Experiments the subscriber
+was enrolled in.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.transferred_from">transferred_from</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On <code>TRANSFER</code>, the App User IDs the
+transactions and entitlements were <strong>taken from</strong>. A
+<code>TRANSFER</code> carries no <code>app_user_id</code>, so this is the only
+place that names the account that lost access.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.transferred_to">transferred_to</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On <code>TRANSFER</code>, the App User IDs that
+received them.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent.subscriber_attributes">subscriber_attributes</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Customer attributes. Excluded
+from <code>model_dump()</code>; see the module docstring.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatWebhook</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>The whole body RevenueCat POSTs: <code>api_version</code> plus <code>event</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook.api_version">api_version</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Version of the webhook format (<code>"1.0"</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook.event">event</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RevenueCatEvent (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent">RevenueCatEvent</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The event.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatEntitlement</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>One entry of <code>subscriber.entitlements</code> (keyed by entitlement id).</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement.expires_date">expires_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When access ends; <code>None</code> for
+lifetime.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement.grace_period_expires_date">grace_period_expires_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>End of the grace period.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement.product_identifier">product_identifier</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Product granting the entitlement.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement.purchase_date">purchase_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Latest purchase date.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatSubscription</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>One entry of <code>subscriber.subscriptions</code> (keyed by product id).</p>
+<p><code>store_transaction_id</code> is typed <code>str | int</code> because the
+documentation's own sample carries both shapes (a <code>GPA.…</code> string and
+<code>1000000652379790</code> as a number).</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.expires_date">expires_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>End of the current period.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.purchase_date">purchase_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Start of the current period.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.original_purchase_date">original_purchase_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First purchase.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.period_type">period_type</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>normal</code>, <code>trial</code>, <code>intro</code>
+(lowercase in this API, unlike the webhook).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.store">store</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>app_store</code>, <code>play_store</code>, ... (lowercase).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.is_sandbox">is_sandbox</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the purchase is a sandbox one.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.unsubscribe_detected_at">unsubscribe_detected_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When auto-renew was
+turned off.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.billing_issues_detected_at">billing_issues_detected_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a charge failed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.grace_period_expires_date">grace_period_expires_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>End of the grace period.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.refunded_at">refunded_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When it was refunded.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.auto_resume_date">auto_resume_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a paused subscription
+resumes.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.ownership_type">ownership_type</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>PURCHASED</code> or <code>FAMILY_SHARED</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription.store_transaction_id">store_transaction_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | <span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The store's transaction id.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatSubscriber</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p><code>subscriber</code> of the v1 customer info.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.original_app_user_id">original_app_user_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>App User ID the customer was first
+known by.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.first_seen">first_seen</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When RevenueCat first saw the customer.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.last_seen">last_seen</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When RevenueCat last saw the customer.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.management_url">management_url</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Where the customer manages the active
+subscription; <code>None</code> when there is none.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.entitlements">entitlements</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <a class="autorefs autorefs-internal" title="RevenueCatEntitlement (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEntitlement">RevenueCatEntitlement</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every entitlement,
+expired ones included.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.subscriptions">subscriptions</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <a class="autorefs autorefs-internal" title="RevenueCatSubscription (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscription">RevenueCatSubscription</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Subscriptions by
+product id.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.non_subscriptions">non_subscriptions</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One-off
+purchases by product id.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber.subscriber_attributes">subscriber_attributes</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Only sent to a secret key.
+Excluded from <code>model_dump()</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RevenueCatCustomerInfo</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>Body of <code>GET /v1/subscribers/{app_user_id}</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo.request_date">request_date</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When RevenueCat answered.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo.request_date_ms">request_date_ms</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The same, epoch milliseconds.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo.subscriber">subscriber</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RevenueCatSubscriber (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatSubscriber">RevenueCatSubscriber</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The customer.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_integrationssubscriptionsrevenuecatsnapshot"><code>tempest_integrations.subscriptions.revenuecat.snapshot</code><a class="headerlink" href="#tempest_integrationssubscriptionsrevenuecatsnapshot" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Translate a RevenueCat event into one normalized subscription state.</p>
+<p>The service decides what a state <strong>means</strong> — which plan unlocks what, how
+long a grace period lasts in the product, what a refund takes away. What it
+should not have to re-derive from twenty-one event types is the state
+itself. :func:<code>normalize</code> does that one step, and nothing past it: it
+returns a :class:<code>SubscriptionSnapshot</code>, not an entitlement.</p>
+<p>Every mapping below cites the line of RevenueCat's "Event Types and Fields"
+page (https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields)
+that justifies it:</p>
+<ul>
+<li><code>SUBSCRIPTION_PAUSED</code> — "Don't revoke access on this event. Revoke access
+  only on <code>EXPIRATION</code> with expiration reason <code>SUBSCRIPTION_PAUSED</code>." So
+  it maps to :attr:<code>SubscriptionStatusEnum.PAUSE_SCHEDULED</code>, and the
+  <code>EXPIRATION</code> with that reason maps to <code>PAUSED</code>.</li>
+<li><code>BILLING_ISSUE</code> — "This doesn't mean the subscription has expired", and
+  "You can safely ignore this event if you listen for <code>CANCELLATION</code> with
+  <code>cancel_reason=BILLING_ERROR</code>". Both map to <code>BILLING_ISSUE</code>.</li>
+<li><code>CANCELLATION</code> with <code>CUSTOMER_SUPPORT</code> — the reasons table says the
+  customer received a refund. It maps to <code>REFUNDED</code>; any other reason maps
+  to <code>CANCELLED</code> (renewal turned off, the period runs to its end).</li>
+<li><code>PRODUCT_CHANGE</code> — "This doesn't mean the new subscription is in effect
+  immediately." It maps to <code>ACTIVE</code> with <code>new_product_id</code> set; the
+  subscription itself did not stop.</li>
+<li><code>TEMPORARY_ENTITLEMENT_GRANT</code> — a short-term grant (at most 24 hours)
+  during a store outage; expect an <code>INITIAL_PURCHASE</code> or an <code>EXPIRATION</code>
+  afterwards. It maps to <code>TEMPORARY_GRANT</code>.</li>
+<li>Events that do not change a subscription's state (<code>TEST</code>, <code>TRANSFER</code>,
+  <code>EXPERIMENT_ENROLLMENT</code>, <code>VIRTUAL_CURRENCY_TRANSACTION</code>,
+  <code>SUBSCRIBER_ALIAS</code>, <code>PURCHASE_REDEEMED</code>, <code>INVOICE_ISSUANCE</code>, the two
+  <code>PRICE_INCREASE_CONSENT_*</code>) map to <code>NO_CHANGE</code>. <code>TRANSFER</code> moves
+  purchases between App User IDs and carries no <code>app_user_id</code>: the
+  snapshot names both sides in <code>transferred_from</code> / <code>transferred_to</code>,
+  and the account in <code>transferred_from</code> lost its entitlements — a handler
+  keyed on <code>app_user_id</code> alone never revokes it. The webhooks page also
+  recommends re-reading the customer through <code>GET /subscribers</code> after any
+  webhook.</li>
+<li>A type this release does not know maps to <code>UNKNOWN</code> instead of raising:
+  RevenueCat documents that new event types may appear without an API
+  version change.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionStatusEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SubscriptionStatusEnum</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionStatusEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p>Normalized state of a subscription after one event.</p>
+<ul>
+<li><code>TRIAL</code> — active, in a free trial period.</li>
+<li><code>ACTIVE</code> — active and paid (or a one-off purchase).</li>
+<li><code>CANCELLED</code> — renewal turned off; access normally lasts until
+  <code>period_end</code>.</li>
+<li><code>BILLING_ISSUE</code> — a charge failed; not expired. <code>grace_period_end</code>
+  says how long the store keeps trying, when it has a grace period.</li>
+<li><code>PAUSE_SCHEDULED</code> — a Google Play pause starts at the end of the
+  period; access continues until then.</li>
+<li><code>PAUSED</code> — the pause started; access is gone until it resumes.</li>
+<li><code>EXPIRED</code> — access should be removed.</li>
+<li><code>REFUNDED</code> — the latest period was refunded.</li>
+<li><code>TEMPORARY_GRANT</code> — RevenueCat granted access for at most 24 hours
+  while it could not validate the purchase.</li>
+<li><code>NO_CHANGE</code> — a documented event that does not move the state.</li>
+<li><code>UNKNOWN</code> — an event type this release does not know.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SubscriptionSnapshot</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The subscription state one event leaves behind.</p>
+<p>A dataclass rather than a schema: it is a value the service reads and
+branches on, and keeping :attr:<code>status</code> an enum member (not a bare
+string) keeps <code>snapshot.status is SubscriptionStatusEnum.EXPIRED</code>
+true.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.status">status</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SubscriptionStatusEnum (tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionStatusEnum)" href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionStatusEnum">SubscriptionStatusEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The normalized state.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.event_id">event_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The event it came from.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.event_type">event_type</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The event type, as delivered.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.app_user_id">app_user_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Last seen App User ID.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.original_app_user_id">original_app_user_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First App User ID.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.aliases">aliases</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every App User ID of the subscriber.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.product_id">product_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Product of the subscription.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.new_product_id">new_product_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Product switched to, on a
+<code>PRODUCT_CHANGE</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.entitlement_ids">entitlement_ids</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Entitlements of the product.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.period_type">period_type</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>TRIAL</code>, <code>INTRO</code>, <code>NORMAL</code>, ...</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.store">store</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Store of the purchase.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.environment">environment</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>SANDBOX</code> or <code>PRODUCTION</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.purchased_at">purchased_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Start of the period, UTC.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.period_end">period_end</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>End of the period, UTC; <code>None</code> for a
+lifetime or one-off purchase.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.grace_period_end">grace_period_end</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>End of the grace period, UTC.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.reason">reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>cancel_reason</code> or <code>expiration_reason</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.event_at">event_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When RevenueCat generated the event, UTC.
+Order by this to discard a late delivery of an older event.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.transferred_from">transferred_from</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On <code>TRANSFER</code>, the App User
+IDs that lost the purchases (and their entitlements).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot.transferred_to">transferred_to</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On <code>TRANSFER</code>, the App User IDs
+that received them.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.snapshot.normalize" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">normalize</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.snapshot.normalize" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">normalize</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">RevenueCatEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SubscriptionSnapshot</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Reduce one RevenueCat event to a :class:<code>SubscriptionSnapshot</code>.</p>
+<p>Never raises on an event type: an unknown one gives
+:attr:<code>SubscriptionStatusEnum.UNKNOWN</code> with the identity fields filled,
+so the service can log it and move on.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>event</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RevenueCatEvent (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatEvent">RevenueCatEvent</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The parsed event.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>SubscriptionSnapshot</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="SubscriptionSnapshot
+
+
+  
+      dataclass
+   (tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot)" href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionSnapshot">SubscriptionSnapshot</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The state and the fields that go with it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_integrationssubscriptionsrevenuecatwebhooks"><code>tempest_integrations.subscriptions.revenuecat.webhooks</code><a class="headerlink" href="#tempest_integrationssubscriptionsrevenuecatwebhooks" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Authenticate a RevenueCat webhook and read its body.</p>
+<p>RevenueCat offers two ways for your server to know a delivery is theirs,
+both described on https://www.revenuecat.com/docs/integrations/webhooks:</p>
+<ul>
+<li><strong>An <code>Authorization</code> header value</strong> you type in the dashboard. RevenueCat
+  "will send this header in every request", and your server "should verify
+  the validity of the authorization header for every notification". It is a
+  shared secret, not a signature: it proves who sent the request, not that
+  the body is intact. :func:<code>verify_authorization</code> checks it.</li>
+<li><strong>HMAC signing</strong>, opt-in per integration: an
+  <code>X-RevenueCat-Webhook-Signature: t=&lt;unix_timestamp&gt;,v1=&lt;hmac_sha256_hex&gt;</code>
+  header, the HMAC computed over <code>"&lt;timestamp&gt;.&lt;raw_json_body&gt;"</code>. <code>t</code> is
+  recomputed on every attempt, retries included, so the documentation's
+  5-minute tolerance "only needs to cover clock skew and the latency of that
+  POST". :func:<code>verify_signature</code> checks it.</li>
+</ul>
+<p>With both configured in the dashboard, check both. Each function answers
+<code>False</code> when the secret it receives is empty, so an unset environment
+variable refuses every delivery instead of accepting all of them. The
+comparison is constant time.</p>
+<p>The same page says RevenueCat retries a non-<code>200</code> answer "up to 5 times"
+(after 5, 10, 20, 40 and 80 minutes), disconnects after 60 seconds, and
+recommends deferring processing until after the response. It also says the
+same event can arrive more than once and to "keep track of the event <code>id</code>".</p>
+<p>None of the RevenueCat behaviour above was measured against a live account:
+it is what the documentation states, at the URL cited.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_AUTHORIZATION_HEADER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">REVENUECAT_AUTHORIZATION_HEADER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_AUTHORIZATION_HEADER" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">REVENUECAT_AUTHORIZATION_HEADER</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'Authorization'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Header carrying the value configured in the RevenueCat dashboard.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_SIGNATURE_HEADER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">REVENUECAT_SIGNATURE_HEADER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.REVENUECAT_SIGNATURE_HEADER" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">REVENUECAT_SIGNATURE_HEADER</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"X-RevenueCat-Webhook-Signature"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Header carrying <code>t=&lt;timestamp&gt;,v1=&lt;hex&gt;</code> when HMAC signing is on.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.DEFAULT_SIGNATURE_TOLERANCE_SECONDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DEFAULT_SIGNATURE_TOLERANCE_SECONDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.DEFAULT_SIGNATURE_TOLERANCE_SECONDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">DEFAULT_SIGNATURE_TOLERANCE_SECONDS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Accepted distance between <code>t</code> and now: the documentation's 5 minutes.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.verify_authorization" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">verify_authorization</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.verify_authorization" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">verify_authorization</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">header</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">secret</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Check the <code>Authorization</code> header against the configured value.</p>
+<p>Accepts the value with or without a <code>Bearer</code> prefix, on either side:
+the dashboard field is free text, and services store both spellings.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>header</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The received header value; <code>None</code> when the
+request carried none, which is a refusal.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>secret</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The value configured in the dashboard.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>bool</code></td>            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>True</code> only when <code>secret</code> is non-empty and the header</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>matches it, compared in constant time.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.parse_signature_header" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_signature_header</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.parse_signature_header" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">parse_signature_header</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">header</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Split <code>X-RevenueCat-Webhook-Signature</code> into timestamp and signatures.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>header</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The raw header value; <code>None</code> when the request
+carried none.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>tuple[int | None, tuple[str, ...]]: <code>t</code> as an integer (<code>None</code></p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>when absent or not a number) and every <code>v1</code> value.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.sign_payload" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">sign_payload</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.sign_payload" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">sign_payload</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">secret</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">timestamp</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the signature header RevenueCat would send for <code>body</code>.</p>
+<p>For tests: a suite that signs by hand re-derives the
+<code>"&lt;timestamp&gt;.&lt;body&gt;"</code> detail, and a test that signs the wrong thing
+passes against a verifier that checks the wrong thing.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>body</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The raw body.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>secret</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The integration's signing secret.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>timestamp</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Epoch seconds.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A <code>t=...,v1=...</code> header value.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.verify_signature" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">verify_signature</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.verify_signature" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">verify_signature</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">header</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">secret</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">tolerance_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SIGNATURE_TOLERANCE_SECONDS</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">now</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Check an HMAC-signed RevenueCat delivery.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>body</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The raw body, exactly as received. Re-serialized JSON
+changes the bytes and fails, as the documentation warns.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>header</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The <code>X-RevenueCat-Webhook-Signature</code> value;
+<code>None</code> when the request carried none, which is a refusal.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>secret</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The integration's signing secret.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tolerance_seconds</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Maximum <code>abs(now - t)</code>. <code>0</code> disables the
+window, and with it the replay protection.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="DEFAULT_SIGNATURE_TOLERANCE_SECONDS
+
+
+  
+      module-attribute
+   (tempest_integrations.subscriptions.revenuecat.webhooks.DEFAULT_SIGNATURE_TOLERANCE_SECONDS)" href="#tempest_integrations.subscriptions.revenuecat.webhooks.DEFAULT_SIGNATURE_TOLERANCE_SECONDS">DEFAULT_SIGNATURE_TOLERANCE_SECONDS</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>now</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Current epoch seconds; injectable for tests.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>bool</code></td>            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>True</code> when <code>secret</code> is non-empty, <code>t</code> is inside the</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>window and a <code>v1</code> matches in constant time.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>The window is compared as bounds around <code>t</code> rather than as a
+difference: an integer of 309 digits does not fit in a float, so
+subtracting it raises where a refusal is due.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.webhooks.parse_webhook" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_webhook</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.webhooks.parse_webhook" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">parse_webhook</span><span class="p">(</span><span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RevenueCatWebhook</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode an authenticated body into :class:<code>RevenueCatWebhook</code>.</p>
+<p>Call it after the check, never instead of it: this function trusts the
+bytes it is given.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>body</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The raw body.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>RevenueCatWebhook</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="RevenueCatWebhook (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatWebhook">RevenueCatWebhook</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The parsed body.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tempest_common.errors.InvalidInputError">InvalidInputError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(category <code>422</code>) When the body is not JSON, is
+nested deeper than <code>json</code> reads, or has no <code>event.id</code> /
+<code>event.type</code>. Without an id there is nothing to deduplicate on,
+and RevenueCat retries the delivery.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../storage/" class="md-footer__link md-footer__link--prev" aria-label="Previous: tempest_integrations.storage">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                tempest_integrations.storage
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../testing/" class="md-footer__link md-footer__link--next" aria-label="Next: tempest_integrations.testing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                tempest_integrations.testing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

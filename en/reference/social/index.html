@@ -1,0 +1,5448 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="API reference of tempest_integrations.social, generated from the docstrings.">
+      
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/social/">
+      
+      
+        <link rel="prev" href="../scraping/">
+      
+      
+        <link rel="next" href="../storage/">
+      
+      
+        
+          <link rel="alternate" href="../../../reference/social/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>tempest_integrations.social - tempest-integrations</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tempest_integrationssocial" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="tempest-integrations" class="md-header__button md-logo" aria-label="tempest-integrations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-integrations
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              tempest_integrations.social
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../reference/social/" hreflang="pt" class="md-select__link">
+              Português (BR)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-integrations" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-integrations
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="tempest-integrations" class="md-nav__button md-logo" aria-label="tempest-integrations" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-integrations
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-integrations" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-integrations
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/apify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/google-drive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/linkedin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LinkedIn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/mercado-pago/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mercado Pago
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/openpix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenPix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/pix-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pix with several providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/places/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/revenuecat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RevenueCat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/stripe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stripe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing with fakes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/zap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    zap (WhatsApp)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../from-sdk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming from tempest-fastapi-sdk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.messaging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../payment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.payment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../places/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scraping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.scraping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.social
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinenvironment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_BASE_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_BASE_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_API_VERSION" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_API_VERSION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_VERSION" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_RESTLI_PROTOCOL_VERSION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_VERSION_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_VERSION_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_RESTLI_PROTOCOL_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_ID_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_RESTLI_ID_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_AUTH_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_AUTH_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_TOKEN_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_TOKEN_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_USERINFO_PATH" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_USERINFO_PATH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_PERSONAL_SCOPES" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_PERSONAL_SCOPES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_ORGANIZATION_SCOPES" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_ORGANIZATION_SCOPES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.validate_linkedin_api_version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_linkedin_api_version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.linkedin_http_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        linkedin_http_client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinoauth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.oauth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInOAuthClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInOAuthClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.aclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aclose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.authorization_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        authorization_url
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.exchange_code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exchange_code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.get_userinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_userinfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.aclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aclose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.publish_post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        publish_post
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.upload_image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        upload_image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.delete_post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete_post
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinschemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInVisibilityEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInFeedDistributionEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInLifecycleStateEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInArticleContentSchema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInArticleContentSchema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.to_linkedin_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_linkedin_payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInMediaUploadSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInMediaUploadSchema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInPostCreateSchema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInPostCreateSchema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.to_linkedin_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_linkedin_payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInPostResultSchema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInTokenSchema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInUserInfoSchema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInUserInfoSchema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.person_urn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        person_urn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subscriptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.subscriptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinenvironment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_BASE_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_BASE_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_API_VERSION" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_API_VERSION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_VERSION" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_RESTLI_PROTOCOL_VERSION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_VERSION_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_VERSION_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_RESTLI_PROTOCOL_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_ID_HEADER" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_RESTLI_ID_HEADER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_AUTH_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_AUTH_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_TOKEN_URL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_TOKEN_URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_USERINFO_PATH" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_USERINFO_PATH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_PERSONAL_SCOPES" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_PERSONAL_SCOPES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_ORGANIZATION_SCOPES" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINKEDIN_ORGANIZATION_SCOPES
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.validate_linkedin_api_version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_linkedin_api_version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.environment.linkedin_http_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        linkedin_http_client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinoauth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.oauth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInOAuthClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInOAuthClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.aclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aclose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.authorization_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        authorization_url
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.exchange_code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exchange_code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.get_userinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_userinfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.aclose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aclose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.publish_post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        publish_post
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.upload_image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        upload_image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.client.LinkedInClient.delete_post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete_post
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrationssociallinkedinschemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tempest_integrations.social.linkedin.schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInVisibilityEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInFeedDistributionEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInLifecycleStateEnum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInArticleContentSchema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInArticleContentSchema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.to_linkedin_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_linkedin_payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInMediaUploadSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInMediaUploadSchema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInPostCreateSchema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInPostCreateSchema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.to_linkedin_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_linkedin_payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInPostResultSchema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInTokenSchema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkedInUserInfoSchema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LinkedInUserInfoSchema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.person_urn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        person_urn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tempest_integrationssocial">tempest_integrations.social<a class="headerlink" href="#tempest_integrationssocial" title="Permanent link">&para;</a></h1>
+<p>Generated from the docstrings. Back to the <a href="../">reference index</a>.</p>
+<h2 id="tempest_integrationssociallinkedinenvironment"><code>tempest_integrations.social.linkedin.environment</code><a class="headerlink" href="#tempest_integrationssociallinkedinenvironment" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Endpoints, protocol headers and HTTP client factory for LinkedIn APIs.</p>
+<p>LinkedIn's versioned REST APIs (<code>/rest/posts</code>, <code>/rest/images</code>) require
+two headers on every call:</p>
+<ul>
+<li><code>LinkedIn-Version</code> in <code>YYYYMM</code> format, pinning the monthly API
+  release this client was written against;</li>
+<li><code>X-Restli-Protocol-Version: 2.0.0</code>, selecting Rest.li 2.0 encoding for
+  URNs and query parameters.</li>
+</ul>
+<p>The OAuth 2.0 endpoints and scope profiles live here as well so personal
+member publishing (<code>LINKEDIN_PERSONAL_SCOPES</code>) and organization page
+publishing (<code>LINKEDIN_ORGANIZATION_SCOPES</code>) stay cleanly separated.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_BASE_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_BASE_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_BASE_URL" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_BASE_URL</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'https://api.linkedin.com'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Base URL of LinkedIn's REST API host, without trailing slash.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_API_VERSION" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_API_VERSION</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_API_VERSION" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_API_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'202505'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Default <code>LinkedIn-Version</code> header value (<code>YYYYMM</code>) pinned by this package.</p>
+<p>Override per client via the <code>api_version</code> of :func:<code>linkedin_http_client</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_VERSION" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_RESTLI_PROTOCOL_VERSION</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_VERSION" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_RESTLI_PROTOCOL_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'2.0.0'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Rest.li protocol version sent in <code>X-Restli-Protocol-Version</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_VERSION_HEADER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_VERSION_HEADER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_VERSION_HEADER" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_VERSION_HEADER</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'LinkedIn-Version'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Header carrying the <code>YYYYMM</code> LinkedIn API version.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_HEADER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_RESTLI_PROTOCOL_HEADER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_PROTOCOL_HEADER" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_RESTLI_PROTOCOL_HEADER</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"X-Restli-Protocol-Version"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Header declaring Rest.li 2.0 protocol semantics.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_ID_HEADER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_RESTLI_ID_HEADER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_RESTLI_ID_HEADER" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_RESTLI_ID_HEADER</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'x-restli-id'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Response header carrying the created post URN on <code>201</code> from <code>/rest/posts</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_AUTH_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_AUTH_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_AUTH_URL" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_AUTH_URL</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"https://www.linkedin.com/oauth/v2/authorization"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>LinkedIn OAuth 2.0 authorization endpoint.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_TOKEN_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_TOKEN_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_TOKEN_URL" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_TOKEN_URL</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"https://www.linkedin.com/oauth/v2/accessToken"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>LinkedIn OAuth 2.0 token exchange endpoint.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_USERINFO_PATH" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_USERINFO_PATH</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_USERINFO_PATH" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_USERINFO_PATH</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'/v2/userinfo'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>OpenID Connect userinfo endpoint returning <code>sub</code> for <code>urn:li:person:&lt;sub&gt;</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_PERSONAL_SCOPES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_PERSONAL_SCOPES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_PERSONAL_SCOPES" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_PERSONAL_SCOPES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"openid"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"profile"</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"w_member_social"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Default OAuth scopes for personal profile publishing.</p>
+<p>Intentionally excludes organization scopes so apps without LinkedIn's
+Community Management API approval are not rejected during consent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.LINKEDIN_ORGANIZATION_SCOPES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINKEDIN_ORGANIZATION_SCOPES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.environment.LINKEDIN_ORGANIZATION_SCOPES" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">LINKEDIN_ORGANIZATION_SCOPES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"openid"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"profile"</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"w_organization_social"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"r_organization_social"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>OAuth scopes for publishing and reading on behalf of organization pages.</p>
+<p>Requires LinkedIn's Community Management API product approval on the app;
+pass explicitly to :meth:<code>LinkedInOAuthClient.authorization_url</code> only when
+the app has those scopes enabled.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.validate_linkedin_api_version" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">validate_linkedin_api_version</span>
+
+
+<a href="#tempest_integrations.social.linkedin.environment.validate_linkedin_api_version" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">validate_linkedin_api_version</span><span class="p">(</span><span class="n">api_version</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Validate a <code>YYYYMM</code> value for the <code>LinkedIn-Version</code> header.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>api_version</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Candidate version string (for example <code>"202505"</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Stripped, validated <code>YYYYMM</code> version string.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>api_version</code> does not match <code>YYYYMM</code> or its
+month component is outside <code>01</code>-<code>12</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.social.linkedin.environment.linkedin_http_client" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">linkedin_http_client</span>
+
+
+<a href="#tempest_integrations.social.linkedin.environment.linkedin_http_client" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">linkedin_http_client</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">access_token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">api_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">LINKEDIN_API_VERSION</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">LINKEDIN_BASE_URL</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">retry_policy</span><span class="p">:</span> <span class="n">RetryPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">transport</span><span class="p">:</span> <span class="n">AsyncBaseTransport</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HTTPClient</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build an :class:<code>HTTPClient</code> configured for LinkedIn's versioned REST APIs.</p>
+<p>Attaches <code>Authorization: Bearer &lt;access_token&gt;</code>, <code>LinkedIn-Version</code>,
+<code>X-Restli-Protocol-Version: 2.0.0</code>, <code>Content-Type: application/json</code>,
+and <code>Accept: application/json</code> as default headers on every request.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>access_token</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>OAuth 2.0 bearer token for the member or
+organization administrator.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>api_version</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>YYYYMM</code> string sent in <code>LinkedIn-Version</code>.
+Defaults to :data:<code>LINKEDIN_API_VERSION</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LINKEDIN_API_VERSION
+
+
+  
+      module-attribute
+   (tempest_integrations.social.linkedin.environment.LINKEDIN_API_VERSION)" href="#tempest_integrations.social.linkedin.environment.LINKEDIN_API_VERSION">LINKEDIN_API_VERSION</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>base_url</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>API host without trailing slash. Override only for
+a proxy or local fixture server.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LINKEDIN_BASE_URL
+
+
+  
+      module-attribute
+   (tempest_integrations.social.linkedin.environment.LINKEDIN_BASE_URL)" href="#tempest_integrations.social.linkedin.environment.LINKEDIN_BASE_URL">LINKEDIN_BASE_URL</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>timeout</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-request timeout in seconds. Must be positive
+and finite. Defaults to <code>30.0</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>30.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>retry_policy</code>
+            </td>
+            <td>
+                  <code><span title="tempest_common.http.RetryPolicy">RetryPolicy</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Applied to every call made
+through the client. <code>None</code> sends each request once
+(<code>RetryPolicy(max_attempts=1)</code>): a policy does not tell a
+<code>GET</code> from a <code>POST</code>, and repeating a <code>POST /rest/posts</code>
+whose answer was lost publishes the post again.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>transport</code>
+            </td>
+            <td>
+                  <code><span title="httpx.AsyncBaseTransport">AsyncBaseTransport</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional transport
+override (pass <code>httpx.MockTransport</code> in offline tests).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>HTTPClient</code></td>            <td>
+                  <code><span title="tempest_common.http.HTTPClient">HTTPClient</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ready-to-use HTTP client for :class:<code>LinkedInClient</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>access_token</code> is empty, <code>api_version</code> is not a
+valid <code>YYYYMM</code> string, <code>base_url</code> is empty, or <code>timeout</code>
+is not a finite positive number.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_integrationssociallinkedinoauth"><code>tempest_integrations.social.linkedin.oauth</code><a class="headerlink" href="#tempest_integrationssociallinkedinoauth" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Async OAuth 2.0 helper for LinkedIn member and organization publishing.</p>
+<p>Separates personal publishing scopes (:data:<code>LINKEDIN_PERSONAL_SCOPES</code>)
+from organization scopes (:data:<code>LINKEDIN_ORGANIZATION_SCOPES</code>) so
+applications that only have LinkedIn's <em>Share on LinkedIn</em> + <em>Sign In with
+LinkedIn using OpenID Connect</em> products enabled do not accidentally request
+<code>w_organization_social</code> and get rejected during consent.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInOAuthClient</span>
+
+
+<a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>OAuth 2.0 client for LinkedIn authorization, token exchange and userinfo.</p>
+<p>Handles the three calls a service needs before constructing a per-user
+:class:<code>LinkedInClient</code>:</p>
+<ol>
+<li>:meth:<code>authorization_url</code> builds the LinkedIn consent URL without
+   mixing organization scopes into personal defaults.</li>
+<li>:meth:<code>exchange_code</code> swaps the callback <code>code</code> for an access token
+   via <code>POST /oauth/v2/accessToken</code>.</li>
+<li>:meth:<code>get_userinfo</code> reads <code>GET /v2/userinfo</code> so the service can
+   obtain <code>userinfo.person_urn</code> (<code>urn:li:person:&lt;sub&gt;</code>).</li>
+</ol>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>oauth = LinkedInOAuthClient(
+...     client_id="app-id",
+...     client_secret="app-secret",
+... )
+url = oauth.authorization_url(
+...     redirect_uri="https://app.example.com/linkedin/callback",
+...     state="csrf-token",
+... )</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">aclose</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.aclose" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">aclose</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Close the underlying HTTP connection pool. Safe to call twice.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.authorization_url" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">authorization_url</span>
+
+
+<a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.authorization_url" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">authorization_url</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">redirect_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">scopes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">LINKEDIN_PERSONAL_SCOPES</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the LinkedIn OAuth 2.0 consent URL.</p>
+<p>Defaults strictly to :data:<code>LINKEDIN_PERSONAL_SCOPES</code> so personal
+member flows never request organization scopes. Pass
+:data:<code>LINKEDIN_ORGANIZATION_SCOPES</code> explicitly when the LinkedIn app
+is approved for organization publishing.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>redirect_uri</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Exact callback URL registered in the LinkedIn
+Developer Portal.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>state</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Opaque CSRF token generated per login attempt.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>scopes</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>OAuth scopes to request. Defaults to
+:data:<code>LINKEDIN_PERSONAL_SCOPES</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LINKEDIN_PERSONAL_SCOPES
+
+
+  
+      module-attribute
+   (tempest_integrations.social.linkedin.environment.LINKEDIN_PERSONAL_SCOPES)" href="#tempest_integrations.social.linkedin.environment.LINKEDIN_PERSONAL_SCOPES">LINKEDIN_PERSONAL_SCOPES</a></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fully encoded authorization URL to redirect the browser to.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>IntegrationDisabledError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>enabled</code> is <code>False</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>client_id</code>, <code>redirect_uri</code>, <code>state</code> or
+<code>scopes</code> is empty or contains blank entries.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.exchange_code" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">exchange_code</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.exchange_code" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">exchange_code</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">redirect_uri</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinkedInTokenSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Exchange an authorization <code>code</code> for an OAuth access token.</p>
+<p>Sends an <code>application/x-www-form-urlencoded</code> <code>POST</code> to
+<code>/oauth/v2/accessToken</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>code</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Authorization code received on the OAuth callback.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>redirect_uri</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Exact callback URL used in
+:meth:<code>authorization_url</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>LinkedInTokenSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInTokenSchema (tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema)" href="#tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema">LinkedInTokenSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Parsed token payload including</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInTokenSchema (tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema)" href="#tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema">LinkedInTokenSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>access_token</code> and <code>expires_in</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>IntegrationDisabledError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>enabled</code> is <code>False</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>client_id</code>, <code>client_secret</code>, <code>code</code> or
+<code>redirect_uri</code> is empty.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInApiError (tempest_integrations.errors.LinkedInApiError)" href="../errors/#tempest_integrations.errors.LinkedInApiError">LinkedInApiError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn rejects the code or cannot
+be reached.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.get_userinfo" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_userinfo</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.oauth.LinkedInOAuthClient.get_userinfo" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_userinfo</span><span class="p">(</span><span class="n">access_token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinkedInUserInfoSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Fetch the authenticated member's OpenID Connect profile.</p>
+<p>Calls <code>GET /v2/userinfo</code> with <code>Authorization: Bearer</code>. Read
+<code>userinfo.person_urn</code> on the returned schema to obtain the author
+URN (<code>urn:li:person:&lt;sub&gt;</code>) for personal posts.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>access_token</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>OAuth 2.0 bearer token granted with
+<code>openid</code> and <code>profile</code> scopes.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>LinkedInUserInfoSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInUserInfoSchema (tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema)" href="#tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema">LinkedInUserInfoSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Member profile with <code>person_urn</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>IntegrationDisabledError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>enabled</code> is <code>False</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>access_token</code> is empty.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInApiError (tempest_integrations.errors.LinkedInApiError)" href="../errors/#tempest_integrations.errors.LinkedInApiError">LinkedInApiError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn rejects the token (<code>401</code>/
+<code>403</code>/<code>429</code>) or cannot be reached.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_integrationssociallinkedinclient"><code>tempest_integrations.social.linkedin.client</code><a class="headerlink" href="#tempest_integrationssociallinkedinclient" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Async client for LinkedIn's versioned Posts API and Images API.</p>
+<p>Implements the publishing workflow described in LinkedIn's Marketing /
+Community Management documentation:</p>
+<ul>
+<li><code>POST /rest/posts</code> — creates a personal (<code>urn:li:person:...</code>) or
+  organization (<code>urn:li:organization:...</code>) post and reads the created
+  post URN from the <code>x-restli-id</code> header on <code>201</code>.</li>
+<li><code>POST /rest/images?action=initializeUpload</code> followed by a binary <code>PUT</code>
+  to the returned <code>uploadUrl</code> — uploads an image and returns its
+  <code>urn:li:image:...</code> URN ready for :meth:<code>LinkedInClient.publish_post</code>.</li>
+<li><code>DELETE /rest/posts/{encoded_urn}</code> — removes an existing post with the
+  URN percent-encoded (escaping <code>:</code> as <code>%3A</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.client.LinkedInClient" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInClient</span>
+
+
+<a href="#tempest_integrations.social.linkedin.client.LinkedInClient" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Async client for publishing posts and images to LinkedIn.</p>
+<p>Wrap an :class:<code>~tempest_common.http.HTTPClient</code> created by
+:func:<code>~tempest_integrations.social.linkedin.linkedin_http_client</code>
+so every request carries <code>Authorization: Bearer</code>, <code>LinkedIn-Version</code>
+and <code>X-Restli-Protocol-Version: 2.0.0</code>.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>http = linkedin_http_client("access-token")
+async with LinkedInClient(http) as client:
+...     result = await client.publish_post(
+...         "urn:li:person:abc123",
+...         "Shipping LinkedIn publishing support.",
+...     )
+...     result.post_urn</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.client.LinkedInClient.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">aclose</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.client.LinkedInClient.aclose" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">aclose</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Close the wrapped :class:<code>HTTPClient</code>. Safe to call twice.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.client.LinkedInClient.publish_post" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">publish_post</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.client.LinkedInClient.publish_post" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">publish_post</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">author_urn</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">commentary</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">visibility</span><span class="p">:</span> <span class="n">LinkedInVisibilityEnum</span> <span class="o">=</span> <span class="n">LinkedInVisibilityEnum</span><span class="o">.</span><span class="n">PUBLIC</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">distribution</span><span class="p">:</span> <span class="n">LinkedInFeedDistributionEnum</span> <span class="o">=</span> <span class="n">LinkedInFeedDistributionEnum</span><span class="o">.</span><span class="n">MAIN_FEED</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">lifecycle_state</span><span class="p">:</span> <span class="n">LinkedInLifecycleStateEnum</span> <span class="o">=</span> <span class="n">LinkedInLifecycleStateEnum</span><span class="o">.</span><span class="n">PUBLISHED</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">article</span><span class="p">:</span> <span class="n">LinkedInArticleContentSchema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">media_urn</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">alt_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinkedInPostResultSchema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Create a post on LinkedIn via <code>POST /rest/posts</code>.</p>
+<p>Supports text-only posts, external article cards (<code>article</code>), and
+single-image posts (<code>media_urn</code> returned by :meth:<code>upload_image</code>).
+<code>article</code> and <code>media_urn</code> are mutually exclusive.</p>
+<p>The request carries no idempotency key, so
+:func:<code>linkedin_http_client</code> sends it once. A
+:class:<code>LinkedInApiError</code> with <code>details["reason"]</code> equal to
+<code>"network_error"</code>, or with a <code>5xx</code> in <code>details["status"]</code>,
+leaves the outcome unknown: the post may exist, and calling again
+may publish it twice. <code>__cause__</code> tells the one case that is safe
+to repeat: <code>httpx.ConnectError</code> and <code>httpx.ConnectTimeout</code> mean
+that LinkedIn never received the request.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>author_urn</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Author URN (<code>urn:li:person:&lt;id&gt;</code> for personal
+posts or <code>urn:li:organization:&lt;id&gt;</code> for company pages).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>commentary</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Post text body.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>visibility</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInVisibilityEnum (tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum">LinkedInVisibilityEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Audience visibility.
+Defaults to :attr:<code>LinkedInVisibilityEnum.PUBLIC</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum.PUBLIC">PUBLIC</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>distribution</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInFeedDistributionEnum (tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum">LinkedInFeedDistributionEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Feed distribution
+mode. Defaults to :attr:<code>LinkedInFeedDistributionEnum.MAIN_FEED</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum.MAIN_FEED">MAIN_FEED</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>lifecycle_state</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInLifecycleStateEnum (tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum">LinkedInLifecycleStateEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Initial lifecycle
+state. Defaults to :attr:<code>LinkedInLifecycleStateEnum.PUBLISHED</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum.PUBLISHED">PUBLISHED</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>article</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInArticleContentSchema (tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema)" href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema">LinkedInArticleContentSchema</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional external
+article card. Cannot be combined with <code>media_urn</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>media_urn</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional <code>urn:li:image:...</code> from
+:meth:<code>upload_image</code>. Cannot be combined with <code>article</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>alt_text</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional alt text for <code>media_urn</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>LinkedInPostResultSchema</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInPostResultSchema (tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema)" href="#tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema">LinkedInPostResultSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Created post metadata carrying the</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInPostResultSchema (tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema)" href="#tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema">LinkedInPostResultSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>post_urn</code> read from the <code>x-restli-id</code> response header.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>IntegrationDisabledError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>enabled</code> is <code>False</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>author_urn</code> or <code>media_urn</code> is malformed,
+both <code>article</code> and <code>media_urn</code> are given, <code>alt_text</code> is
+given without <code>media_urn</code>, or a text-only post has empty
+<code>commentary</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInUnauthorizedError (tempest_integrations.errors.LinkedInUnauthorizedError)" href="../errors/#tempest_integrations.errors.LinkedInUnauthorizedError">LinkedInUnauthorizedError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>401</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInForbiddenError (tempest_integrations.errors.LinkedInForbiddenError)" href="../errors/#tempest_integrations.errors.LinkedInForbiddenError">LinkedInForbiddenError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>403</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInRateLimitError (tempest_integrations.errors.LinkedInRateLimitError)" href="../errors/#tempest_integrations.errors.LinkedInRateLimitError">LinkedInRateLimitError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>429</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInApiError (tempest_integrations.errors.LinkedInApiError)" href="../errors/#tempest_integrations.errors.LinkedInApiError">LinkedInApiError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On any other non-2xx response, missing
+<code>x-restli-id</code> header, or network failure.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.client.LinkedInClient.upload_image" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">upload_image</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.client.LinkedInClient.upload_image" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">upload_image</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">owner_urn</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"image/jpeg"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Upload an image using LinkedIn's two-step Images API flow.</p>
+<p>Step 1 initializes the upload via
+<code>POST /rest/images?action=initializeUpload</code> with <code>owner_urn</code>.
+Step 2 sends the raw image bytes via <code>PUT</code> to the returned
+<code>uploadUrl</code> with <code>Content-Type: &lt;content_type&gt;</code>.</p>
+<p>Neither step is repeated by the client of
+:func:<code>linkedin_http_client</code>. Calling again after a failure starts
+over: it asks for a new URN and leaves the first one unused.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>owner_urn</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Asset owner URN (<code>urn:li:person:&lt;id&gt;</code> or
+<code>urn:li:organization:&lt;id&gt;</code>). Must match the <code>author_urn</code>
+used in :meth:<code>publish_post</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Raw binary image bytes.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>content_type</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>MIME type sent on the binary <code>PUT</code> step.
+Defaults to <code>"image/jpeg"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;image/jpeg&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Uploaded <code>urn:li:image:...</code> URN ready for</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>publish_post(..., media_urn=...)</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>IntegrationDisabledError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>enabled</code> is <code>False</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>owner_urn</code> is malformed, <code>data</code> is empty,
+or <code>content_type</code> is blank.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInUnauthorizedError (tempest_integrations.errors.LinkedInUnauthorizedError)" href="../errors/#tempest_integrations.errors.LinkedInUnauthorizedError">LinkedInUnauthorizedError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>401</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInForbiddenError (tempest_integrations.errors.LinkedInForbiddenError)" href="../errors/#tempest_integrations.errors.LinkedInForbiddenError">LinkedInForbiddenError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>403</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInRateLimitError (tempest_integrations.errors.LinkedInRateLimitError)" href="../errors/#tempest_integrations.errors.LinkedInRateLimitError">LinkedInRateLimitError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>429</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInApiError (tempest_integrations.errors.LinkedInApiError)" href="../errors/#tempest_integrations.errors.LinkedInApiError">LinkedInApiError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On any other upstream error, malformed
+initialization payload, or network failure.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.client.LinkedInClient.delete_post" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete_post</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.client.LinkedInClient.delete_post" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">delete_post</span><span class="p">(</span><span class="n">post_urn</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete a post via <code>DELETE /rest/posts/{encoded_post_urn}</code>.</p>
+<p>Percent-encodes <code>post_urn</code> with <code>safe=""</code> so <code>:</code> becomes
+<code>%3A</code> as required by Rest.li 2.0 path keys.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>post_urn</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Post URN (for example <code>urn:li:share:...</code> or
+<code>urn:li:ugcPost:...</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>IntegrationDisabledError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>enabled</code> is <code>False</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>post_urn</code> is malformed or contains path
+traversal segments.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInUnauthorizedError (tempest_integrations.errors.LinkedInUnauthorizedError)" href="../errors/#tempest_integrations.errors.LinkedInUnauthorizedError">LinkedInUnauthorizedError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>401</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInForbiddenError (tempest_integrations.errors.LinkedInForbiddenError)" href="../errors/#tempest_integrations.errors.LinkedInForbiddenError">LinkedInForbiddenError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>403</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInRateLimitError (tempest_integrations.errors.LinkedInRateLimitError)" href="../errors/#tempest_integrations.errors.LinkedInRateLimitError">LinkedInRateLimitError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When LinkedIn answers <code>429</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInApiError (tempest_integrations.errors.LinkedInApiError)" href="../errors/#tempest_integrations.errors.LinkedInApiError">LinkedInApiError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On any other non-2xx response or network
+failure.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tempest_integrationssociallinkedinschemas"><code>tempest_integrations.social.linkedin.schemas</code><a class="headerlink" href="#tempest_integrationssociallinkedinschemas" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Typed enums and Pydantic schemas for LinkedIn OAuth and Posts API.</p>
+<p>Every hand-written enum inherits :class:<code>~tempest_common.enums.BaseStrEnum</code>
+and ends in <code>Enum</code> so it survives <code>BaseSchema</code>'s
+<code>use_enum_values=True</code> equality checks. Wire-name aliases use
+<code>validation_alias</code> and <code>serialization_alias</code> (never <code>Field(alias=...)</code>)
+so mypy, pyright and basedpyright agree on Python attribute names.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInVisibilityEnum</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p>Audience visibility for a LinkedIn post.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum.PUBLIC">PUBLIC</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Visible to anyone on or off LinkedIn.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum.CONNECTIONS">CONNECTIONS</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Visible only to the author's connections.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInFeedDistributionEnum</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p>Feed distribution target sent in <code>distribution.feedDistribution</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum.MAIN_FEED">MAIN_FEED</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Distribute the post in the main feed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum.NONE">NONE</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Do not distribute in the feed (for example dark posts).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInLifecycleStateEnum</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.enums.BaseStrEnum">BaseStrEnum</span></code></p>
+
+
+
+        <p>Lifecycle state sent in <code>lifecycleState</code> on <code>POST /rest/posts</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum.PUBLISHED">PUBLISHED</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Publish immediately.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum.DRAFT">DRAFT</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Save as a draft without publishing.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInArticleContentSchema</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.schemas.BaseSchema">BaseSchema</span></code></p>
+
+
+
+        <p>External link preview card attached to a LinkedIn post.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.source">source</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Target article URL.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.title">title</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Headline rendered on the preview card.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.description">description</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional summary shown below the title.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.thumbnail">thumbnail</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional uploaded image URN
+(<code>urn:li:image:...</code>) used as the card thumbnail.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.to_linkedin_payload" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_linkedin_payload</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema.to_linkedin_payload" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">to_linkedin_payload</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Serialize into the <code>content.article</code> object LinkedIn expects.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="pydantic.JsonValue">JsonValue</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>dict[str, JsonValue]: Wire dictionary with omitted <code>None</code> keys.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInMediaUploadSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInMediaUploadSchema</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInMediaUploadSchema" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.schemas.BaseSchema">BaseSchema</span></code></p>
+
+
+
+        <p>Response payload of <code>POST /rest/images?action=initializeUpload</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInMediaUploadSchema.upload_url">upload_url</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pre-signed URL that accepts the binary <code>PUT</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInMediaUploadSchema.image_urn">image_urn</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Asset URN (<code>urn:li:image:...</code>) referenced in
+<code>publish_post(..., media_urn=...)</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInMediaUploadSchema.upload_url_expires_at">upload_url_expires_at</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Expiration timestamp in epoch
+milliseconds, when returned by LinkedIn.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInPostCreateSchema</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.schemas.BaseSchema">BaseSchema</span></code></p>
+
+
+
+        <p>Input schema for <code>POST /rest/posts</code>.</p>
+<p>Validates that <code>author_urn</code> is a person or organization URN, that
+<code>article</code> and <code>media_urn</code> are not supplied together (LinkedIn Posts
+API treats content variants as mutually exclusive), and that text-only
+posts carry non-empty <code>commentary</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.author_urn">author_urn</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Author URN (<code>urn:li:person:...</code> or
+<code>urn:li:organization:...</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.commentary">commentary</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Post text body.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.visibility">visibility</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInVisibilityEnum (tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum">LinkedInVisibilityEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Audience visibility.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.distribution">distribution</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInFeedDistributionEnum (tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInFeedDistributionEnum">LinkedInFeedDistributionEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Feed distribution mode.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.lifecycle_state">lifecycle_state</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInLifecycleStateEnum (tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum">LinkedInLifecycleStateEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Initial lifecycle state.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.article">article</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInArticleContentSchema (tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema)" href="#tempest_integrations.social.linkedin.schemas.LinkedInArticleContentSchema">LinkedInArticleContentSchema</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional article link
+card. Mutually exclusive with <code>media_urn</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.media_urn">media_urn</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional uploaded image URN
+(<code>urn:li:image:...</code>). Mutually exclusive with <code>article</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.alt_text">alt_text</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional accessibility description for
+<code>media_urn</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.to_linkedin_payload" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_linkedin_payload</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostCreateSchema.to_linkedin_payload" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">to_linkedin_payload</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Serialize into the JSON body expected by <code>POST /rest/posts</code>.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="pydantic.JsonValue">JsonValue</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>dict[str, JsonValue]: Request body matching LinkedIn's versioned</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="pydantic.JsonValue">JsonValue</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Posts API schema.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInPostResultSchema</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.schemas.BaseSchema">BaseSchema</span></code></p>
+
+
+
+        <p>Result returned after creating a post via <code>POST /rest/posts</code>.</p>
+<p>LinkedIn returns <code>201 Created</code> with an empty body and places the new
+post URN in the <code>x-restli-id</code> response header.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema.post_urn">post_urn</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Created post URN read from <code>x-restli-id</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema.author_urn">author_urn</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Author URN the post was created under.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema.visibility">visibility</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInVisibilityEnum (tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInVisibilityEnum">LinkedInVisibilityEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Requested visibility.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInPostResultSchema.lifecycle_state">lifecycle_state</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LinkedInLifecycleStateEnum (tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum)" href="#tempest_integrations.social.linkedin.schemas.LinkedInLifecycleStateEnum">LinkedInLifecycleStateEnum</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Requested lifecycle
+state.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInTokenSchema</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.schemas.BaseSchema">BaseSchema</span></code></p>
+
+
+
+        <p>OAuth 2.0 token response from <code>POST /oauth/v2/accessToken</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema.access_token">access_token</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bearer token for LinkedIn API calls.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema.expires_in">expires_in</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Token lifetime in seconds.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema.token_type">token_type</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Token type, typically <code>"Bearer"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema.refresh_token">refresh_token</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional refresh token when granted by
+LinkedIn's partner program.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema.refresh_token_expires_in">refresh_token_expires_in</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional refresh token
+lifetime in seconds.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInTokenSchema.scope">scope</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Space-separated scopes actually granted.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LinkedInUserInfoSchema</span>
+
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="tempest_common.schemas.BaseSchema">BaseSchema</span></code></p>
+
+
+
+        <p>OpenID Connect profile returned by <code>GET /v2/userinfo</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.sub">sub</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Stable LinkedIn member identifier.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.name">name</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Full display name, when granted.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.given_name">given_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First name, when granted.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.family_name">family_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Last name, when granted.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.email">email</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Primary e-mail address (requires <code>email</code> scope).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.email_verified">email_verified</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether LinkedIn verified <code>email</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.picture">picture</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Profile picture URL, when available.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.locale">locale</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | <span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Locale string or
+<code>{"country": ..., "language": ...}</code> object returned by LinkedIn.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.person_urn" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">person_urn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#tempest_integrations.social.linkedin.schemas.LinkedInUserInfoSchema.person_urn" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">person_urn</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the <code>urn:li:person:&lt;sub&gt;</code> author URN for personal posts.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Author URN ready for :meth:<code>LinkedInClient.publish_post</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../scraping/" class="md-footer__link md-footer__link--prev" aria-label="Previous: tempest_integrations.scraping">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                tempest_integrations.scraping
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../storage/" class="md-footer__link md-footer__link--next" aria-label="Next: tempest_integrations.storage">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                tempest_integrations.storage
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

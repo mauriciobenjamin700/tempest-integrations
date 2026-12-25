@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/from-sdk/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/from-sdk/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/from-sdk/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/installation/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/installation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/installation/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/apify/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/apify/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/apify/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/google-drive/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/google-drive/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/google-drive/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/linkedin/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/linkedin/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/linkedin/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/mercado-pago/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/mercado-pago/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/mercado-pago/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/openpix/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/openpix/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/openpix/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/pix-providers/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/pix-providers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/pix-providers/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/places/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/places/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/places/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/revenuecat/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/revenuecat/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/revenuecat/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/stripe/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/stripe/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/stripe/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/testing/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/testing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/testing/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/zap/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/zap/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/zap/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/errors/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/errors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/errors/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/messaging/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/messaging/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/messaging/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/payment/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/payment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/payment/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/places/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/places/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/places/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/scraping/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/scraping/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/scraping/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/social/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/social/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/social/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/storage/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/storage/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/storage/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/subscriptions/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/subscriptions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/subscriptions/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/testing/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/testing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/testing/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/from-sdk/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/from-sdk/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/from-sdk/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/installation/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/installation/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/installation/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/apify/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/apify/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/apify/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/google-drive/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/google-drive/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/google-drive/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/linkedin/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/linkedin/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/linkedin/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/mercado-pago/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/mercado-pago/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/mercado-pago/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/openpix/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/openpix/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/openpix/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/pix-providers/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/pix-providers/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/pix-providers/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/places/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/places/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/places/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/revenuecat/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/revenuecat/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/revenuecat/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/stripe/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/stripe/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/stripe/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/testing/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/testing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/testing/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/zap/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/zap/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/zap/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/errors/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/errors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/errors/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/messaging/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/messaging/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/messaging/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/payment/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/payment/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/payment/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/places/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/places/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/places/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/scraping/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/scraping/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/scraping/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/social/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/social/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/social/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/storage/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/storage/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/storage/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/subscriptions/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/subscriptions/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/subscriptions/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/testing/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/testing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/testing/"/>
+    </url>
+</urlset>
