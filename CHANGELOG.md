@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-25
+
 ### Adicionado
 
 - `identity.keycloak`: `KeycloakAdminClient`, cliente administrativo do
