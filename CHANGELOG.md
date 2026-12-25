@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-25
+
 ### Adicionado
 
 - `subscription_state` e `SubscriptionState` em `subscriptions.revenuecat`:
