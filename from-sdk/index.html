@@ -1704,7 +1704,8 @@ gmaps-scraper levantam <code>httpx.HTTPStatusError</code> numa resposta não-2xx
   novo. Para repetir, passe <code>retry_policy=</code>. Veja
   <a href="../recipes/linkedin/#quando-a-resposta-se-perde">LinkedIn</a>.</li>
 <li><code>ZapStream</code> levanta <code>ZapStreamFrameError</code> também para uma mensagem que não é
-  JSON. No SDK saía <code>json.JSONDecodeError</code>. As duas são <code>ValueError</code>. Veja
+  JSON. No SDK saía <code>json.JSONDecodeError</code>, e capturar essa classe continua
+  funcionando a partir da 0.1.1: o erro é as duas. Veja
   <a href="../recipes/zap/#quando-a-conexao-fecha">zap</a>.</li>
 </ul>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
