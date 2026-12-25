@@ -218,7 +218,8 @@ gmaps-scraper levantam `httpx.HTTPStatusError` numa resposta não-2xx. E o
   novo. Para repetir, passe `retry_policy=`. Veja
   [LinkedIn](recipes/linkedin.md#quando-a-resposta-se-perde).
 - `ZapStream` levanta `ZapStreamFrameError` também para uma mensagem que não é
-  JSON. No SDK saía `json.JSONDecodeError`. As duas são `ValueError`. Veja
+  JSON. No SDK saía `json.JSONDecodeError`, e capturar essa classe continua
+  funcionando a partir da 0.1.1: o erro é as duas. Veja
   [zap](recipes/zap.md#quando-a-conexao-fecha).
 
 ## Recapitulando

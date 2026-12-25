@@ -6,6 +6,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- O erro do `ZapStream` para uma mensagem que não é JSON é também um
+  `json.JSONDecodeError`, como era no `tempest-fastapi-sdk`: quem captura essa
+  classe volta a pegá-lo. Continua sendo `ZapStreamFrameError`.
+
 ## [0.1.0] — 2026-12-24
 
 ### Adicionado

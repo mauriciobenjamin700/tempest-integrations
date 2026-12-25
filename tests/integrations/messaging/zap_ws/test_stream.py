@@ -149,6 +149,7 @@ class TestMessageThatIsNotAFrame:
         async with connected(sending(message, ACK)) as stream:
             with pytest.raises(ZapStreamFrameError) as caught:
                 await stream.receive()
+            assert isinstance(caught.value, json.JSONDecodeError)
             assert caught.value.tag is None
             assert caught.value.payload == message
             assert isinstance(await stream.receive(), AckFrame)

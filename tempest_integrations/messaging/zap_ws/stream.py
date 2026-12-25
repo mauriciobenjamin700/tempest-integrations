@@ -66,6 +66,32 @@ class ZapStreamFrameError(ValueError):
         self.payload: Any = payload
 
 
+class _ZapStreamNotJsonError(ZapStreamFrameError, json.JSONDecodeError):
+    """Raised for an inbound message that is not JSON.
+
+    It is both errors, so `except json.JSONDecodeError` catches it too.
+    """
+
+    def __init__(self, payload: str | bytes, error: Exception) -> None:
+        """Initialize.
+
+        Args:
+            payload (str | bytes): The message as it arrived.
+            error (Exception): What `json.loads` raised. Its message and
+                position are kept when it is a `json.JSONDecodeError`.
+        """
+        text = payload if isinstance(payload, str) else payload.decode(errors="replace")
+        decoding = error if isinstance(error, json.JSONDecodeError) else None
+        json.JSONDecodeError.__init__(
+            self,
+            decoding.msg if decoding else f"{type(error).__name__}: {error}",
+            decoding.doc if decoding else text,
+            decoding.pos if decoding else 0,
+        )
+        self.tag = None
+        self.payload = payload
+
+
 def _decode(message: str | bytes) -> ZapStreamServerFrame:
     """Parse one message off the wire.
 
@@ -84,7 +110,7 @@ def _decode(message: str | bytes) -> ZapStreamServerFrame:
     try:
         raw: Any = json.loads(message)
     except (ValueError, RecursionError) as error:
-        raise ZapStreamFrameError(None, message) from error
+        raise _ZapStreamNotJsonError(message, error) from error
     tag = raw.get("type") if isinstance(raw, dict) else None
     model = _INBOUND_FRAMES.get(tag) if isinstance(tag, str) else None
     if model is None:
