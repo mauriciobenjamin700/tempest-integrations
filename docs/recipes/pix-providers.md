@@ -122,6 +122,69 @@ A escolha vem de um hash SHA-256 da `reference`: o mesmo pedido cai sempre no me
 
 Leitura, cancelamento e estorno seguem o **provedor gravado** na cobrança, não a porcentagem. Por isso `candidate_percent=0` para as cobranças novas e ainda lê as antigas. Grave `provider` junto com `provider_charge_id`, e mantenha o provedor registrado enquanto houver cobrança aberta.
 
+## Tentar outro provedor quando um falha
+
+Com `fallbacks`, a cobrança que falha no provedor escolhido vai para o próximo da lista. Isso só acontece quando a falha prova que nada foi criado, porque duas cobranças abertas para o mesmo pedido podem ser pagas:
+
+```python
+import asyncio
+
+from tempest_integrations.errors import (
+    PixCreateUnavailableError,
+    PixCreateUncertainError,
+)
+from tempest_integrations.payment import PixChargeRequest, PixProviderRouter
+from tempest_integrations.testing import FakePixProvider
+
+
+async def main() -> None:
+    """Run the example."""
+    first = FakePixProvider(provider_name="mercado_pago")
+    second = FakePixProvider(provider_name="openpix")
+    router = PixProviderRouter(
+        [first, second], primary="mercado_pago", fallbacks=["openpix"]
+    )
+
+    first.fail_next(PixCreateUnavailableError.build("mercado_pago", "order-1"))
+    charge = await router.create_pix_charge(
+        PixChargeRequest(amount_cents=1990, reference="order-1")
+    )
+    print(charge.provider)  # openpix
+
+    request = PixChargeRequest(amount_cents=1990, reference="order-2")
+    first.fail_after_next_create(TimeoutError())
+    try:
+        await router.create_pix_charge(request)
+    except PixCreateUncertainError as error:
+        print(error.provider, error.reference)  # mercado_pago order-2
+        same = router.provider_for(error.provider)
+        found = await same.create_pix_charge(request)
+        print(found.provider_charge_id)  # mercado_pago-1
+
+
+asyncio.run(main())
+```
+
+No `order-2` a cobrança nasceu e a resposta se perdeu. O router não tenta o próximo. Repita a criação **no mesmo provedor**, com o mesmo pedido: a `reference` faz ele devolver a cobrança que existe.
+
+| Falha | Erro | O router |
+| --- | --- | --- |
+| Sem conexão: `ConnectError`, `ConnectTimeout`, `PoolTimeout`, `ProxyError`, circuito aberto | `PixCreateUnavailableError` | tenta o próximo |
+| 401, 402, 403, 404, 405, 406, 410, 411, 414, 415, 431 | `PixCreateRejectedError` | tenta o próximo |
+| 400, 413, 422; `reference` já usada com outros dados no Mercado Pago | `PixCreateInvalidError` | para: o dado está errado |
+| `ReadTimeout`, conexão cortada depois do envio, 3xx, 408, 409, 423, 425, 429, 5xx, resposta ilegível, qualquer outra exceção | `PixCreateUncertainError` | para: a cobrança pode existir |
+
+- Se todos falham sem criar nada, sobe `PixCreateExhaustedError`. Em `failures` está o erro de cada provedor, e o `__cause__` de cada um é a exceção original.
+- As novas tentativas do `HTTPClient` continuam valendo em cada provedor. Uma tentativa incerta deixa a criação toda incerta.
+- O fallback vem depois da escolha por porcentagem. O provedor já tentado é pulado.
+- Sem `fallbacks`, sobe a exceção original do provedor, como antes.
+- Um provedor seu entra no fallback se o `create_pix_charge` dele levantar esses erros. Qualquer outra exceção conta como incerta.
+
+`fallback_on_uncertain=True` tenta o próximo também na falha incerta. O cliente pode ficar com duas cobranças pagáveis. A que volta traz em `maybe_open_at` os provedores onde pode haver outra. Para fechá-la, repita a criação naquele provedor e cancele a cobrança que ele devolver.
+
+!!! warning "Grave a cobrança antes de tudo"
+    Chamar o router de novo para a mesma `reference` recomeça no provedor escolhido. Se a primeira chamada criou no fallback, a segunda pode abrir outra cobrança.
+
 ## Baixa: confira antes de liberar
 
 Um webhook é um aviso. Quem autoriza liberar o pedido é o provedor respondendo agora:
@@ -219,5 +282,6 @@ O router de FastAPI, os modelos de pedido e a tabela são assunto do serviço: v
 
 - O serviço depende de `PixProvider`; o adapter é escolhido num lugar só.
 - `PixProviderRouter` migra por porcentagem e lê onde a cobrança nasceu.
+- `fallbacks` tenta outro provedor só quando nada foi criado no anterior.
 - `confirm_pix_payment` antes de liberar qualquer pedido.
 - `FakePixProvider` testa o fluxo sem rede.

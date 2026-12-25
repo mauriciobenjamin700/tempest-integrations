@@ -85,6 +85,7 @@ class FakePixProvider(_Steerable):
         self._charges: dict[str, PixCharge] = {}
         self._refunds: dict[str, list[PixRefund]] = {}
         self._lost_refund_answers: deque[BaseException] = deque()
+        self._lost_create_answers: deque[BaseException] = deque()
         self._by_reference: dict[str, str] = {}
         self._next_id: int = 1
         self._next_refund_id: int = 1
@@ -126,6 +127,18 @@ class FakePixProvider(_Steerable):
         """
         self._lost_refund_answers.append(error)
 
+    def fail_after_next_create(self, error: BaseException) -> None:
+        """Make the next create **issue** its charge, then raise ``error``.
+
+        Args:
+            error (BaseException): What the caller sees instead of the
+                answer — say ``TimeoutError``.
+
+        The charge is open and the caller does not know. A create repeated
+        with the same reference answers it. Replays do not consume the error.
+        """
+        self._lost_create_answers.append(error)
+
     async def create_pix_charge(self, request: PixChargeRequest) -> PixCharge:
         """Issue a pending charge, or answer the one the reference already has.
 
@@ -141,7 +154,9 @@ class FakePixProvider(_Steerable):
             PixCharge: The charge, in canonical shape.
 
         Raises:
-            BaseException: Whatever :meth:`fail_next` queued.
+            BaseException: Whatever :meth:`fail_next` queued (nothing is
+                issued), or :meth:`fail_after_next_create` queued (the charge
+                is issued first).
         """
         self._record("create_pix_charge")
         existing = self._by_reference.get(request.reference)
@@ -161,6 +176,8 @@ class FakePixProvider(_Steerable):
         )
         self._charges[charge_id] = charge
         self._by_reference[request.reference] = charge_id
+        if self._lost_create_answers:
+            raise self._lost_create_answers.popleft()
         return charge
 
     async def get_pix_charge(self, charge_id: str) -> PixCharge:

@@ -1,8 +1,8 @@
 """OpenPix webhook and charge fields read into canonical values.
 
 Split out of :mod:`tempest_integrations.payment.adapters.openpix`
-to keep that module under the line ceiling. Pure functions over decoded
-fields: no network and no client state.
+to keep that module under the line ceiling. Nothing here uses the network:
+pure functions over decoded fields, and the copy of a client that sends once.
 """
 
 from __future__ import annotations
@@ -11,7 +11,10 @@ import contextlib
 from datetime import datetime
 from typing import Any
 
-from tempest_integrations.payment.openpix import to_cents
+from tempest_common.http import HTTPClient
+
+from tempest_integrations.payment.adapters._pix_create import single_attempt
+from tempest_integrations.payment.openpix import OpenPixClient, to_cents
 
 
 def _parse_datetime(value: object) -> datetime | None:
@@ -130,3 +133,25 @@ def _as_optional_str(value: object) -> str | None:
         str | None: The value when it is a non-empty string, else ``None``.
     """
     return value if isinstance(value, str) and value else None
+
+
+def _single_attempt(client: OpenPixClient) -> OpenPixClient:
+    """Return a client whose requests are sent once, never retried.
+
+    The copy shares the transport's connection pool, headers and circuit
+    breaker; only :attr:`HTTPClient.retry_policy` differs. A client that
+    already sends once, or one not built over an ``HTTPClient`` (a test
+    double), is returned as it is.
+
+    Args:
+        client (OpenPixClient): The provider's client.
+
+    Returns:
+        OpenPixClient: A client over a single-attempt copy of the transport,
+        or ``client`` itself.
+    """
+    transport: object = getattr(client, "_client", None)
+    if not isinstance(transport, HTTPClient):
+        return client
+    single = single_attempt(transport)
+    return client if single is transport else OpenPixClient(single)

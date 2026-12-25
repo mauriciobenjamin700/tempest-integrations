@@ -120,6 +120,10 @@ from tempest_integrations.payment.adapters._mercado_pago_mapping import (
 from tempest_integrations.payment.adapters._mercado_pago_mapping import (
     reference_idempotency_key as reference_idempotency_key,
 )
+from tempest_integrations.payment.adapters._pix_create import (
+    create_classified,
+    single_attempt,
+)
 from tempest_integrations.payment.base import (
     CardCharge,
     CardChargeRequest,
@@ -189,6 +193,61 @@ class MercadoPagoPixProvider(_OrdersClient):
         Repeating the create with the same request answers the order the
         first call opened — see :func:`reference_idempotency_key`.
         """
+        body = self._charge_body(request)
+        return _to_pix_charge(await self._create(body, request.reference))
+
+    async def create_pix_charge_classified(
+        self, request: PixChargeRequest
+    ) -> PixCharge:
+        """Create a charge, and on failure say whether it may exist.
+
+        Same request, idempotency key and number of attempts as
+        :meth:`create_pix_charge`. ``PixProviderRouter`` calls it when it has
+        ``fallbacks``. Each attempt counts for the circuit breaker, instead of
+        one per call.
+
+        Args:
+            request (PixChargeRequest): What to charge, and for whom.
+
+        Returns:
+            PixCharge: The created charge.
+
+        Raises:
+            PixCreateInvalidError: If the data was refused, here or by the
+                provider.
+            PixCreateRejectedError: If the provider refused the create.
+            PixCreateUnavailableError: If the request never left.
+            PixCreateUncertainError: If the charge may exist.
+        """
+        once = single_attempt(self._http)
+        key = self._idempotency_key(request.reference)
+
+        async def send(body: dict[str, Any]) -> PixCharge:
+            """Create the order with a single request."""
+            return _to_pix_charge(
+                await self._create(body, request.reference, http=once, key=key)
+            )
+
+        return await create_classified(
+            lambda: self._charge_body(request),
+            send,
+            provider=PROVIDER_NAME,
+            reference=request.reference,
+            policy=self._http.retry_policy,
+            is_invalid=lambda response: (
+                "idempotency_key_already_used" in _error_codes(response)
+            ),
+        )
+
+    def _charge_body(self, request: PixChargeRequest) -> dict[str, Any]:
+        """Build the body of the create.
+
+        Args:
+            request (PixChargeRequest): What to charge, and for whom.
+
+        Returns:
+            dict[str, Any]: The order request.
+        """
         amount = str(from_cents(request.amount_cents))
         payment: dict[str, Any] = {
             "amount": amount,
@@ -206,7 +265,7 @@ class MercadoPagoPixProvider(_OrdersClient):
         }
         if request.description is not None:
             body["description"] = request.description
-        return _to_pix_charge(await self._create(body, request.reference))
+        return body
 
     async def get_pix_charge(self, charge_id: str) -> PixCharge:
         """Read a Pix order back.

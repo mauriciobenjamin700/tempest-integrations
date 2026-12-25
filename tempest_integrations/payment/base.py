@@ -237,6 +237,10 @@ class PixCharge(_EnumSafeSchema):
             produced the charge — an adapter that reads a response through
             a generated model dumps it ``by_alias``, so an API read and a
             webhook delivery answer to the same key.
+        maybe_open_at (list[str]): Other providers where a charge for the
+            same reference may be open. Only a
+            :class:`~tempest_integrations.payment.PixProviderRouter` with
+            ``fallback_on_uncertain=True`` fills it.
     """
 
     provider: str = Field(description="Provedor dono desta cobrança.")
@@ -266,6 +270,10 @@ class PixCharge(_EnumSafeSchema):
     )
     raw: dict[str, Any] = Field(
         default_factory=dict, description="Payload cru do provedor."
+    )
+    maybe_open_at: list[str] = Field(
+        default_factory=list,
+        description="Outros provedores onde a cobrança pode estar aberta.",
     )
 
 

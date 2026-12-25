@@ -12,6 +12,17 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   reduzem a resposta de `get_subscriber` ao estado da assinatura num instante,
   com carência, reembolso, teste grátis e sandbox
   (mauriciobenjamin700/tempest-fastapi-sdk#1194).
+- `PixProviderRouter(fallbacks=[...])`: tenta o próximo provedor quando a falha
+  prova que nenhuma cobrança foi criada. Na falha ambígua levanta
+  `PixCreateUncertainError`; `fallback_on_uncertain=True` segue adiante e
+  preenche `PixCharge.maybe_open_at`
+  (mauriciobenjamin700/tempest-fastapi-sdk#1205).
+- `create_pix_charge_classified` nos adapters de Pix da OpenPix e do Mercado
+  Pago, com os erros `PixCreateInvalidError`, `PixCreateRejectedError`,
+  `PixCreateUnavailableError` e `PixCreateUncertainError`. O
+  `create_pix_charge` levanta o que já levantava.
+- `FakePixProvider.fail_after_next_create`: a cobrança nasce e a resposta se
+  perde.
 
 ## [0.1.1] — 2026-12-25
 

@@ -67,7 +67,8 @@ asyncio.run(main())
 ```
 
 `fail_next` fails **before** any effect; `fail_after_next_refund` applies the
-refund and loses the answer. For payouts, use
+refund and loses the answer, and `fail_after_next_create` does the same with the
+create of a charge. For payouts, use
 `fail_next(PayoutRejectedError.build())` for "the money did not leave" and any
 other exception for "I do not know whether it did".
 

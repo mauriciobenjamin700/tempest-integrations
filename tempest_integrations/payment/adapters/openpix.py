@@ -8,19 +8,19 @@ answers with two fields instead of a charge.
 
 from __future__ import annotations
 
-import copy
-import dataclasses
 from typing import Any, Final
 
 import httpx
-from tempest_common.http import HTTPClient
+from tempest_common.http import HTTPClient, RetryPolicy
 
 from tempest_integrations.payment.adapters._openpix_mapping import (
     _as_optional_str,
     _paid_short,
     _parse_datetime,
+    _single_attempt,
     _webhook_cents,
 )
+from tempest_integrations.payment.adapters._pix_create import create_classified
 from tempest_integrations.payment.base import (
     PaymentStatusEnum,
     PayoutRequest,
@@ -142,32 +142,6 @@ def _to_status(raw: object) -> PaymentStatusEnum:
         return PaymentStatusEnum.UNKNOWN
 
 
-def _single_attempt(client: OpenPixClient) -> OpenPixClient:
-    """Return a client whose requests are sent once, never retried.
-
-    The copy shares the transport's connection pool, headers and circuit
-    breaker; only :attr:`HTTPClient.retry_policy` differs. A client that
-    already sends once, or one not built over an ``HTTPClient`` (a test
-    double), is returned as it is.
-
-    Args:
-        client (OpenPixClient): The provider's client.
-
-    Returns:
-        OpenPixClient: A client over a single-attempt copy of the transport,
-        or ``client`` itself.
-    """
-    transport: object = getattr(client, "_client", None)
-    if (
-        not isinstance(transport, HTTPClient)
-        or transport.retry_policy.max_attempts == 1
-    ):
-        return client
-    single: HTTPClient = copy.copy(transport)
-    single.retry_policy = dataclasses.replace(transport.retry_policy, max_attempts=1)
-    return OpenPixClient(single)
-
-
 class OpenPixPixProvider:
     """OpenPix as a :class:`~...payment.base.PixProvider`.
 
@@ -231,7 +205,54 @@ class OpenPixPixProvider:
                 would otherwise surface later as an attribute error far
                 from the call that caused it.
         """
-        payload = ChargePayload(
+        return await self._create(self._client, self._charge_payload(request))
+
+    async def create_pix_charge_classified(
+        self, request: PixChargeRequest
+    ) -> PixCharge:
+        """Create a charge, and on failure say whether it may exist.
+
+        Same request, idempotency key and number of attempts as
+        :meth:`create_pix_charge`. ``PixProviderRouter`` calls it when it has
+        ``fallbacks``. Each attempt counts for the circuit breaker, instead of
+        one per call.
+
+        Args:
+            request (PixChargeRequest): What to charge, and for whom.
+
+        Returns:
+            PixCharge: The created charge.
+
+        Raises:
+            PixCreateInvalidError: If the data was refused, here or by the
+                provider.
+            PixCreateRejectedError: If the provider refused the create.
+            PixCreateUnavailableError: If the request never left.
+            PixCreateUncertainError: If the charge may exist.
+        """
+        transport: object = getattr(self._client, "_client", None)
+        return await create_classified(
+            lambda: self._charge_payload(request),
+            lambda payload: self._create(self._refund_client, payload),
+            provider=PROVIDER_NAME,
+            reference=request.reference,
+            policy=(
+                transport.retry_policy
+                if isinstance(transport, HTTPClient)
+                else RetryPolicy(max_attempts=1)
+            ),
+        )
+
+    def _charge_payload(self, request: PixChargeRequest) -> ChargePayload:
+        """Build the body of the create.
+
+        Args:
+            request (PixChargeRequest): What to charge, and for whom.
+
+        Returns:
+            ChargePayload: The body.
+        """
+        return ChargePayload(
             value=request.amount_cents,
             correlation_id=request.reference,
             comment=request.description,
@@ -242,7 +263,22 @@ class OpenPixPixProvider:
             ),
             customer=self._customer(request),
         )
-        response = await self._client.create_charge(body=payload, return_existing=True)
+
+    async def _create(self, client: OpenPixClient, payload: ChargePayload) -> PixCharge:
+        """Send the create through ``client`` and read the charge.
+
+        Args:
+            client (OpenPixClient): The client, or its single-attempt copy.
+            payload (ChargePayload): The body.
+
+        Returns:
+            PixCharge: The created charge.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx answer.
+            ValueError: If the answer carries no charge.
+        """
+        response = await client.create_charge(body=payload, return_existing=True)
         if response.charge is None:
             raise ValueError("OpenPix accepted the charge but returned no charge body.")
         charge = self._to_pix_charge(response.charge)

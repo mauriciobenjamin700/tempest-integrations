@@ -66,7 +66,8 @@ asyncio.run(main())
 ```
 
 `fail_next` falha **antes** de qualquer efeito; `fail_after_next_refund`
-aplica o estorno e perde a resposta. No saque, use
+aplica o estorno e perde a resposta, e `fail_after_next_create` faz o mesmo com
+a criação da cobrança. No saque, use
 `fail_next(PayoutRejectedError.build())` para "o dinheiro não saiu" e outra
 exceção para "não sei se saiu".
 

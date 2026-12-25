@@ -122,6 +122,69 @@ The choice comes from a SHA-256 hash of `reference`: the same order always lands
 
 Reads, cancellations and refunds follow the **provider stored** with the charge, not the percentage. So `candidate_percent=0` stops new charges and still reads the old ones. Store `provider` next to `provider_charge_id`, and keep a provider registered while it has open charges.
 
+## Try another provider when one fails
+
+With `fallbacks`, a charge that fails at the chosen provider goes to the next one in the list. That happens only when the failure proves nothing was created, because two open charges for one order can both be paid:
+
+```python
+import asyncio
+
+from tempest_integrations.errors import (
+    PixCreateUnavailableError,
+    PixCreateUncertainError,
+)
+from tempest_integrations.payment import PixChargeRequest, PixProviderRouter
+from tempest_integrations.testing import FakePixProvider
+
+
+async def main() -> None:
+    """Run the example."""
+    first = FakePixProvider(provider_name="mercado_pago")
+    second = FakePixProvider(provider_name="openpix")
+    router = PixProviderRouter(
+        [first, second], primary="mercado_pago", fallbacks=["openpix"]
+    )
+
+    first.fail_next(PixCreateUnavailableError.build("mercado_pago", "order-1"))
+    charge = await router.create_pix_charge(
+        PixChargeRequest(amount_cents=1990, reference="order-1")
+    )
+    print(charge.provider)  # openpix
+
+    request = PixChargeRequest(amount_cents=1990, reference="order-2")
+    first.fail_after_next_create(TimeoutError())
+    try:
+        await router.create_pix_charge(request)
+    except PixCreateUncertainError as error:
+        print(error.provider, error.reference)  # mercado_pago order-2
+        same = router.provider_for(error.provider)
+        found = await same.create_pix_charge(request)
+        print(found.provider_charge_id)  # mercado_pago-1
+
+
+asyncio.run(main())
+```
+
+In `order-2` the charge was created and the answer was lost. The router does not try the next one. Repeat the create **at the same provider**, with the same request: the `reference` makes it return the charge that exists.
+
+| Failure | Error | The router |
+| --- | --- | --- |
+| No connection: `ConnectError`, `ConnectTimeout`, `PoolTimeout`, `ProxyError`, open circuit | `PixCreateUnavailableError` | tries the next |
+| 401, 402, 403, 404, 405, 406, 410, 411, 414, 415, 431 | `PixCreateRejectedError` | tries the next |
+| 400, 413, 422; a `reference` already used with other data at Mercado Pago | `PixCreateInvalidError` | stops: the data is wrong |
+| `ReadTimeout`, connection cut after sending, 3xx, 408, 409, 423, 425, 429, 5xx, unreadable answer, any other exception | `PixCreateUncertainError` | stops: the charge may exist |
+
+- If all fail without creating anything, `PixCreateExhaustedError` is raised. `failures` holds each provider's error, and the `__cause__` of each is the original exception.
+- The retries of `HTTPClient` still apply at each provider. One uncertain attempt makes the whole create uncertain.
+- The fallback comes after the percentage choice. The provider already tried is skipped.
+- Without `fallbacks`, the provider's original exception surfaces, as before.
+- A provider of your own takes part if its `create_pix_charge` raises these errors. Any other exception counts as uncertain.
+
+`fallback_on_uncertain=True` tries the next one on an uncertain failure too. The customer may end up with two payable charges. The one returned lists in `maybe_open_at` the providers where another may be open. To close it, repeat the create at that provider and cancel the charge it returns.
+
+!!! warning "Store the charge before anything else"
+    Calling the router again for the same `reference` starts over at the chosen provider. If the first call created it at the fallback, the second may open another charge.
+
 ## Settlement: check before releasing
 
 A webhook is a notice. What authorizes releasing the order is the provider answering now:
@@ -219,5 +282,6 @@ The FastAPI router, the order models and the table belong to the service: see th
 
 - The service depends on `PixProvider`; the adapter is chosen in one place.
 - `PixProviderRouter` migrates by percentage and reads where the charge was born.
+- `fallbacks` tries another provider only when nothing was created at the previous one.
 - `confirm_pix_payment` before releasing any order.
 - `FakePixProvider` tests the flow with no network.

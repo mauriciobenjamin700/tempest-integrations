@@ -120,12 +120,22 @@ class _OrdersClient:
         """
         return str(uuid.uuid4())
 
-    async def _create(self, body: dict[str, Any], reference: str) -> Mapping[str, Any]:
+    async def _create(
+        self,
+        body: dict[str, Any],
+        reference: str,
+        *,
+        http: HTTPClient | None = None,
+        key: str | None = None,
+    ) -> Mapping[str, Any]:
         """Create an order.
 
         Args:
             body (dict[str, Any]): The order request.
             reference (str): Fed to the idempotency key builder.
+            http (HTTPClient | None): Send through this client instead.
+            key (str | None): Use this idempotency key instead of building
+                one, when the caller repeats the create itself.
 
         Returns:
             Mapping[str, Any]: The order — for a ``402`` decline, the order
@@ -135,10 +145,10 @@ class _OrdersClient:
             httpx.HTTPStatusError: For any other non-2xx answer.
             ValueError: If the body is not an order.
         """
-        response = await self._http.request(
+        response = await (http or self._http).request(
             "POST",
             ORDERS_PATH,
-            headers={"X-Idempotency-Key": self._idempotency_key(reference)},
+            headers={"X-Idempotency-Key": key or self._idempotency_key(reference)},
             json=body,
         )
         if response.status_code == HTTPStatus.PAYMENT_REQUIRED:
