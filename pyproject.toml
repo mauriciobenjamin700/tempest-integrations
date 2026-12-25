@@ -1,0 +1,167 @@
+[project]
+name = "tempest-integrations"
+version = "0.1.0"
+description = "Framework-free clients for third-party services: OpenPix, Mercado Pago, Stripe, WhatsApp (zap), RevenueCat, Google Places, Apify, LinkedIn and Google Drive. Works with FastAPI, Django or a plain script."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Mauricio Benjamin" }]
+keywords = ["payments", "pix", "openpix", "mercado-pago", "stripe", "revenuecat", "webhooks", "django", "tempest"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+# No upper bounds: a cap here caps every consumer's lock. The floors are the
+# ones tempest-fastapi-sdk declares for the same packages.
+dependencies = [
+    "httpx>=0.28.1",
+    "pydantic[email]>=2.13.5",
+    "tempest-common>=0.7.1",
+]
+
+[project.optional-dependencies]
+# RSA verification of the OpenPix webhook, imported on the first verify.
+openpix = ["cryptography>=50.0.1"]
+# RS256 assertion of a service account, imported on the first token.
+google-drive = ["cryptography>=50.0.1", "pyjwt>=2.13.0"]
+# PlaceSchema and Coordinate, imported by the two places clients.
+places = ["tempest-geo>=0.2.0"]
+# The WebSocket client of the zap gateway.
+zap-ws = ["websockets>=17.1"]
+all = ["tempest-integrations[google-drive,openpix,places,zap-ws]"]
+
+[project.urls]
+Homepage = "https://github.com/mauriciobenjamin700/tempest-integrations"
+Documentation = "https://mauriciobenjamin700.github.io/tempest-integrations/"
+Repository = "https://github.com/mauriciobenjamin700/tempest-integrations"
+Changelog = "https://github.com/mauriciobenjamin700/tempest-integrations/blob/main/CHANGELOG.md"
+
+[build-system]
+# Floor and cap as in tempest-fastapi-sdk (#436 there): the backend that
+# builds a release is pinned to a major someone built with on purpose.
+requires = ["hatchling>=1.32.4,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+exclude = [".claude", ".agent-*.md", "CLAUDE.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["tempest_integrations"]
+exclude = ["**/CLAUDE.md"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-timeout>=2.4.0",
+    "pytest-xdist>=3.8.0",
+    "pyyaml>=6.0.3",
+    "ruff==0.16.5",
+    "tempest-fastapi-sdk[cli]",
+    "types-pyyaml>=6.0.12",
+]
+docs = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.7.7",
+    "mkdocstrings[python]>=1.0.6",
+    "pymdown-extensions>=11.0.2",
+    "mkdocs-static-i18n>=1.3.1",
+]
+
+# The code generator behind scripts/regen_*.py lives in the SDK
+# (tempest_fastapi_sdk.openapi, --runtime common, unreleased after 1.9.0). It
+# is a tool of this repository, never a dependency of the package: no module
+# under tempest_integrations imports it (tests/test_no_framework_import_guard.py).
+[tool.uv.sources]
+tempest-fastapi-sdk = { git = "https://github.com/mauriciobenjamin700/tempest-fastapi-sdk", rev = "48c94a7b9175b887f46e4397b443f140e9647b3b" }
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = [".", "tests"]
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "N", "SIM", "RUF", "ANN"]
+ignore = [
+    "B008",
+    "B006",
+    # Same reasons as tempest-fastapi-sdk: PEP 695 class generics change
+    # variance, and `type X = ...` aliases change what pydantic emits.
+    "UP046",
+    "UP040",
+    # `Any` is a legitimate annotation; the rule is that things are annotated.
+    "ANN401",
+    "ANN002",
+    "ANN003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"**/__init__.py" = ["F401"]
+# `__all__` lists the generated names so a strict type-checker accepts them
+# as re-exports; they reach the module through the TYPE_CHECKING star import,
+# which is exactly what F405 reports.
+"tempest_integrations/payment/openpix/__init__.py" = ["F405"]
+"tempest_integrations/payment/mercado_pago/__init__.py" = ["F405"]
+"tempest_integrations/messaging/zap/__init__.py" = ["F405"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+plugins = ["pydantic.mypy", "tempest_common.mypy"]
+
+[tool.pydantic-mypy]
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "-n",
+    "auto",
+    "-m",
+    "not network",
+]
+markers = [
+    "network: reaches a real third-party endpoint over the internet; opt-in",
+]
+timeout = 300
+timeout_method = "thread"

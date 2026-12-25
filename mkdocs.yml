@@ -1,0 +1,153 @@
+site_name: tempest-integrations
+site_description: >-
+  Typed async clients for third-party providers, without a web framework:
+  payments, messaging, subscriptions, places, scraping, social and storage.
+site_url: https://mauriciobenjamin700.github.io/tempest-integrations/
+repo_url: https://github.com/mauriciobenjamin700/tempest-integrations
+repo_name: mauriciobenjamin700/tempest-integrations
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Mauricio Benjamin — MIT License
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - content.code.annotate
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+# docs/CLAUDE.md would be agent instructions, not a page.
+exclude_docs: |
+  CLAUDE.md
+
+plugins:
+  - search
+  # PT-BR is the default locale (files without suffix); EN-US lives in
+  # `<page>.en.md` and is served under /en/.
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: pt
+          name: Português (BR)
+          default: true
+          build: true
+        - locale: en
+          name: English (US)
+          build: true
+          site_name: tempest-integrations
+          nav:
+            - Home: index.md
+            - Installation: installation.md
+            - Recipes:
+              - Apify: recipes/apify.md
+              - Google Drive: recipes/google-drive.md
+              - LinkedIn: recipes/linkedin.md
+              - Mercado Pago: recipes/mercado-pago.md
+              - OpenPix: recipes/openpix.md
+              - Pix with several providers: recipes/pix-providers.md
+              - Places: recipes/places.md
+              - RevenueCat: recipes/revenuecat.md
+              - Stripe: recipes/stripe.md
+              - Testing with fakes: recipes/testing.md
+              - zap (WhatsApp): recipes/zap.md
+            - Coming from tempest-fastapi-sdk: from-sdk.md
+            - Reference:
+              - Index: reference.md
+              - tempest_integrations.errors: reference/errors.md
+              - tempest_integrations.messaging: reference/messaging.md
+              - tempest_integrations.payment: reference/payment.md
+              - tempest_integrations.places: reference/places.md
+              - tempest_integrations.scraping: reference/scraping.md
+              - tempest_integrations.social: reference/social.md
+              - tempest_integrations.storage: reference/storage.md
+              - tempest_integrations.subscriptions: reference/subscriptions.md
+              - tempest_integrations.testing: reference/testing.md
+  # Each locale renders the reference, so every object has two primary URLs
+  # (`reference/...` and `en/reference/...`); a cross-reference resolves to
+  # the one in its own locale.
+  - autorefs:
+      resolve_closest: true
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: google
+            show_source: false
+            show_root_heading: false
+            show_root_toc_entry: false
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            filters: ["!^_"]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Início: index.md
+  - Instalação: installation.md
+  - Receitas:
+    - Apify: recipes/apify.md
+    - Google Drive: recipes/google-drive.md
+    - LinkedIn: recipes/linkedin.md
+    - Lugares: recipes/places.md
+    - Mercado Pago: recipes/mercado-pago.md
+    - OpenPix: recipes/openpix.md
+    - Pix com vários provedores: recipes/pix-providers.md
+    - RevenueCat: recipes/revenuecat.md
+    - Stripe: recipes/stripe.md
+    - Testes com dublês: recipes/testing.md
+    - zap (WhatsApp): recipes/zap.md
+  - Vindo do tempest-fastapi-sdk: from-sdk.md
+  - Referência:
+    - Índice: reference.md
+    - tempest_integrations.errors: reference/errors.md
+    - tempest_integrations.messaging: reference/messaging.md
+    - tempest_integrations.payment: reference/payment.md
+    - tempest_integrations.places: reference/places.md
+    - tempest_integrations.scraping: reference/scraping.md
+    - tempest_integrations.social: reference/social.md
+    - tempest_integrations.storage: reference/storage.md
+    - tempest_integrations.subscriptions: reference/subscriptions.md
+    - tempest_integrations.testing: reference/testing.md

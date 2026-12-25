@@ -1,0 +1,588 @@
+"""The Mercado Pago surface except the Payments API, ready to import.
+
+``pip install tempest-integrations`` and you have the 305 Mercado Pago
+schemas and 132 operations — Checkout Pro preferences, orders,
+subscriptions, Point, chargebacks — plus the pieces the specification does
+not describe.
+
+.. code-block:: python
+
+    from tempest_common.http import HTTPClient
+    from tempest_integrations.payment.mercado_pago import (
+        DEFAULT_BASE_URL,
+        MercadoPagoClient,
+        PreferenceRequest,
+    )
+
+    http: HTTPClient = HTTPClient(
+        base_url=DEFAULT_BASE_URL,
+        default_headers={"Authorization": "Bearer <your access token>"},
+    )
+    client: MercadoPagoClient = MercadoPagoClient(http)
+
+The generated half is **checked in, not written by hand**:
+``scripts/regen_mercado_pago.py`` produces it from the pinned specification
+in ``vendor/mercadopago-openapi.yaml``, and a drift test fails if the files
+on disk differ from what that script produces.
+
+Two halves, and it is worth knowing which is which:
+
+- **Generated** — ``MercadoPagoClient`` and the schema classes, from Mercado
+  Pago's own OpenAPI. ``scripts/mercadopago_overlay.py`` corrects the document
+  where the API or the provider's Python SDK disagrees with it, and leaves out
+  what the provider is retiring. An ``operationId`` in the document names the
+  method.
+- **Hand-written** — ``DEFAULT_BASE_URL`` (the spec declares a single
+  server: what separates test from production is the token, not the host),
+  ``MercadoPagoEventEnum``, the webhook verification, and the money helpers
+  (the spec types money as ``number`` and states it in **reais**).
+
+!!! warning "Money here is reais, not cents"
+    The mirror image of OpenPix, which states cents inside a float. Use
+    :func:`to_cents` / :func:`from_cents` at the boundary and keep integers
+    inside your own code — mixing the two units up is a factor-of-100 error
+    in the direction nobody notices until a customer is charged 100x.
+
+!!! warning "Charge through the Orders API"
+    The provider's dashboard labels the Payments API (``/v1/payments``)
+    *"Esta API será descontinuada em breve"*, and this package no longer
+    models it. Pix and card go through ``/v1/orders`` — the
+    ``MercadoPagoPixProvider`` and ``MercadoPagoCardProvider`` adapters in
+    :mod:`tempest_integrations.payment.adapters` do it over the
+    canonical contracts.
+
+!!! warning "The webhook signature is ported, and seen live on one topic"
+    The vendored specification does not describe it, so the algorithm comes
+    from Mercado Pago's own validator (``mercadopago/sdk-nodejs``, commit
+    ``99857f33``) and every rule is pinned by a test. Real ``order``
+    deliveries have been verified; the other topics have not been checked
+    against one. See
+    :mod:`~tempest_integrations.payment.mercado_pago.webhooks`
+    for what is verified and what is still assumed — and note that QR Code
+    notifications are not signed at all.
+
+!!! note "The schemas load on first use, not on import"
+    Building the models is the expensive part, and importing this package
+    for ``to_cents`` alone should not pay it, so the generated modules are
+    resolved lazily through :pep:`562`.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from tempest_integrations.payment.mercado_pago.environment import (
+    DEFAULT_BASE_URL as DEFAULT_BASE_URL,
+)
+from tempest_integrations.payment.mercado_pago.events import (
+    MercadoPagoEventEnum as MercadoPagoEventEnum,
+)
+from tempest_integrations.payment.mercado_pago.money import (
+    format_amount as format_amount,
+)
+from tempest_integrations.payment.mercado_pago.money import (
+    from_cents as from_cents,
+)
+from tempest_integrations.payment.mercado_pago.money import (
+    to_cents as to_cents,
+)
+
+if TYPE_CHECKING:
+    from tempest_integrations.payment.mercado_pago.client import *  # noqa: F403
+    from tempest_integrations.payment.mercado_pago.schemas import *  # noqa: F403
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        DEFAULT_SIGNATURE_VERSIONS as DEFAULT_SIGNATURE_VERSIONS,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        DEFAULT_TOLERANCE_SECONDS as DEFAULT_TOLERANCE_SECONDS,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        MERCADO_PAGO_DATA_ID_QUERY as MERCADO_PAGO_DATA_ID_QUERY,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        MERCADO_PAGO_REQUEST_ID_HEADER as MERCADO_PAGO_REQUEST_ID_HEADER,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        MERCADO_PAGO_SIGNATURE_HEADER as MERCADO_PAGO_SIGNATURE_HEADER,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        MercadoPagoWebhookEvent as MercadoPagoWebhookEvent,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        SignatureHeader as SignatureHeader,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        build_manifest as build_manifest,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        parse_event as parse_event,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        parse_signature_header as parse_signature_header,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        sign_manifest as sign_manifest,
+    )
+    from tempest_integrations.payment.mercado_pago.webhooks import (
+        verify_signature as verify_signature,
+    )
+
+_HAND_WRITTEN: tuple[str, ...] = (
+    "DEFAULT_BASE_URL",
+    "DEFAULT_SIGNATURE_VERSIONS",
+    "DEFAULT_TOLERANCE_SECONDS",
+    "MERCADO_PAGO_DATA_ID_QUERY",
+    "MERCADO_PAGO_REQUEST_ID_HEADER",
+    "MERCADO_PAGO_SIGNATURE_HEADER",
+    "MercadoPagoEventEnum",
+    "MercadoPagoWebhookEvent",
+    "SignatureHeader",
+    "build_manifest",
+    "format_amount",
+    "from_cents",
+    "parse_event",
+    "parse_signature_header",
+    "sign_manifest",
+    "to_cents",
+    "verify_signature",
+)
+"""Names this package defines itself.
+
+Those in :data:`_LAZY_WEBHOOK_NAMES` load on first access, the others on
+import.
+"""
+
+
+_LAZY_WEBHOOK_NAMES: frozenset[str] = frozenset(
+    {
+        "DEFAULT_SIGNATURE_VERSIONS",
+        "DEFAULT_TOLERANCE_SECONDS",
+        "MERCADO_PAGO_DATA_ID_QUERY",
+        "MERCADO_PAGO_REQUEST_ID_HEADER",
+        "MERCADO_PAGO_SIGNATURE_HEADER",
+        "MercadoPagoWebhookEvent",
+        "SignatureHeader",
+        "build_manifest",
+        "parse_event",
+        "parse_signature_header",
+        "sign_manifest",
+        "verify_signature",
+    }
+)
+"""Webhook names, resolved on first access rather than at import."""
+
+
+_GENERATED_MODULES: tuple[str, ...] = ("schemas", "client")
+"""Submodules holding the generated code, in dependency order."""
+
+
+def _generated_names() -> dict[str, str]:
+    """Map every generated name to the submodule that defines it.
+
+    Returns:
+        dict[str, str]: ``{name: submodule}``, built by importing the
+        generated modules. Called only from :func:`__getattr__` and
+        :func:`__dir__`, so importing this package does not trigger it.
+
+    Imports go through :func:`importlib.import_module` rather than
+    ``from . import schemas``. The ``from`` form asks the **package** for
+    the attribute, which lands back in :func:`__getattr__`, which calls
+    this — unbounded recursion, and the traceback blames the last frame
+    rather than the loop.
+    """
+    from importlib import import_module
+
+    mapping: dict[str, str] = {}
+    for module_name in _GENERATED_MODULES:
+        module = import_module(f"{__name__}.{module_name}")
+        mapping.update(dict.fromkeys(module.__all__, module_name))
+    return mapping
+
+
+if not TYPE_CHECKING:
+
+    def __getattr__(name: str) -> Any:
+        """Resolve a generated name, or a generated submodule, on first access.
+
+        Args:
+            name (str): The attribute being looked up.
+
+        Returns:
+            Any: The generated class, client, constant or submodule.
+
+        Raises:
+            AttributeError: If no generated module defines ``name``.
+
+        The schema classes are resolved through this hook rather than
+        imported at module level: the list is regenerated from the
+        specification, and importing them eagerly would build every model on
+        ``import``. The cost is that a **typo** also loads the generated
+        modules before failing — paid once, on an access that was going to
+        raise anyway.
+        """
+        from importlib import import_module
+
+        if name in _GENERATED_MODULES or name == "webhooks":
+            module = import_module(f"{__name__}.{name}")
+            globals()[name] = module
+            return module
+
+        if name in _LAZY_WEBHOOK_NAMES:
+            value = getattr(import_module(f"{__name__}.webhooks"), name)
+            globals()[name] = value
+            return value
+
+        module_name = _generated_names().get(name)
+        if module_name is None:
+            raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+        value = getattr(import_module(f"{__name__}.{module_name}"), name)
+        globals()[name] = value
+        return value
+
+
+def __dir__() -> list[str]:
+    """List everything importable from this package.
+
+    Returns:
+        list[str]: Hand-written names plus every generated one, sorted, so
+        autocompletion and ``help()`` see the whole surface.
+
+    This does load the generated modules. That is the right trade: someone
+    running ``dir()`` is exploring the API, which is exactly when the full
+    list is worth the wait.
+    """
+    return sorted({*_HAND_WRITTEN, *_generated_names()})
+
+
+__all__: list[str] = [
+    "DEFAULT_BASE_URL",
+    "DEFAULT_SIGNATURE_VERSIONS",
+    "DEFAULT_TOLERANCE_SECONDS",
+    "MERCADO_PAGO_DATA_ID_QUERY",
+    "MERCADO_PAGO_REQUEST_ID_HEADER",
+    "MERCADO_PAGO_SIGNATURE_HEADER",
+    "AddOrderTransactionBody",
+    "AddOrderTransactionResponse",
+    "Address",
+    "AttachClaimFileResponse",
+    "AuthenticatedUser",
+    "AuthenticatedUserCompany",
+    "AuthenticatedUserIdentification",
+    "AuthenticatedUserPhone",
+    "AuthenticatedUserThumbnail",
+    "AuthorizedPayment",
+    "AuthorizedPaymentPayment",
+    "AuthorizedPaymentSearchResult",
+    "AuthorizedPaymentStatus",
+    "AutoRecurring",
+    "AutoRecurringFreeTrial",
+    "AutoRecurringFrequencyType",
+    "BankAccount",
+    "BankAccountAccountType",
+    "CaptureOrderResponse",
+    "Card",
+    "CardCardholder",
+    "CardDetails",
+    "CardIssuer",
+    "CardPaymentMethod",
+    "CardSecurityCode",
+    "CardSecurityCodeMode",
+    "CardToken",
+    "CardTokenCardholder",
+    "CardTokenRequest",
+    "CardTokenRequestCardholder",
+    "CardTokenStatus",
+    "ChargebackSearchPaging",
+    "ChargebackSearchResponse",
+    "Claim",
+    "ClaimEvidence",
+    "ClaimEvidenceType",
+    "ClaimHistoryEntry",
+    "ClaimHistoryEntryChangedBy",
+    "ClaimMessage",
+    "ClaimMessageAttachmentsItem",
+    "ClaimMessageFrom",
+    "ClaimMessageFromRole",
+    "ClaimPlayersItem",
+    "ClaimPlayersItemRole",
+    "ClaimReason",
+    "ClaimResource",
+    "ClaimSearchResult",
+    "ClaimStage",
+    "ClaimStatus",
+    "ClaimType",
+    "ConfirmCashoutQrBody",
+    "ConfirmCashoutQrBodyStatus",
+    "CreateAdvancedPaymentBody",
+    "CreateAdvancedPaymentBodyPayer",
+    "CreateAdvancedPaymentBodyWalletPayment",
+    "CreateAdvancedPaymentResponse",
+    "CreateAdvancedPaymentResponsePayer",
+    "CreateAdvancedPaymentResponseWalletPayment",
+    "CreateMerchantOrderBody",
+    "CreateMerchantOrderBodyPayer",
+    "CreateMerchantOrderBodySiteId",
+    "CreateMerchantOrderResponse",
+    "CreateMerchantOrderResponseCollector",
+    "CreateMerchantOrderResponseOrderStatus",
+    "CreateMerchantOrderResponsePayer",
+    "CreateOAuthTokenBody",
+    "CreateOAuthTokenBodyGrantType",
+    "CreateOAuthTokenResponse",
+    "CreatePayoutBody",
+    "CreatePayoutBodyTransactionsItem",
+    "CreatePointPaymentIntentBody",
+    "CreatePointPaymentIntentBodyPayment",
+    "CreatePointPaymentIntentBodyPaymentType",
+    "CreatePointPaymentIntentResponse",
+    "CreatePointPaymentIntentResponseStatus",
+    "CreatePointRefundIntentBody",
+    "CreatePointRefundIntentResponse",
+    "CreateQrIntegratorConfigBody",
+    "CreateStoreBody",
+    "CreateTerminalActionBody",
+    "CreateTerminalActionBodyConfig",
+    "CreateTerminalActionBodyContent",
+    "CreateTerminalActionBodyType",
+    "CreateTerminalActionResponse",
+    "CreateTerminalActionResponseStatus",
+    "CreateWalletAgreementBody",
+    "CreateWalletAgreementBodyAgreementData",
+    "CreateWalletAgreementBodyExternalUser",
+    "CreateWalletAgreementResponse",
+    "CreateWalletDiscountBody",
+    "CreateWalletDiscountResponse",
+    "CreateWalletDiscountResponseDiscount",
+    "CreateWalletPayerTokenBody",
+    "CreateWalletPayerTokenResponse",
+    "CurrencyId",
+    "Customer",
+    "CustomerCreateRequest",
+    "CustomerRequest",
+    "CustomerResponse",
+    "CustomerResponseStatus",
+    "CustomerSearchResult",
+    "DigitalWallet",
+    "DigitalWalletProvider",
+    "Error",
+    "ErrorCause",
+    "ExportSubscriptionsSort",
+    "GetAdvancedPaymentResponse",
+    "GetAdvancedPaymentResponsePayer",
+    "GetAdvancedPaymentResponseWalletPayment",
+    "GetChargebackResponse",
+    "GetChargebackResponseDocumentationStatus",
+    "GetClaimFileResponse",
+    "GetInstallmentsResponseItem",
+    "GetInstallmentsResponseItemIssuer",
+    "GetInstallmentsResponseItemPayerCostsItem",
+    "GetMerchantOrderResponse",
+    "GetMerchantOrderResponseCollector",
+    "GetMerchantOrderResponsePayer",
+    "GetPointRefundIntentResponse",
+    "GetTerminalActionResponse",
+    "GetWalletAgreementResponse",
+    "GetWalletAgreementResponseAgreementData",
+    "GetWalletAgreementResponseExternalUser",
+    "GetWalletAgreementResponseSiteId",
+    "GetWalletAgreementResponseStatus",
+    "Identification",
+    "ListIdentificationTypesResponseItem",
+    "ListIdentificationTypesResponseItemType",
+    "ListPaymentMethodsResponseItem",
+    "ListPaymentMethodsResponseItemDeferredCapture",
+    "ListPaymentMethodsResponseItemFinancialInstitutionsItem",
+    "ListPaymentMethodsResponseItemProcessingModesItem",
+    "ListPaymentMethodsResponseItemStatus",
+    "ListPointDevicesResponse",
+    "ListPointDevicesResponseDevicesItem",
+    "ListPointDevicesResponseDevicesItemOperatingMode",
+    "ListTerminalsResponse",
+    "ListTerminalsResponseTerminalsItem",
+    "MediationResolution",
+    "MediationResolutionType",
+    "MercadoPagoClient",
+    "MercadoPagoEventEnum",
+    "MercadoPagoWebhookEvent",
+    "MerchantAnalyticsResponse",
+    "MerchantAnalyticsResponsePeriod",
+    "MerchantAnalyticsResponseTopCustomersItem",
+    "MerchantCreateRequest",
+    "MerchantListResponse",
+    "MerchantOrder",
+    "MerchantOrderPaymentsItem",
+    "MerchantOrderStatus",
+    "MerchantResponse",
+    "MerchantResponseStatus",
+    "MerchantUpdateRequest",
+    "Money",
+    "Order",
+    "OrderConfig",
+    "OrderConfigOnline",
+    "OrderConfigOnlineTransactionSecurity",
+    "OrderConfigOnlineTransactionSecurityLiabilityShift",
+    "OrderConfigOnlineTransactionSecurityValidation",
+    "OrderItem",
+    "OrderPayer",
+    "OrderPayerAddress",
+    "OrderPayerEntityType",
+    "OrderPayerIdentification",
+    "OrderPayerPhone",
+    "OrderPayment",
+    "OrderPaymentMethod",
+    "OrderPaymentMethodType",
+    "OrderRefundRequest",
+    "OrderRefundRequestTransactionsItem",
+    "OrderRequest",
+    "OrderRequestAdditionalInfo",
+    "OrderRequestAdditionalInfoPayer",
+    "OrderRequestCaptureMode",
+    "OrderRequestIntegrationData",
+    "OrderRequestProcessingMode",
+    "OrderRequestType",
+    "OrderSearchResult",
+    "OrderSearchResultPaging",
+    "OrderShipment",
+    "OrderShipmentAddress",
+    "OrderStatus",
+    "OrderStatusDetail",
+    "OrderTransactionPayment",
+    "OrderTransactionPaymentPaymentMethod",
+    "OrderTransactionPaymentPaymentMethodTransactionSecurity",
+    "OrderTransactionPaymentPaymentMethodTransactionSecurity2",
+    "OrderTransactionPaymentStatus",
+    "OrderTransactionPaymentStatusDetail",
+    "OrderTransactions",
+    "OrderTransactions2",
+    "Pagination",
+    "Payer",
+    "PayerType",
+    "PaymentAnalyticsResponse",
+    "PaymentAnalyticsResponsePeriod",
+    "PaymentFees",
+    "PaymentListResponse",
+    "PaymentMethod",
+    "PaymentMethodListResponse",
+    "PaymentMethodStoreRequest",
+    "PaymentMethodType",
+    "PaymentResponse",
+    "PaymentResponseStatus",
+    "Phone",
+    "Pos",
+    "PosRequest",
+    "Preference",
+    "PreferenceBackUrls",
+    "PreferenceItem",
+    "PreferencePayer",
+    "PreferencePaymentMethods",
+    "PreferencePaymentMethodsExcludedPaymentMethodsItem",
+    "PreferencePaymentMethodsExcludedPaymentTypesItem",
+    "PreferenceRequest",
+    "PreferenceRequestAutoReturn",
+    "PreferenceRequestDifferentialPricing",
+    "PreferenceShipments",
+    "PreferenceShipmentsMode",
+    "ProcessTransactionIntentBody",
+    "ProcessTransactionIntentBodyPointOfInteraction",
+    "ProcessTransactionIntentBodyTransaction",
+    "Refund",
+    "RefundListResponse",
+    "RefundOrderResponse",
+    "RefundRefundMode",
+    "RefundResponse",
+    "RefundResponseStatus",
+    "RefundSource",
+    "RefundStatus",
+    "ReportConfig",
+    "ReportConfigColumnsItem",
+    "ReportConfigFrequency",
+    "ReportConfigFrequencyType",
+    "ReportConfigSeparator",
+    "ReportConfigSftpInfo",
+    "ReportEntry",
+    "ReportEntryStatus",
+    "ReportListResult",
+    "ReportRequest",
+    "ReportTask",
+    "ReportTaskStatus",
+    "SaveCardRequest",
+    "SearchMerchantOrdersResponse",
+    "SearchMerchantOrdersResponseCollector",
+    "SearchMerchantOrdersResponsePayer",
+    "SearchPosResponse",
+    "SearchPreferencesResponse",
+    "SearchStoresResponse",
+    "SearchSubscriptionPlansCriteria",
+    "SendMessageRequest",
+    "SignatureHeader",
+    "Store",
+    "StoreBusinessHours",
+    "StoreBusinessHoursMondayItem",
+    "StoreLocation",
+    "StoreRequest",
+    "StoreRequestBusinessHours",
+    "StoreRequestBusinessHoursMondayItem",
+    "StoreRequestLocation",
+    "StoredPaymentMethodResponse",
+    "Subscription",
+    "SubscriptionCreateRequest",
+    "SubscriptionPlan",
+    "SubscriptionPlanRequest",
+    "SubscriptionPlanRequestPaymentMethodsAllowed",
+    "SubscriptionPlanRequestPaymentMethodsAllowedPaymentMeth",
+    "SubscriptionPlanRequestPaymentMethodsAllowedPaymentType",
+    "SubscriptionPlanStatus",
+    "SubscriptionRequest",
+    "SubscriptionRequestStatus",
+    "SubscriptionResponse",
+    "SubscriptionResponseFrequency",
+    "SubscriptionResponseStatus",
+    "SubscriptionSearchResult",
+    "SubscriptionSummarized",
+    "SubscriptionUpdateRequest",
+    "UpdateAdvancedPaymentBody",
+    "UpdateAdvancedPaymentBodyStatus",
+    "UpdateAdvancedPaymentBodyWalletPayment",
+    "UpdateAdvancedPaymentResponse",
+    "UpdateAdvancedPaymentResponsePayer",
+    "UpdateAdvancedPaymentResponseWalletPayment",
+    "UpdateCardRequest",
+    "UpdateCardRequestCardholder",
+    "UpdateChargebackBody",
+    "UpdateChargebackBodyFilesItem",
+    "UpdateMerchantOrderBody",
+    "UpdateMerchantOrderBodyPayer",
+    "UpdateOrderTransactionBody",
+    "UpdateTerminalOperationModeBody",
+    "UpdateTerminalOperationModeBodyTerminalsItem",
+    "UploadShippingEvidenceBody",
+    "UploadShippingEvidenceBodyType",
+    "ValidateWalletCouponBody",
+    "ValidateWalletCouponResponse",
+    "ValidateWalletCouponResponseStatus",
+    "ValidationResponse",
+    "ValidationResponseErrorsItem",
+    "WebhookEvent",
+    "WebhookEventEventType",
+    "WebhookEventListResponse",
+    "WebhookNotification",
+    "WebhookNotificationAction",
+    "WebhookNotificationData",
+    "WebhookNotificationType",
+    "WebhookSignatureHeader",
+    "build_manifest",
+    "format_amount",
+    "from_cents",
+    "parse_event",
+    "parse_signature_header",
+    "sign_manifest",
+    "to_cents",
+    "verify_signature",
+]
+"""Every public name, generated and hand-written.
+
+Rewritten by ``scripts/regen_mercado_pago.py``. A wildcard under
+``TYPE_CHECKING`` makes the generated symbols visible to a type-checker but
+does **not** mark them re-exported, so listing them here is what lets a
+consumer import them under basedpyright and Pylance strict.
+"""

@@ -1,0 +1,82 @@
+# Changelog
+
+Todas as mudanças relevantes deste pacote. O formato segue o
+[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento,
+o [SemVer](https://semver.org/lang/pt-BR/).
+
+## [Unreleased]
+
+## [0.1.0] — 2026-12-24
+
+### Adicionado
+
+- Clientes de `tempest_fastapi_sdk.integrations`, sem framework web: OpenPix,
+  Mercado Pago, Stripe, zap (HTTP e WebSocket), RevenueCat, Google Places,
+  gmaps-scraper, Apify, LinkedIn e Google Drive
+  (mauriciobenjamin700/tempest-fastapi-sdk#1237).
+- `parse_event` em `payment.openpix` e `payment.mercado_pago`, e
+  `parse_delivery` em `messaging.zap`: leem o corpo já verificado de um
+  webhook, sem depender do `Depends` do FastAPI.
+- `verify_signature` em `messaging.zap`: confere o header `x-zap-signature`,
+  exige o prefixo `sha256=` e recusa tudo com o segredo vazio.
+- `OpenPixSignatureVerifier` em `payment.openpix` e `ZapSignatureVerifier` em
+  `messaging.zap`: os tipos que o `webhook_verifier` de cada um devolve. O
+  `verify` deles aceita `None` como assinatura.
+- `verify_authorization`, `verify_signature` e `parse_webhook` em
+  `subscriptions.revenuecat`: autenticam e leem o webhook do RevenueCat.
+- `tempest_integrations.testing`: dublês de cinco clientes (`FakeZapClient`,
+  `FakeRevenueCatClient`, `FakeApifyClient`, `FakeLinkedInClient` e
+  `FakeGmapsScraperClient`), dos contratos de pagamento (`FakePixProvider`,
+  `FakeCardProvider` e `FakePayoutProvider`) e da Orders API do Mercado Pago
+  (`FakeMercadoPagoOrdersAPI`).
+- Erros próprios, sobre `TempestError`, em `tempest_integrations.errors`.
+
+### Corrigido
+
+- O CNPJ com letras chega inteiro ao Mercado Pago, com o tipo `CNPJ`. O pedido
+  levava só os dígitos dele, e com três letras saía como CPF
+  (mauriciobenjamin700/tempest-fastapi-sdk#1258).
+- `payment.openpix.decode_public_key` recusa com `ValueError` a chave copiada
+  pela metade. Só com a linha `BEGIN` conferida, o serviço subia e recusava
+  toda entrega legítima.
+- O type-checker acusa um nome que não existe em `messaging.zap`,
+  `payment.adapters`, `payment.mercado_pago`, `payment.openpix`,
+  `payment.stripe` e `testing`. O `__getattr__` que carrega os nomes sob
+  demanda ficava à vista dele, e `from tempest_integrations.payment.stripe
+  import StrpeClient` passava no `mypy --strict`.
+- Sem o extra, `places`, `messaging.zap_ws` e `FakeGmapsScraperClient`
+  levantam `ImportError` com o comando que o instala, como `openpix` e
+  `google-drive` já faziam.
+- `payment.mercado_pago`, `messaging.zap_ws` e `testing.mercado_pago` resolvem
+  como atributo depois de `import tempest_integrations`, como os outros
+  subpacotes. Davam `AttributeError` a quem não os tinha importado.
+- `GoogleDriveSettingsProtocol` aceita settings `frozen` no type-checker: uma
+  dataclass, uma classe do pydantic-settings ou o `GoogleDriveSettings` do SDK.
+
+### Segurança
+
+- Todo verificador de webhook responde `False`, sem levantar exceção, ao que
+  não é uma entrega válida (`tests/integrations/test_webhook_refusals.py`):
+  - segredo em branco, e não só o vazio: um arquivo de segredo que só tem a
+    quebra de linha não vira chave;
+  - timestamp que relógio nenhum alcança, do que não cabe num float ao que
+    passa do limite de dígitos do `int`;
+  - byte acima de `0x7f` em qualquer posição de qualquer header lido, seja como
+    surrogate (aiohttp), seja em latin-1 (Starlette);
+  - header ausente: `None`, o que `headers.get` devolve, é aceito na assinatura
+    dos verificadores e dos `parse_signature_header`, e é recusa.
+- JSON aninhado além do que o `json` lê (perto de 10 mil níveis no Python 3.12)
+  tem o resultado de um corpo que não é JSON, e não `RecursionError`: evento
+  vazio em `parse_event` (OpenPix, Mercado Pago e Stripe) e em `parse_delivery`
+  (zap), `InvalidInputError` em `parse_webhook` (RevenueCat). As células JSON
+  do CSV do gmaps-scraper seguem a mesma regra: a linha entra sem o campo.
+
+### Diferente do SDK
+
+- `social.linkedin.linkedin_http_client` manda cada requisição uma vez só. O
+  padrão do `tempest-fastapi-sdk` repete até 3 vezes, e um `publish_post` cuja
+  resposta se perde publica de novo. Para repetir, passe `retry_policy=`; um
+  `HTTPClient` montado à mão fica com a política dele.
+- `messaging.zap_ws.ZapStream` levanta `ZapStreamFrameError` para uma mensagem
+  que não é JSON, com a mensagem em `payload`, e a conexão continua aberta. No
+  SDK saía `json.JSONDecodeError`.
