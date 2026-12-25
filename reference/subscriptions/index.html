@@ -1374,10 +1374,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SubscriptionState
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.normalize" class="md-nav__link">
     <span class="md-ellipsis">
       
         normalize
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.subscription_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        subscription_state
       
     </span>
   </a>
@@ -1802,10 +1824,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SubscriptionState
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.normalize" class="md-nav__link">
     <span class="md-ellipsis">
       
         normalize
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.subscriptions.revenuecat.snapshot.subscription_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        subscription_state
       
     </span>
   </a>
@@ -3898,6 +3942,9 @@ that justifies it:</p>
   RevenueCat documents that new event types may appear without an API
   version change.</li>
 </ul>
+<p>An event is one moment. For what is true now, read the customer with
+<code>GET /subscribers</code> and pass the answer to :func:<code>subscription_state</code>, which
+returns a :class:<code>SubscriptionState</code>.</p>
 
 
 
@@ -4265,6 +4312,226 @@ that received them.</p>
 
 </div>
 
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SubscriptionState</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What a customer has at one instant, read from <code>GET /subscribers</code>.</p>
+<p>It describes <strong>one</strong> entitlement, the one :func:<code>subscription_state</code>
+chose. When :attr:<code>is_active</code> is <code>False</code> and :attr:<code>entitlement_id</code> is
+set, the fields describe the entitlement that ended last.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.is_active">is_active</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the entitlement grants access.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.entitlement_id">entitlement_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The entitlement described here; <code>None</code>
+when the customer has none of the ones asked for.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.active_entitlement_ids">active_entitlement_ids</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every active entitlement
+among the ones asked for, sorted.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.product_id">product_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Product that grants it. RevenueCat may leave
+it out while it cannot validate the purchase with the store.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.expires_at">expires_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When access ends, UTC, grace period
+included; <code>None</code> for lifetime or for no entitlement.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.is_lifetime">is_lifetime</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the entitlement never expires.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.will_renew">will_renew</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the store is expected to charge
+again; <code>None</code> when the purchase is not in the answer. <code>True</code>
+on an expired entitlement means a renewal not confirmed yet.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.is_trial">is_trial</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the period is a free trial.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.is_sandbox">is_sandbox</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the purchase is a sandbox one;
+<code>None</code> when the purchase is not in the answer.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.in_grace_period">in_grace_period</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether access continues only because the
+store is still retrying a failed charge.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.unsubscribed_at">unsubscribed_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When auto-renew was turned off.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.billing_issue_at">billing_issue_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a charge failed; cleared by
+RevenueCat once it is solved.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState.refunded_at">refunded_at</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a refund was detected. It does not
+say that access ended: read :attr:<code>is_active</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
 
 <div class="doc doc-object doc-function">
 
@@ -4337,6 +4604,170 @@ so the service can log it and move on.</p>
             <td>
               <div class="doc-md-description">
                 <p>The state and the fields that go with it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tempest_integrations.subscriptions.revenuecat.snapshot.subscription_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">subscription_state</span>
+
+
+<a href="#tempest_integrations.subscriptions.revenuecat.snapshot.subscription_state" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">subscription_state</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">info</span><span class="p">:</span> <span class="n">RevenueCatCustomerInfo</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">at</span><span class="p">:</span> <span class="n">datetime</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">entitlement_ids</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SubscriptionState</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Reduce the answer of <code>GET /subscribers</code> to one state at <code>at</code>.</p>
+<p>Among the active entitlements it picks a lifetime one first, then the one
+that ends last. With none active, it describes the one that ended last,
+with <code>is_active=False</code>. It never raises because of a missing field.</p>
+<p>The rules, and the RevenueCat page behind each:</p>
+<ul>
+<li><code>entitlements</code> lists expired ones too, and <code>expires_date</code> is null
+  for lifetime
+  (https://www.revenuecat.com/docs/api-v1/customer-info-model).
+  Access ends <strong>at</strong> <code>expires_date</code>.</li>
+<li>Access continues in a grace period, until
+  <code>grace_period_expires_date</code>. The dates of Paddle do not mark the end
+  of access, so there only <code>expires_date</code> counts
+  (https://www.revenuecat.com/docs/subscription-guidance/how-grace-periods-work).
+  A date left over after <code>billing_issues_detected_at</code> was cleared does
+  not extend anything.</li>
+<li><code>unsubscribe_detected_at</code> and <code>billing_issues_detected_at</code> do not
+  end access: "may still be active" (customer info model).</li>
+<li>A refund ends access only when RevenueCat moves <code>expires_date</code>: a
+  refund can be made without revoking
+  (https://www.revenuecat.com/docs/subscription-guidance/refunds).</li>
+<li><code>will_renew</code> follows RevenueCat's own mobile SDKs: <code>False</code> for
+  lifetime, promotional, prepaid, cancelled, or with a failed charge.</li>
+</ul>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>info</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RevenueCatCustomerInfo (tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo)" href="#tempest_integrations.subscriptions.revenuecat.schemas.RevenueCatCustomerInfo">RevenueCatCustomerInfo</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The answer of
+<code>RevenueCatClient.get_subscriber</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>at</code>
+            </td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The instant to evaluate, timezone-aware.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>entitlement_ids</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="collections.abc.Collection">Collection</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Consider only these
+entitlements. <code>None</code> considers all; an empty collection, none.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>SubscriptionState</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="SubscriptionState
+
+
+  
+      dataclass
+   (tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState)" href="#tempest_integrations.subscriptions.revenuecat.snapshot.SubscriptionState">SubscriptionState</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The state.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>at</code> has no timezone.</p>
               </div>
             </td>
           </tr>

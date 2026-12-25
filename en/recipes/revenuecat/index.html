@@ -728,6 +728,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reconcile-the-current-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconcile the current state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1297,6 +1308,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reconcile-the-current-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconcile the current state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1539,6 +1561,109 @@ raises <code>ValueError</code> before any request.</p>
 created and answered with <code>201</code>. Only look up ids that came from a webhook
 or from your users table.</p>
 </div>
+<h2 id="reconcile-the-current-state">Reconcile the current state<a class="headerlink" href="#reconcile-the-current-state" title="Permanent link">&para;</a></h2>
+<p>A lost webhook leaves your database behind. To fix it, look the subscriber up
+and pass the answer to <code>subscription_state</code>, with the reference instant. It
+makes no network call:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.subscriptions.revenuecat</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">RevenueCatCustomerInfo</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">SubscriptionState</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">subscription_state</span><span class="p">,</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">info</span><span class="p">:</span> <span class="n">RevenueCatCustomerInfo</span> <span class="o">=</span> <span class="n">RevenueCatCustomerInfo</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="p">{</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="s2">"subscriber"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>            <span class="s2">"entitlements"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>                <span class="s2">"pro"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>                    <span class="s2">"expires_date"</span><span class="p">:</span> <span class="s2">"2027-01-01T00:00:00Z"</span><span class="p">,</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>                    <span class="s2">"product_identifier"</span><span class="p">:</span> <span class="s2">"pro_monthly"</span><span class="p">,</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>                <span class="p">}</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>            <span class="p">},</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>            <span class="s2">"subscriptions"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>                <span class="s2">"pro_monthly"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>                    <span class="s2">"expires_date"</span><span class="p">:</span> <span class="s2">"2027-01-01T00:00:00Z"</span><span class="p">,</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>                    <span class="s2">"period_type"</span><span class="p">:</span> <span class="s2">"normal"</span><span class="p">,</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>                    <span class="s2">"store"</span><span class="p">:</span> <span class="s2">"play_store"</span><span class="p">,</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>                    <span class="s2">"is_sandbox"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>                    <span class="s2">"unsubscribe_detected_at"</span><span class="p">:</span> <span class="s2">"2026-12-10T00:00:00Z"</span><span class="p">,</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>                <span class="p">}</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>            <span class="p">},</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>        <span class="p">}</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>    <span class="p">}</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="p">)</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="n">state</span><span class="p">:</span> <span class="n">SubscriptionState</span> <span class="o">=</span> <span class="n">subscription_state</span><span class="p">(</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>    <span class="n">info</span><span class="p">,</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">),</span> <span class="n">entitlement_ids</span><span class="o">=</span><span class="s2">"pro"</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="p">)</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">is_active</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">will_renew</span><span class="p">)</span>  <span class="c1"># True False</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">product_id</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">expires_at</span><span class="p">)</span>  <span class="c1"># pro_monthly 2027-01-01 00:00:00+00:00</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="n">state</span> <span class="o">=</span> <span class="n">subscription_state</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">))</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">is_active</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">entitlement_id</span><span class="p">)</span>  <span class="c1"># False pro</span>
+</code></pre></div>
+<p>Here the renewal was turned off, and access runs to the end of the period.</p>
+<p>Without <code>entitlement_ids</code>, every entitlement counts. Among the active ones, the
+function picks a lifetime one, then the one that ends last. With none active, it
+describes the one that ended last, with <code>is_active=False</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What <code>SubscriptionState</code> carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No entitlement</td>
+<td><code>is_active=False</code> and <code>entitlement_id=None</code></td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td><code>is_lifetime=True</code> and <code>expires_at=None</code></td>
+</tr>
+<tr>
+<td>Cancelled, within the period</td>
+<td><code>is_active=True</code>, <code>will_renew=False</code>, <code>unsubscribed_at</code></td>
+</tr>
+<tr>
+<td>A charge failed</td>
+<td><code>will_renew=False</code> and <code>billing_issue_at</code>; access runs to <code>expires_at</code></td>
+</tr>
+<tr>
+<td>In the grace period</td>
+<td><code>in_grace_period=True</code>; <code>expires_at</code> already includes the grace</td>
+</tr>
+<tr>
+<td>Refund</td>
+<td><code>refunded_at</code>; <code>is_active</code> says whether access ended</td>
+</tr>
+<tr>
+<td>Free trial</td>
+<td><code>is_trial=True</code></td>
+</tr>
+<tr>
+<td>Sandbox purchase</td>
+<td><code>is_sandbox=True</code></td>
+</tr>
+<tr>
+<td>Entitlement without its purchase in the answer</td>
+<td><code>will_renew=None</code> and <code>is_sandbox=None</code></td>
+</tr>
+</tbody>
+</table>
+<p>In a reconciliation job:</p>
+<ul>
+<li>Look up who is active in your database and ends soon or ended recently, not
+  the whole table.</li>
+<li>In production, grant access only when <code>is_sandbox</code> is <code>False</code>. <code>None</code> means
+  the answer did not carry the purchase.</li>
+<li>If the lookup fails, change nothing and try again later.</li>
+<li>Do not revoke at once when <code>is_active</code> is <code>False</code> with <code>will_renew=True</code>: the
+  store may not have confirmed the renewal yet.</li>
+</ul>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Check the webhook with <code>verify_authorization</code>, <code>verify_signature</code> or both, and
@@ -1546,6 +1671,7 @@ or from your users table.</p>
 <li><code>normalize</code> returns one state.</li>
 <li>A new event type becomes <code>UNKNOWN</code>, with no exception.</li>
 <li><code>RevenueCatClient.get_subscriber</code> checks the current state with the secret key.</li>
+<li><code>subscription_state</code> reduces that answer to the state at one instant.</li>
 <li>The route and recording without repeats belong to the <code>tempest-fastapi-sdk</code>
   router.</li>
 </ul>

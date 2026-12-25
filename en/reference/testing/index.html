@@ -1210,6 +1210,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tempest_integrations.testing.payment.FakePixProvider.fail_after_next_create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fail_after_next_create
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tempest_integrations.testing.payment.FakePixProvider.create_pix_charge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2378,6 +2389,17 @@
     <span class="md-ellipsis">
       
         fail_after_next_refund
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.testing.payment.FakePixProvider.fail_after_next_create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fail_after_next_create
       
     </span>
   </a>
@@ -3797,6 +3819,60 @@ and not apply a second one. Replays do not consume it.</p>
 <div class="doc doc-object doc-function">
 
 
+<h3 id="tempest_integrations.testing.payment.FakePixProvider.fail_after_next_create" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">fail_after_next_create</span>
+
+
+<a href="#tempest_integrations.testing.payment.FakePixProvider.fail_after_next_create" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">fail_after_next_create</span><span class="p">(</span><span class="n">error</span><span class="p">:</span> <span class="ne">BaseException</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Make the next create <strong>issue</strong> its charge, then raise <code>error</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>error</code>
+            </td>
+            <td>
+                  <code><span title="BaseException">BaseException</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the caller sees instead of the
+answer — say <code>TimeoutError</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>The charge is open and the caller does not know. A create repeated
+with the same reference answers it. Replays do not consume the error.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="tempest_integrations.testing.payment.FakePixProvider.create_pix_charge" class="doc doc-heading">
             <span class="doc doc-object-name doc-function-name">create_pix_charge</span>
 
@@ -3887,7 +3963,9 @@ it is now, and issues nothing.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Whatever :meth:<code>fail_next</code> queued.</p>
+                <p>Whatever :meth:<code>fail_next</code> queued (nothing is
+issued), or :meth:<code>fail_after_next_create</code> queued (the charge
+is issued first).</p>
               </div>
             </td>
           </tr>

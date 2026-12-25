@@ -661,6 +661,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#try-another-provider-when-one-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try another provider when one fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#settlement-check-before-releasing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1297,6 +1308,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#try-another-provider-when-one-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try another provider when one fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#settlement-check-before-releasing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1449,51 +1471,95 @@ with an empty <code>reference</code> and <code>amount_cents</code> zero. Keep th
 </code></pre></div>
 <p>The choice comes from a SHA-256 hash of <code>reference</code>: the same order always lands on the same side. The number is the slice, 0 to 99; below <code>candidate_percent</code> it goes to the candidate.</p>
 <p>Reads, cancellations and refunds follow the <strong>provider stored</strong> with the charge, not the percentage. So <code>candidate_percent=0</code> stops new charges and still reads the old ones. Store <code>provider</code> next to <code>provider_charge_id</code>, and keep a provider registered while it has open charges.</p>
-<h2 id="settlement-check-before-releasing">Settlement: check before releasing<a class="headerlink" href="#settlement-check-before-releasing" title="Permanent link">&para;</a></h2>
-<p>A webhook is a notice. What authorizes releasing the order is the provider answering now:</p>
+<h2 id="try-another-provider-when-one-fails">Try another provider when one fails<a class="headerlink" href="#try-another-provider-when-one-fails" title="Permanent link">&para;</a></h2>
+<p>With <code>fallbacks</code>, a charge that fails at the chosen provider goes to the next one in the list. That happens only when the failure proves nothing was created, because two open charges for one order can both be paid:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.payment</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaymentStatusEnum</span><span class="p">,</span> <span class="n">PixChargeRequest</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.payment.settlement</span><span class="w"> </span><span class="kn">import</span> <span class="n">confirm_pix_payment</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakePixProvider</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="sd">"""Run the example."""</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="n">provider</span> <span class="o">=</span> <span class="n">FakePixProvider</span><span class="p">()</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">charge</span> <span class="o">=</span> <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">create_pix_charge</span><span class="p">(</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="n">PixChargeRequest</span><span class="p">(</span><span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">)</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="p">)</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">charge_id</span> <span class="o">=</span> <span class="n">charge</span><span class="o">.</span><span class="n">provider_charge_id</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">before</span> <span class="o">=</span> <span class="k">await</span> <span class="n">confirm_pix_payment</span><span class="p">(</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        <span class="n">provider</span><span class="p">,</span> <span class="n">charge_id</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">,</span> <span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="p">)</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">before</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">before</span><span class="o">.</span><span class="n">paid</span><span class="p">)</span>  <span class="c1"># not_paid False</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="n">provider</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="n">PaymentStatusEnum</span><span class="o">.</span><span class="n">PAID</span><span class="p">)</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    <span class="n">after</span> <span class="o">=</span> <span class="k">await</span> <span class="n">confirm_pix_payment</span><span class="p">(</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>        <span class="n">provider</span><span class="p">,</span> <span class="n">charge_id</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">,</span> <span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="p">)</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">after</span><span class="o">.</span><span class="n">paid</span><span class="p">)</span>  <span class="c1"># paid True</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>    <span class="n">other</span> <span class="o">=</span> <span class="k">await</span> <span class="n">confirm_pix_payment</span><span class="p">(</span>
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>        <span class="n">provider</span><span class="p">,</span> <span class="n">charge_id</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">,</span> <span class="n">amount_cents</span><span class="o">=</span><span class="mi">2990</span>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>    <span class="p">)</span>
-<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">outcome</span><span class="p">)</span>  <span class="c1"># amount_mismatch</span>
-<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>
-<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>
-<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">PixCreateUnavailableError</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">PixCreateUncertainError</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.payment</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixChargeRequest</span><span class="p">,</span> <span class="n">PixProviderRouter</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakePixProvider</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="sd">"""Run the example."""</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">first</span> <span class="o">=</span> <span class="n">FakePixProvider</span><span class="p">(</span><span class="n">provider_name</span><span class="o">=</span><span class="s2">"mercado_pago"</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">second</span> <span class="o">=</span> <span class="n">FakePixProvider</span><span class="p">(</span><span class="n">provider_name</span><span class="o">=</span><span class="s2">"openpix"</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">router</span> <span class="o">=</span> <span class="n">PixProviderRouter</span><span class="p">(</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>        <span class="p">[</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">],</span> <span class="n">primary</span><span class="o">=</span><span class="s2">"mercado_pago"</span><span class="p">,</span> <span class="n">fallbacks</span><span class="o">=</span><span class="p">[</span><span class="s2">"openpix"</span><span class="p">]</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="n">first</span><span class="o">.</span><span class="n">fail_next</span><span class="p">(</span><span class="n">PixCreateUnavailableError</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="s2">"mercado_pago"</span><span class="p">,</span> <span class="s2">"order-1"</span><span class="p">))</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="n">charge</span> <span class="o">=</span> <span class="k">await</span> <span class="n">router</span><span class="o">.</span><span class="n">create_pix_charge</span><span class="p">(</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>        <span class="n">PixChargeRequest</span><span class="p">(</span><span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1"</span><span class="p">)</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    <span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">charge</span><span class="o">.</span><span class="n">provider</span><span class="p">)</span>  <span class="c1"># openpix</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    <span class="n">request</span> <span class="o">=</span> <span class="n">PixChargeRequest</span><span class="p">(</span><span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-2"</span><span class="p">)</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    <span class="n">first</span><span class="o">.</span><span class="n">fail_after_next_create</span><span class="p">(</span><span class="ne">TimeoutError</span><span class="p">())</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>        <span class="k">await</span> <span class="n">router</span><span class="o">.</span><span class="n">create_pix_charge</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>    <span class="k">except</span> <span class="n">PixCreateUncertainError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">provider</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">reference</span><span class="p">)</span>  <span class="c1"># mercado_pago order-2</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>        <span class="n">same</span> <span class="o">=</span> <span class="n">router</span><span class="o">.</span><span class="n">provider_for</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">provider</span><span class="p">)</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>        <span class="n">found</span> <span class="o">=</span> <span class="k">await</span> <span class="n">same</span><span class="o">.</span><span class="n">create_pix_charge</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">provider_charge_id</span><span class="p">)</span>  <span class="c1"># mercado_pago-1</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
-<p><code>confirm_pix_payment</code> re-reads the charge and checks, in this order, reference, status and amount. Pass the <code>charge_id</code> <strong>you</strong> stored, not the one in the delivery.</p>
-<p>If <code>get_pix_charge</code> raises, the exception propagates. No answer is not "not paid".</p>
-<p>The function writes nothing. Marking the order released exactly once is your database's job.</p>
-<h2 id="refunds">Refunds<a class="headerlink" href="#refunds" title="Permanent link">&para;</a></h2>
-<p>Both adapters and the fake are also <code>PixRefundProvider</code>:</p>
+<p>In <code>order-2</code> the charge was created and the answer was lost. The router does not try the next one. Repeat the create <strong>at the same provider</strong>, with the same request: the <code>reference</code> makes it return the charge that exists.</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Error</th>
+<th>The router</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No connection: <code>ConnectError</code>, <code>ConnectTimeout</code>, <code>PoolTimeout</code>, <code>ProxyError</code>, open circuit</td>
+<td><code>PixCreateUnavailableError</code></td>
+<td>tries the next</td>
+</tr>
+<tr>
+<td>401, 402, 403, 404, 405, 406, 410, 411, 414, 415, 431</td>
+<td><code>PixCreateRejectedError</code></td>
+<td>tries the next</td>
+</tr>
+<tr>
+<td>400, 413, 422; a <code>reference</code> already used with other data at Mercado Pago</td>
+<td><code>PixCreateInvalidError</code></td>
+<td>stops: the data is wrong</td>
+</tr>
+<tr>
+<td><code>ReadTimeout</code>, connection cut after sending, 3xx, 408, 409, 423, 425, 429, 5xx, unreadable answer, any other exception</td>
+<td><code>PixCreateUncertainError</code></td>
+<td>stops: the charge may exist</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>If all fail without creating anything, <code>PixCreateExhaustedError</code> is raised. <code>failures</code> holds each provider's error, and the <code>__cause__</code> of each is the original exception.</li>
+<li>The retries of <code>HTTPClient</code> still apply at each provider. One uncertain attempt makes the whole create uncertain.</li>
+<li>The fallback comes after the percentage choice. The provider already tried is skipped.</li>
+<li>Without <code>fallbacks</code>, the provider's original exception surfaces, as before.</li>
+<li>A provider of your own takes part if its <code>create_pix_charge</code> raises these errors. Any other exception counts as uncertain.</li>
+</ul>
+<p><code>fallback_on_uncertain=True</code> tries the next one on an uncertain failure too. The customer may end up with two payable charges. The one returned lists in <code>maybe_open_at</code> the providers where another may be open. To close it, repeat the create at that provider and cancel the charge it returns.</p>
+<div class="admonition warning">
+<p class="admonition-title">Store the charge before anything else</p>
+<p>Calling the router again for the same <code>reference</code> starts over at the chosen provider. If the first call created it at the fallback, the second may open another charge.</p>
+</div>
+<h2 id="settlement-check-before-releasing">Settlement: check before releasing<a class="headerlink" href="#settlement-check-before-releasing" title="Permanent link">&para;</a></h2>
+<p>A webhook is a notice. What authorizes releasing the order is the provider answering now:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixRefundExceedsBalanceError</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.payment</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaymentStatusEnum</span><span class="p">,</span> <span class="n">PixChargeRequest</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.payment</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaymentStatusEnum</span><span class="p">,</span> <span class="n">PixChargeRequest</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.payment.settlement</span><span class="w"> </span><span class="kn">import</span> <span class="n">confirm_pix_payment</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakePixProvider</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
@@ -1504,26 +1570,65 @@ with an empty <code>reference</code> and <code>amount_cents</code> zero. Keep th
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        <span class="n">PixChargeRequest</span><span class="p">(</span><span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">)</span>
 <a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="p">)</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="n">charge_id</span> <span class="o">=</span> <span class="n">charge</span><span class="o">.</span><span class="n">provider_charge_id</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="n">provider</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="n">PaymentStatusEnum</span><span class="o">.</span><span class="n">PAID</span><span class="p">)</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="n">provider</span><span class="o">.</span><span class="n">fail_after_next_refund</span><span class="p">(</span><span class="ne">TimeoutError</span><span class="p">())</span>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">refund_pix_charge</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">refund_reference</span><span class="o">=</span><span class="s2">"ticket-7"</span><span class="p">)</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"lost answer"</span><span class="p">)</span>  <span class="c1"># lost answer</span>
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    <span class="n">retried</span> <span class="o">=</span> <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">refund_pix_charge</span><span class="p">(</span>
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>        <span class="n">charge_id</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">refund_reference</span><span class="o">=</span><span class="s2">"ticket-7"</span>
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="p">)</span>
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">retried</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">retried</span><span class="o">.</span><span class="n">refunded_cents</span><span class="p">)</span>  <span class="c1"># completed 500</span>
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
-<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>        <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">refund_pix_charge</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="n">refund_reference</span><span class="o">=</span><span class="s2">"ticket-8"</span><span class="p">)</span>
-<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="k">except</span> <span class="n">PixRefundExceedsBalanceError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">code</span><span class="p">)</span>  <span class="c1"># PIX_REFUND_EXCEEDS_BALANCE</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    <span class="n">before</span> <span class="o">=</span> <span class="k">await</span> <span class="n">confirm_pix_payment</span><span class="p">(</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>        <span class="n">provider</span><span class="p">,</span> <span class="n">charge_id</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">,</span> <span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    <span class="p">)</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">before</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">before</span><span class="o">.</span><span class="n">paid</span><span class="p">)</span>  <span class="c1"># not_paid False</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    <span class="n">provider</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="n">PaymentStatusEnum</span><span class="o">.</span><span class="n">PAID</span><span class="p">)</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="n">after</span> <span class="o">=</span> <span class="k">await</span> <span class="n">confirm_pix_payment</span><span class="p">(</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>        <span class="n">provider</span><span class="p">,</span> <span class="n">charge_id</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">,</span> <span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="p">)</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">after</span><span class="o">.</span><span class="n">paid</span><span class="p">)</span>  <span class="c1"># paid True</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>    <span class="n">other</span> <span class="o">=</span> <span class="k">await</span> <span class="n">confirm_pix_payment</span><span class="p">(</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        <span class="n">provider</span><span class="p">,</span> <span class="n">charge_id</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">,</span> <span class="n">amount_cents</span><span class="o">=</span><span class="mi">2990</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>    <span class="p">)</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">outcome</span><span class="p">)</span>  <span class="c1"># amount_mismatch</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>
 <a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>
-<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>
-<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p><code>confirm_pix_payment</code> re-reads the charge and checks, in this order, reference, status and amount. Pass the <code>charge_id</code> <strong>you</strong> stored, not the one in the delivery.</p>
+<p>If <code>get_pix_charge</code> raises, the exception propagates. No answer is not "not paid".</p>
+<p>The function writes nothing. Marking the order released exactly once is your database's job.</p>
+<h2 id="refunds">Refunds<a class="headerlink" href="#refunds" title="Permanent link">&para;</a></h2>
+<p>Both adapters and the fake are also <code>PixRefundProvider</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixRefundExceedsBalanceError</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.payment</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaymentStatusEnum</span><span class="p">,</span> <span class="n">PixChargeRequest</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakePixProvider</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="sd">"""Run the example."""</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">provider</span> <span class="o">=</span> <span class="n">FakePixProvider</span><span class="p">()</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">charge</span> <span class="o">=</span> <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">create_pix_charge</span><span class="p">(</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="n">PixChargeRequest</span><span class="p">(</span><span class="n">amount_cents</span><span class="o">=</span><span class="mi">1990</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"order-1042"</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="p">)</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="n">charge_id</span> <span class="o">=</span> <span class="n">charge</span><span class="o">.</span><span class="n">provider_charge_id</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="n">provider</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="n">PaymentStatusEnum</span><span class="o">.</span><span class="n">PAID</span><span class="p">)</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="n">provider</span><span class="o">.</span><span class="n">fail_after_next_refund</span><span class="p">(</span><span class="ne">TimeoutError</span><span class="p">())</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>        <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">refund_pix_charge</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">refund_reference</span><span class="o">=</span><span class="s2">"ticket-7"</span><span class="p">)</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"lost answer"</span><span class="p">)</span>  <span class="c1"># lost answer</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="n">retried</span> <span class="o">=</span> <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">refund_pix_charge</span><span class="p">(</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>        <span class="n">charge_id</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">refund_reference</span><span class="o">=</span><span class="s2">"ticket-7"</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>    <span class="p">)</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">retried</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">retried</span><span class="o">.</span><span class="n">refunded_cents</span><span class="p">)</span>  <span class="c1"># completed 500</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>        <span class="k">await</span> <span class="n">provider</span><span class="o">.</span><span class="n">refund_pix_charge</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="n">refund_reference</span><span class="o">=</span><span class="s2">"ticket-8"</span><span class="p">)</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>    <span class="k">except</span> <span class="n">PixRefundExceedsBalanceError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">code</span><span class="p">)</span>  <span class="c1"># PIX_REFUND_EXCEEDS_BALANCE</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
 <ul>
 <li><code>refund_reference</code> is the idempotency key: repeating it returns the refund that already exists.</li>
@@ -1535,6 +1640,7 @@ with an empty <code>reference</code> and <code>amount_cents</code> zero. Keep th
 <ul>
 <li>The service depends on <code>PixProvider</code>; the adapter is chosen in one place.</li>
 <li><code>PixProviderRouter</code> migrates by percentage and reads where the charge was born.</li>
+<li><code>fallbacks</code> tries another provider only when nothing was created at the previous one.</li>
 <li><code>confirm_pix_payment</code> before releasing any order.</li>
 <li><code>FakePixProvider</code> tests the flow with no network.</li>
 </ul>

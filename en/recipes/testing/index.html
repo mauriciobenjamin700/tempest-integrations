@@ -1383,7 +1383,8 @@ idempotent refund, decline and payout:</p>
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
 <p><code>fail_next</code> fails <strong>before</strong> any effect; <code>fail_after_next_refund</code> applies the
-refund and loses the answer. For payouts, use
+refund and loses the answer, and <code>fail_after_next_create</code> does the same with the
+create of a charge. For payouts, use
 <code>fail_next(PayoutRejectedError.build())</code> for "the money did not leave" and any
 other exception for "I do not know whether it did".</p>
 <h2 id="zap-and-revenuecat">zap and RevenueCat<a class="headerlink" href="#zap-and-revenuecat" title="Permanent link">&para;</a></h2>

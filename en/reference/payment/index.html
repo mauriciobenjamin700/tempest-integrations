@@ -1751,6 +1751,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tempest_integrations.payment.adapters.mercado_pago.MercadoPagoPixProvider.create_pix_charge_classified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_pix_charge_classified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tempest_integrations.payment.adapters.mercado_pago.MercadoPagoPixProvider.get_pix_charge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2009,6 +2020,17 @@
     <span class="md-ellipsis">
       
         create_pix_charge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.payment.adapters.openpix.OpenPixPixProvider.create_pix_charge_classified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_pix_charge_classified
       
     </span>
   </a>
@@ -7019,6 +7041,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tempest_integrations.payment.adapters.mercado_pago.MercadoPagoPixProvider.create_pix_charge_classified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_pix_charge_classified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tempest_integrations.payment.adapters.mercado_pago.MercadoPagoPixProvider.get_pix_charge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7277,6 +7310,17 @@
     <span class="md-ellipsis">
       
         create_pix_charge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.payment.adapters.openpix.OpenPixPixProvider.create_pix_charge_classified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_pix_charge_classified
       
     </span>
   </a>
@@ -12157,6 +12201,20 @@ webhook delivery answer to the same key.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.payment.base.PixCharge.maybe_open_at">maybe_open_at</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Other providers where a charge for the
+same reference may be open. Only a
+:class:<code>~tempest_integrations.payment.PixProviderRouter</code> with
+<code>fallback_on_uncertain=True</code> fills it.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -14799,6 +14857,32 @@ zero — without a deploy.</p>
   deterministic function of :attr:<code>PixChargeRequest.reference</code>, not a coin
   flip.</li>
 </ul>
+<p>With <code>fallbacks</code>, a create that fails at the chosen provider goes to the next
+one, but only when the failure proves that no charge was created. Two open
+charges for one order can both be paid. What each failure proves:</p>
+<p>===============================================  ===========================
+Failure of the create                            What the router does
+===============================================  ===========================
+<code>ConnectError</code>, <code>ConnectTimeout</code>,            Tries the next: the request
+<code>PoolTimeout</code>, <code>ProxyError</code>,                 never left
+<code>UnsupportedProtocol</code>, <code>CircuitOpenError</code>    (<code>PixCreateUnavailable</code>)
+401, 402, 403, 404, 405, 406, 410, 411, 414,     Tries the next: refused
+415, 431                                         (<code>PixCreateRejected</code>)
+400, 413, 422, a value refused before sending,   Stops: the data is wrong
+Mercado Pago <code>idempotency_key_already_used</code>    (<code>PixCreateInvalid</code>)
+<code>ReadTimeout</code>, <code>WriteTimeout</code>,               Stops: the charge may exist
+<code>ReadError</code>, <code>WriteError</code>,                   (<code>PixCreateUncertain</code>)
+<code>RemoteProtocolError</code>, 3xx, 408, 409, 423,
+425, 429, 5xx, a 2xx that cannot be read, any
+other exception
+===============================================  ===========================</p>
+<p>One uncertain attempt makes the whole create uncertain, even when a later
+attempt of the same call was refused.</p>
+<p>The classification is each adapter's <code>create_pix_charge_classified</code>. A
+provider without that method is asked through <code>create_pix_charge</code>, and only
+the :class:<code>~tempest_integrations.errors.PixCreateError</code> it raises itself is
+believed: the router cannot know how many requests are behind another
+exception.</p>
 
 
 
@@ -14906,6 +14990,30 @@ candidate's slice.</p>
               <div class="doc-md-description">
                 <p>Share of new charges, 0 to 100, that go to
 :attr:<code>candidate</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.payment.routing.PixProviderRouter.fallbacks">fallbacks</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Providers tried, in order, when the
+chosen one provably created nothing. Empty: none is.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.payment.routing.PixProviderRouter.fallback_on_uncertain">fallback_on_uncertain</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to go on after a failure that
+may have created the charge.</p>
               </div>
             </td>
           </tr>
@@ -15254,6 +15362,12 @@ provider about an id it never issued.</p>
     <div class="doc doc-contents ">
 
         <p>Create the charge at the provider :meth:<code>select</code> picks.</p>
+<p>Without <code>fallbacks</code>, whatever that provider raises surfaces as it
+is. With them, the module docstring says when the next one is tried.</p>
+<p>Store the charge before anything else. Calling again for the same
+reference starts over at the chosen provider, which may open a second
+charge there. After a <code>PixCreateUncertainError</code>, repeat at the same
+provider: <code>provider_for(error.provider).create_pix_charge(request)</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -15323,6 +15437,51 @@ provider about an id it never issued.</p>
             <td>
               <div class="doc-md-description">
                 <p>by it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PixCreateUncertainError (tempest_integrations.errors.PixCreateUncertainError)" href="../errors/#tempest_integrations.errors.PixCreateUncertainError">PixCreateUncertainError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the charge may exist at
+<code>error.provider</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateInvalidError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If a provider refused the data.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PixCreateExhaustedError (tempest_integrations.errors.PixCreateExhaustedError)" href="../errors/#tempest_integrations.errors.PixCreateExhaustedError">PixCreateExhaustedError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If every provider failed and none
+created the charge.</p>
               </div>
             </td>
           </tr>
@@ -17239,6 +17398,144 @@ would hand over a charge for an amount nobody asked for.</p>
     </table>
         <p>Repeating the create with the same request answers the order the
 first call opened — see :func:<code>reference_idempotency_key</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.payment.adapters.mercado_pago.MercadoPagoPixProvider.create_pix_charge_classified" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_pix_charge_classified</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.payment.adapters.mercado_pago.MercadoPagoPixProvider.create_pix_charge_classified" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">create_pix_charge_classified</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">PixChargeRequest</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PixCharge</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Create a charge, and on failure say whether it may exist.</p>
+<p>Same request, idempotency key and number of attempts as
+:meth:<code>create_pix_charge</code>. <code>PixProviderRouter</code> calls it when it has
+<code>fallbacks</code>. Each attempt counts for the circuit breaker, instead of
+one per call.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>request</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PixChargeRequest (tempest_integrations.payment.base.PixChargeRequest)" href="#tempest_integrations.payment.base.PixChargeRequest">PixChargeRequest</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What to charge, and for whom.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>PixCharge</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="PixCharge (tempest_integrations.payment.base.PixCharge)" href="#tempest_integrations.payment.base.PixCharge">PixCharge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The created charge.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateInvalidError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the data was refused, here or by the
+provider.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateRejectedError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the provider refused the create.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateUnavailableError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the request never left.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateUncertainError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the charge may exist.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
@@ -19175,6 +19472,144 @@ is the same guarantee the Mercado Pago adapter gives through
                 <p>If OpenPix answers 2xx without a charge body, which
 would otherwise surface later as an attribute error far
 from the call that caused it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.payment.adapters.openpix.OpenPixPixProvider.create_pix_charge_classified" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_pix_charge_classified</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.payment.adapters.openpix.OpenPixPixProvider.create_pix_charge_classified" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">create_pix_charge_classified</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">request</span><span class="p">:</span> <span class="n">PixChargeRequest</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PixCharge</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Create a charge, and on failure say whether it may exist.</p>
+<p>Same request, idempotency key and number of attempts as
+:meth:<code>create_pix_charge</code>. <code>PixProviderRouter</code> calls it when it has
+<code>fallbacks</code>. Each attempt counts for the circuit breaker, instead of
+one per call.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>request</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PixChargeRequest (tempest_integrations.payment.base.PixChargeRequest)" href="#tempest_integrations.payment.base.PixChargeRequest">PixChargeRequest</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What to charge, and for whom.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>PixCharge</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="PixCharge (tempest_integrations.payment.base.PixCharge)" href="#tempest_integrations.payment.base.PixCharge">PixCharge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The created charge.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateInvalidError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the data was refused, here or by the
+provider.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateRejectedError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the provider refused the create.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateUnavailableError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the request never left.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>PixCreateUncertainError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the charge may exist.</p>
               </div>
             </td>
           </tr>

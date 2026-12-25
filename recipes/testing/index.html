@@ -1380,7 +1380,8 @@ estorno idempotente, recusa e saque:</p>
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
 <p><code>fail_next</code> falha <strong>antes</strong> de qualquer efeito; <code>fail_after_next_refund</code>
-aplica o estorno e perde a resposta. No saque, use
+aplica o estorno e perde a resposta, e <code>fail_after_next_create</code> faz o mesmo com
+a criação da cobrança. No saque, use
 <code>fail_next(PayoutRejectedError.build())</code> para "o dinheiro não saiu" e outra
 exceção para "não sei se saiu".</p>
 <h2 id="zap-e-revenuecat">zap e RevenueCat<a class="headerlink" href="#zap-e-revenuecat" title="Permanent link">&para;</a></h2>
