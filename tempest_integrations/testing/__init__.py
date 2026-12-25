@@ -27,6 +27,12 @@ if TYPE_CHECKING:
     from tempest_integrations.testing.gmaps_scraper import (
         FakeGmapsScraperClient as FakeGmapsScraperClient,
     )
+    from tempest_integrations.testing.keycloak import (
+        FakeKeycloakServer as FakeKeycloakServer,
+    )
+    from tempest_integrations.testing.keycloak import (
+        KeycloakActionsEmail as KeycloakActionsEmail,
+    )
     from tempest_integrations.testing.linkedin import (
         FakeLinkedInClient as FakeLinkedInClient,
     )
@@ -66,12 +72,14 @@ _EXPORTS: dict[str, str] = {
     "FakeApifyClient": "apify",
     "FakeCardProvider": "payment",
     "FakeGmapsScraperClient": "gmaps_scraper",
+    "FakeKeycloakServer": "keycloak",
     "FakeLinkedInClient": "linkedin",
     "FakeMercadoPagoOrdersAPI": "mercado_pago",
     "FakePayoutProvider": "payment",
     "FakePixProvider": "payment",
     "FakeRevenueCatClient": "subscriptions",
     "FakeZapClient": "zap",
+    "KeycloakActionsEmail": "keycloak",
     "MercadoPagoDelivery": "mercado_pago",
     "PublishedLinkedInPost": "linkedin",
     "UploadedLinkedInImage": "linkedin",
@@ -122,12 +130,14 @@ __all__: list[str] = [
     "FakeApifyClient",
     "FakeCardProvider",
     "FakeGmapsScraperClient",
+    "FakeKeycloakServer",
     "FakeLinkedInClient",
     "FakeMercadoPagoOrdersAPI",
     "FakePayoutProvider",
     "FakePixProvider",
     "FakeRevenueCatClient",
     "FakeZapClient",
+    "KeycloakActionsEmail",
     "MercadoPagoDelivery",
     "PublishedLinkedInPost",
     "UploadedLinkedInImage",

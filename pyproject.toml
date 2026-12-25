@@ -1,12 +1,12 @@
 [project]
 name = "tempest-integrations"
 version = "0.2.0"
-description = "Framework-free clients for third-party services: OpenPix, Mercado Pago, Stripe, WhatsApp (zap), RevenueCat, Google Places, Apify, LinkedIn and Google Drive. Works with FastAPI, Django or a plain script."
+description = "Framework-free clients for third-party services: OpenPix, Mercado Pago, Stripe, WhatsApp (zap), RevenueCat, Google Places, Apify, LinkedIn, Google Drive and Keycloak. Works with FastAPI, Django or a plain script."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Mauricio Benjamin" }]
-keywords = ["payments", "pix", "openpix", "mercado-pago", "stripe", "revenuecat", "webhooks", "django", "tempest"]
+keywords = ["payments", "pix", "openpix", "mercado-pago", "stripe", "revenuecat", "keycloak", "webhooks", "django", "tempest"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Framework :: Pydantic :: 2",

@@ -54,6 +54,7 @@ SEAMS: list[tuple[type[Any], type[Any]]] = [
 """Every fake, beside the seam it stands in for."""
 
 HTTP_API_FAKES: dict[str, str] = {
+    "FakeKeycloakServer": "tests/integrations/identity/keycloak/test_client.py",
     "FakeMercadoPagoOrdersAPI": (
         "tests/integrations/payment/adapters/test_mercado_pago_simulated_flow.py"
     ),

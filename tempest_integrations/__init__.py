@@ -1,8 +1,8 @@
 """Ready-made clients for third-party services.
 
 Everything under here talks to somebody else's API. The grouping is by
-**what the third party does** (``payment``, ``messaging``, ``storage``,
-``subscriptions``, and whatever follows), not by vendor name, so a service
+**what the third party does** (``payment``, ``messaging``, ``identity``,
+``storage``, ``subscriptions``, and whatever follows), not by vendor name, so a service
 that swaps providers changes one import segment instead of hunting through a
 flat namespace.
 
@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from tempest_integrations import errors as errors
+    from tempest_integrations import identity as identity
     from tempest_integrations import messaging as messaging
     from tempest_integrations import payment as payment
     from tempest_integrations import places as places
@@ -45,6 +46,7 @@ __version__: str = "0.2.0"
 __all__: list[str] = [
     "__version__",
     "errors",
+    "identity",
     "messaging",
     "payment",
     "places",

@@ -21,6 +21,7 @@ LIGHTWEIGHT_CLIENT_MODULES: tuple[str, ...] = (
     "tempest_integrations.payment.openpix.client",
     "tempest_integrations.payment.mercado_pago.client",
     "tempest_integrations.payment.base",
+    "tempest_integrations.identity.keycloak.client",
     "tempest_integrations.messaging.zap.client",
     "tempest_integrations.messaging.zap_ws.stream",
 )
