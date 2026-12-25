@@ -6,6 +6,13 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `subscription_state` e `SubscriptionState` em `subscriptions.revenuecat`:
+  reduzem a resposta de `get_subscriber` ao estado da assinatura num instante,
+  com carência, reembolso, teste grátis e sandbox
+  (mauriciobenjamin700/tempest-fastapi-sdk#1194).
+
 ## [0.1.1] — 2026-12-25
 
 ### Corrigido

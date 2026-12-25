@@ -210,6 +210,81 @@ Uma resposta fora de 2xx levanta `httpx.HTTPStatusError`. Um id vazio, `.` ou
     criado e respondido com `201`. Só consulte ids vindos de um webhook ou da
     sua tabela de usuários.
 
+## Reconciliar o estado atual
+
+Um webhook perdido deixa o seu banco para trás. Para corrigir, consulte o
+assinante e passe a resposta a `subscription_state`, com o instante de
+referência. Ela não faz rede:
+
+```python
+from datetime import UTC, datetime
+
+from tempest_integrations.subscriptions.revenuecat import (
+    RevenueCatCustomerInfo,
+    SubscriptionState,
+    subscription_state,
+)
+
+info: RevenueCatCustomerInfo = RevenueCatCustomerInfo.model_validate(
+    {
+        "subscriber": {
+            "entitlements": {
+                "pro": {
+                    "expires_date": "2027-01-01T00:00:00Z",
+                    "product_identifier": "pro_monthly",
+                }
+            },
+            "subscriptions": {
+                "pro_monthly": {
+                    "expires_date": "2027-01-01T00:00:00Z",
+                    "period_type": "normal",
+                    "store": "play_store",
+                    "is_sandbox": False,
+                    "unsubscribe_detected_at": "2026-12-10T00:00:00Z",
+                }
+            },
+        }
+    }
+)
+
+state: SubscriptionState = subscription_state(
+    info, datetime(2026, 12, 20, tzinfo=UTC), entitlement_ids="pro"
+)
+print(state.is_active, state.will_renew)  # True False
+print(state.product_id, state.expires_at)  # pro_monthly 2027-01-01 00:00:00+00:00
+
+state = subscription_state(info, datetime(2027, 1, 1, tzinfo=UTC))
+print(state.is_active, state.entitlement_id)  # False pro
+```
+
+Aqui a renovação foi desligada, e o acesso vai até o fim do período.
+
+Sem `entitlement_ids`, valem todos os direitos. Entre os ativos, a função
+escolhe o vitalício e, depois, o que vence por último. Sem nenhum ativo, ela
+descreve o que venceu por último, com `is_active=False`.
+
+| Situação | O que vem no `SubscriptionState` |
+| --- | --- |
+| Nenhum direito | `is_active=False` e `entitlement_id=None` |
+| Vitalício | `is_lifetime=True` e `expires_at=None` |
+| Cancelado, no período | `is_active=True`, `will_renew=False`, `unsubscribed_at` |
+| Cobrança falhou | `will_renew=False` e `billing_issue_at`; o acesso vai até `expires_at` |
+| Em carência | `in_grace_period=True`; `expires_at` já inclui a carência |
+| Reembolso | `refunded_at`; `is_active` diz se o acesso acabou |
+| Teste grátis | `is_trial=True` |
+| Compra de sandbox | `is_sandbox=True` |
+| Direito sem a compra na resposta | `will_renew=None` e `is_sandbox=None` |
+
+Num job de reconciliação:
+
+- Consulte quem está ativo no seu banco e vence em breve ou venceu há pouco,
+  não a base inteira.
+- Em produção, só libere acesso com `is_sandbox` igual a `False`. `None` quer
+  dizer que a resposta não trouxe a compra.
+- Se a consulta falhar, não mude nada e tente de novo depois.
+- Não revogue na hora em que `is_active` vier `False` com `will_renew=True`: a
+  loja pode ainda não ter confirmado a renovação.
+
 ## Recapitulando
 
 - Confira o webhook com `verify_authorization`, `verify_signature` ou as duas, e
@@ -217,4 +292,5 @@ Uma resposta fora de 2xx levanta `httpx.HTTPStatusError`. Um id vazio, `.` ou
 - `normalize` devolve um estado.
 - Tipo de evento novo vira `UNKNOWN`, sem exceção.
 - `RevenueCatClient.get_subscriber` confere o estado atual com a chave secreta.
+- `subscription_state` reduz essa resposta ao estado num instante.
 - A rota e a gravação sem repetição são do router do `tempest-fastapi-sdk`.

@@ -11,7 +11,7 @@
     if verify_authorization(authorization_header, secret):
         snapshot = normalize(parse_webhook(body).event)
 
-Four pieces, each written from RevenueCat's own documentation (the URL is in
+Five pieces, each written from RevenueCat's own documentation (the URL is in
 every module docstring; nothing here was measured against a live account).
 The router that records each event once lives in ``tempest-fastapi-sdk``, next
 to its ``WebhookInbox``:
@@ -26,6 +26,8 @@ to its ``WebhookInbox``:
   one instead of raising.
 - **RevenueCatClient** — ``GET /v1/subscribers/{app_user_id}`` for
   reconciliation.
+- **subscription_state** — that answer and an instant in, one
+  :class:`SubscriptionState` out: active or not, until when, renewing or not.
 
 What a state means for your product — which plan, how long a grace period
 lasts, what a refund takes away — stays in your service.
@@ -82,10 +84,16 @@ from tempest_integrations.subscriptions.revenuecat.snapshot import (
     SubscriptionSnapshot as SubscriptionSnapshot,
 )
 from tempest_integrations.subscriptions.revenuecat.snapshot import (
+    SubscriptionState as SubscriptionState,
+)
+from tempest_integrations.subscriptions.revenuecat.snapshot import (
     SubscriptionStatusEnum as SubscriptionStatusEnum,
 )
 from tempest_integrations.subscriptions.revenuecat.snapshot import (
     normalize as normalize,
+)
+from tempest_integrations.subscriptions.revenuecat.snapshot import (
+    subscription_state as subscription_state,
 )
 from tempest_integrations.subscriptions.revenuecat.webhooks import (
     DEFAULT_SIGNATURE_TOLERANCE_SECONDS as DEFAULT_SIGNATURE_TOLERANCE_SECONDS,
@@ -131,12 +139,14 @@ __all__: list[str] = [
     "RevenueCatSubscription",
     "RevenueCatWebhook",
     "SubscriptionSnapshot",
+    "SubscriptionState",
     "SubscriptionStatusEnum",
     "normalize",
     "parse_signature_header",
     "parse_webhook",
     "revenuecat_http_client",
     "sign_payload",
+    "subscription_state",
     "verify_authorization",
     "verify_signature",
 ]

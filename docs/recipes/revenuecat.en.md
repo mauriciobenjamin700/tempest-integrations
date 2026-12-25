@@ -211,6 +211,81 @@ raises `ValueError` before any request.
     created and answered with `201`. Only look up ids that came from a webhook
     or from your users table.
 
+## Reconcile the current state
+
+A lost webhook leaves your database behind. To fix it, look the subscriber up
+and pass the answer to `subscription_state`, with the reference instant. It
+makes no network call:
+
+```python
+from datetime import UTC, datetime
+
+from tempest_integrations.subscriptions.revenuecat import (
+    RevenueCatCustomerInfo,
+    SubscriptionState,
+    subscription_state,
+)
+
+info: RevenueCatCustomerInfo = RevenueCatCustomerInfo.model_validate(
+    {
+        "subscriber": {
+            "entitlements": {
+                "pro": {
+                    "expires_date": "2027-01-01T00:00:00Z",
+                    "product_identifier": "pro_monthly",
+                }
+            },
+            "subscriptions": {
+                "pro_monthly": {
+                    "expires_date": "2027-01-01T00:00:00Z",
+                    "period_type": "normal",
+                    "store": "play_store",
+                    "is_sandbox": False,
+                    "unsubscribe_detected_at": "2026-12-10T00:00:00Z",
+                }
+            },
+        }
+    }
+)
+
+state: SubscriptionState = subscription_state(
+    info, datetime(2026, 12, 20, tzinfo=UTC), entitlement_ids="pro"
+)
+print(state.is_active, state.will_renew)  # True False
+print(state.product_id, state.expires_at)  # pro_monthly 2027-01-01 00:00:00+00:00
+
+state = subscription_state(info, datetime(2027, 1, 1, tzinfo=UTC))
+print(state.is_active, state.entitlement_id)  # False pro
+```
+
+Here the renewal was turned off, and access runs to the end of the period.
+
+Without `entitlement_ids`, every entitlement counts. Among the active ones, the
+function picks a lifetime one, then the one that ends last. With none active, it
+describes the one that ended last, with `is_active=False`.
+
+| Situation | What `SubscriptionState` carries |
+| --- | --- |
+| No entitlement | `is_active=False` and `entitlement_id=None` |
+| Lifetime | `is_lifetime=True` and `expires_at=None` |
+| Cancelled, within the period | `is_active=True`, `will_renew=False`, `unsubscribed_at` |
+| A charge failed | `will_renew=False` and `billing_issue_at`; access runs to `expires_at` |
+| In the grace period | `in_grace_period=True`; `expires_at` already includes the grace |
+| Refund | `refunded_at`; `is_active` says whether access ended |
+| Free trial | `is_trial=True` |
+| Sandbox purchase | `is_sandbox=True` |
+| Entitlement without its purchase in the answer | `will_renew=None` and `is_sandbox=None` |
+
+In a reconciliation job:
+
+- Look up who is active in your database and ends soon or ended recently, not
+  the whole table.
+- In production, grant access only when `is_sandbox` is `False`. `None` means
+  the answer did not carry the purchase.
+- If the lookup fails, change nothing and try again later.
+- Do not revoke at once when `is_active` is `False` with `will_renew=True`: the
+  store may not have confirmed the renewal yet.
+
 ## Recap
 
 - Check the webhook with `verify_authorization`, `verify_signature` or both, and
@@ -218,5 +293,6 @@ raises `ValueError` before any request.
 - `normalize` returns one state.
 - A new event type becomes `UNKNOWN`, with no exception.
 - `RevenueCatClient.get_subscriber` checks the current state with the secret key.
+- `subscription_state` reduces that answer to the state at one instant.
 - The route and recording without repeats belong to the `tempest-fastapi-sdk`
   router.
