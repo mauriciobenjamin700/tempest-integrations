@@ -6,6 +6,20 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `identity.keycloak`: `KeycloakAdminClient`, cliente administrativo do
+  Keycloak. Cria, lê e apaga contas, sincroniza roles de realm, altera
+  atributos sem perder os outros e envia o e-mail de ações obrigatórias.
+  `provisioned_user` apaga a conta quando o bloco falha ou é cancelado
+  (mauriciobenjamin700/tempest-fastapi-sdk#1280).
+- Os erros `KeycloakError`, `KeycloakUnavailableError`, `KeycloakRefusedError`,
+  `KeycloakNotFoundError`, `KeycloakConflictError`, `KeycloakAuthError` e
+  `KeycloakAttributesIgnoredError`, em `identity.keycloak`. `maybe_applied` diz
+  se uma escrita sem resposta pode ter valido.
+- `FakeKeycloakServer` e `KeycloakActionsEmail` em `testing`: um realm em
+  memória por baixo do cliente real.
+
 ## [0.2.0] — 2026-12-25
 
 ### Adicionado

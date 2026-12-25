@@ -1,7 +1,7 @@
 site_name: tempest-integrations
 site_description: >-
   Typed async clients for third-party providers, without a web framework:
-  payments, messaging, subscriptions, places, scraping, social and storage.
+  payments, messaging, identity, subscriptions, places, scraping, social and storage.
 site_url: https://mauriciobenjamin700.github.io/tempest-integrations/
 repo_url: https://github.com/mauriciobenjamin700/tempest-integrations
 repo_name: mauriciobenjamin700/tempest-integrations
@@ -69,6 +69,7 @@ plugins:
             - Recipes:
               - Apify: recipes/apify.md
               - Google Drive: recipes/google-drive.md
+              - Keycloak: recipes/keycloak.md
               - LinkedIn: recipes/linkedin.md
               - Mercado Pago: recipes/mercado-pago.md
               - OpenPix: recipes/openpix.md
@@ -82,6 +83,7 @@ plugins:
             - Reference:
               - Index: reference.md
               - tempest_integrations.errors: reference/errors.md
+              - tempest_integrations.identity: reference/identity.md
               - tempest_integrations.messaging: reference/messaging.md
               - tempest_integrations.payment: reference/payment.md
               - tempest_integrations.places: reference/places.md
@@ -130,6 +132,7 @@ nav:
   - Receitas:
     - Apify: recipes/apify.md
     - Google Drive: recipes/google-drive.md
+    - Keycloak: recipes/keycloak.md
     - LinkedIn: recipes/linkedin.md
     - Lugares: recipes/places.md
     - Mercado Pago: recipes/mercado-pago.md
@@ -143,6 +146,7 @@ nav:
   - Referência:
     - Índice: reference.md
     - tempest_integrations.errors: reference/errors.md
+    - tempest_integrations.identity: reference/identity.md
     - tempest_integrations.messaging: reference/messaging.md
     - tempest_integrations.payment: reference/payment.md
     - tempest_integrations.places: reference/places.md

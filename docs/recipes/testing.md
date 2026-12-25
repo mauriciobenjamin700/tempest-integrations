@@ -5,8 +5,8 @@ description: "Use os dublês de tempest_integrations.testing para rodar e testar
 # Testes com dublês
 
 `tempest_integrations.testing` traz dublês de zap, RevenueCat, Apify, LinkedIn e
-gmaps-scraper, dos contratos de pagamento e da Orders API do Mercado Pago. Eles
-guardam estado em memória e não chamam ninguém. Diferente de um mock, você
+gmaps-scraper, dos contratos de pagamento, da Orders API do Mercado Pago e do
+Keycloak. Eles guardam estado em memória e não chamam ninguém. Diferente de um mock, você
 **conduz** o dublê: paga uma cobrança, derruba a próxima chamada.
 
 Stripe, `OpenPixClient`, Google Places, Google Drive e o WebSocket do zap não têm
@@ -220,6 +220,42 @@ asyncio.run(main())
 `delivery.send(client, url)` publica a notificação na sua rota, com query,
 headers e corpo. O simulador é uma cópia do que foi observado no provedor:
 respostas não observadas são suposições, marcadas no código.
+
+## Keycloak
+
+`FakeKeycloakServer` responde por baixo do `KeycloakAdminClient` **real**, que
+`server.client()` entrega pronto. `users`, `roles_of(id)`, `emails` e `requests`
+mostram o que chegou. `fail_next` aqui recebe o método, o fim do caminho e a
+falha: uma exceção do `httpx` ou um status.
+
+```python
+import asyncio
+import logging
+
+from tempest_integrations.identity.keycloak import KeycloakNewUser
+from tempest_integrations.testing import FakeKeycloakServer
+
+logging.disable(logging.CRITICAL)
+
+
+async def main() -> None:
+    """Fail the insert, and then fail the deletion too."""
+    server: FakeKeycloakServer = FakeKeycloakServer()
+    async with server.client() as admin:
+        server.fail_next("DELETE", "", 500)
+        try:
+            async with admin.provisioned_user(KeycloakNewUser(username="ana")):
+                raise RuntimeError("insert failed")
+        except RuntimeError as error:
+            print(error, len(server.users))  # insert failed 1
+
+
+asyncio.run(main())
+```
+
+Com `lose_answer=True`, a requisição vale e só a resposta se perde.
+`revoke_tokens()` faz o próximo pedido receber `401`. A receita está em
+[Keycloak](keycloak.md).
 
 ## Recapitulando
 

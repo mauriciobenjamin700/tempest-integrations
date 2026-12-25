@@ -5,8 +5,8 @@ description: "Use the fakes in tempest_integrations.testing to run and test flow
 # Testing with fakes
 
 `tempest_integrations.testing` ships fakes of zap, RevenueCat, Apify, LinkedIn and
-gmaps-scraper, of the payment contracts and of Mercado Pago's Orders API. They keep
-state in memory and call nobody. Unlike a mock, you **steer** the fake: pay a
+gmaps-scraper, of the payment contracts, of Mercado Pago's Orders API and of
+Keycloak. They keep state in memory and call nobody. Unlike a mock, you **steer** the fake: pay a
 charge, break the next call.
 
 Stripe, `OpenPixClient`, Google Places, Google Drive and the zap WebSocket have no
@@ -221,6 +221,42 @@ asyncio.run(main())
 `delivery.send(client, url)` posts the notification to your route, with query,
 headers and body. The simulator copies what was observed from the provider:
 answers that were not observed are assumptions, marked in the code.
+
+## Keycloak
+
+`FakeKeycloakServer` answers under the **real** `KeycloakAdminClient`, which
+`server.client()` hands over ready. `users`, `roles_of(id)`, `emails` and
+`requests` show what arrived. Here `fail_next` takes the method, the end of the
+path and the failure: an `httpx` exception or a status.
+
+```python
+import asyncio
+import logging
+
+from tempest_integrations.identity.keycloak import KeycloakNewUser
+from tempest_integrations.testing import FakeKeycloakServer
+
+logging.disable(logging.CRITICAL)
+
+
+async def main() -> None:
+    """Fail the insert, and then fail the deletion too."""
+    server: FakeKeycloakServer = FakeKeycloakServer()
+    async with server.client() as admin:
+        server.fail_next("DELETE", "", 500)
+        try:
+            async with admin.provisioned_user(KeycloakNewUser(username="ana")):
+                raise RuntimeError("insert failed")
+        except RuntimeError as error:
+            print(error, len(server.users))  # insert failed 1
+
+
+asyncio.run(main())
+```
+
+With `lose_answer=True`, the request counts and only the answer is lost.
+`revoke_tokens()` makes the next request get a `401`. The recipe is
+[Keycloak](keycloak.md).
 
 ## Recap
 

@@ -67,6 +67,7 @@ fake. `charge_order` does not change.
 | Payment | [OpenPix / Woovi](recipes/openpix.md) | `payment.openpix` | `openpix`, to verify the webhook |
 | Payment | [Stripe](recipes/stripe.md) | `payment.stripe` | none |
 | Messaging | [zap (WhatsApp gateway)](recipes/zap.md) | `messaging.zap`, `messaging.zap_ws` | `zap-ws`, only for `zap_ws` |
+| Identity | [Keycloak](recipes/keycloak.md) | `identity.keycloak` | none |
 | Subscriptions | [RevenueCat](recipes/revenuecat.md) | `subscriptions.revenuecat` | none |
 | Places | [Google Places](recipes/places.md) | `places.google_places` | `places` |
 | Places | [gmaps-scraper](recipes/places.md) | `places.gmaps_scraper` | `places` |

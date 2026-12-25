@@ -1,9 +1,9 @@
 # tempest-integrations
 
 Typed async clients for third-party providers, without a web framework:
-payments (OpenPix, Mercado Pago, Stripe), messaging (zap), subscriptions
-(RevenueCat), places (Google Places, gmaps-scraper), scraping (Apify), social
-(LinkedIn) and storage (Google Drive).
+payments (OpenPix, Mercado Pago, Stripe), messaging (zap), identity
+(Keycloak), subscriptions (RevenueCat), places (Google Places, gmaps-scraper),
+scraping (Apify), social (LinkedIn) and storage (Google Drive).
 
 The package never imports FastAPI, Starlette, SQLAlchemy or
 `tempest-fastapi-sdk`; `tests/test_no_framework_import_guard.py` imports every

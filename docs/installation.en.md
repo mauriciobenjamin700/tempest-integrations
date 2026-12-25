@@ -8,8 +8,8 @@ description: "How to install tempest-integrations, which extra each provider nee
 uv add tempest-integrations
 ```
 
-That is enough for Mercado Pago, Stripe, zap over HTTP, RevenueCat, Apify and
-LinkedIn. The base depends on `httpx`, `pydantic[email]` and `tempest-common`.
+That is enough for Mercado Pago, Stripe, zap over HTTP, RevenueCat, Apify,
+LinkedIn and Keycloak. The base depends on `httpx`, `pydantic[email]` and `tempest-common`.
 
 You need Python 3.12 or newer.
 

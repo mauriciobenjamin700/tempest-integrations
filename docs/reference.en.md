@@ -9,6 +9,7 @@ Generated from the docstrings, one domain per page.
 | Page | What it holds |
 | --- | --- |
 | [`tempest_integrations.errors`](reference/errors.md) | the errors the clients raise |
+| [`tempest_integrations.identity`](reference/identity.md) | Keycloak |
 | [`tempest_integrations.messaging`](reference/messaging.md) | zap: HTTP, webhook and WebSocket |
 | [`tempest_integrations.payment`](reference/payment.md) | Pix and card contract, Mercado Pago, OpenPix, Stripe |
 | [`tempest_integrations.places`](reference/places.md) | Google Places and gmaps-scraper |
