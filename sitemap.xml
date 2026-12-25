@@ -43,6 +43,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/google-drive/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/keycloak/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/keycloak/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/keycloak/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-integrations/recipes/linkedin/</loc>
         <lastmod>2026-12-25</lastmod>
         <changefreq>daily</changefreq>
@@ -111,6 +118,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/errors/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/errors/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/identity/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/identity/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/identity/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-integrations/reference/messaging/</loc>
@@ -211,6 +225,13 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/google-drive/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/keycloak/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/keycloak/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/recipes/keycloak/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/linkedin/</loc>
         <lastmod>2026-12-25</lastmod>
         <changefreq>daily</changefreq>
@@ -279,6 +300,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/errors/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/errors/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/identity/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/identity/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-integrations/reference/identity/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-integrations/en/reference/messaging/</loc>

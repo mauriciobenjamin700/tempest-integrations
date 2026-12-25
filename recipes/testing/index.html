@@ -374,6 +374,8 @@
       
         
       
+        
+      
     
     
     
@@ -462,6 +464,34 @@
     
   
     Google Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keycloak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keycloak
   
 
     
@@ -782,6 +812,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keycloak
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -892,6 +933,8 @@
       
         
       
+        
+      
     
     
     
@@ -980,6 +1023,34 @@
     
   
     tempest_integrations.errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tempest_integrations.identity
   
 
     
@@ -1295,6 +1366,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keycloak
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1327,8 +1409,8 @@
 
 <h1 id="testes-com-dubles">Testes com dublês<a class="headerlink" href="#testes-com-dubles" title="Permanent link">&para;</a></h1>
 <p><code>tempest_integrations.testing</code> traz dublês de zap, RevenueCat, Apify, LinkedIn e
-gmaps-scraper, dos contratos de pagamento e da Orders API do Mercado Pago. Eles
-guardam estado em memória e não chamam ninguém. Diferente de um mock, você
+gmaps-scraper, dos contratos de pagamento, da Orders API do Mercado Pago e do
+Keycloak. Eles guardam estado em memória e não chamam ninguém. Diferente de um mock, você
 <strong>conduz</strong> o dublê: paga uma cobrança, derruba a próxima chamada.</p>
 <p>Stripe, <code>OpenPixClient</code>, Google Places, Google Drive e o WebSocket do zap não têm
 dublê. Nos quatro primeiros, responda no lugar do provedor com
@@ -1519,6 +1601,37 @@ padrão o <code>HTTPClient</code> repete e recebe a mesma ordem; para ver o
 <p><code>delivery.send(client, url)</code> publica a notificação na sua rota, com query,
 headers e corpo. O simulador é uma cópia do que foi observado no provedor:
 respostas não observadas são suposições, marcadas no código.</p>
+<h2 id="keycloak">Keycloak<a class="headerlink" href="#keycloak" title="Permanent link">&para;</a></h2>
+<p><code>FakeKeycloakServer</code> responde por baixo do <code>KeycloakAdminClient</code> <strong>real</strong>, que
+<code>server.client()</code> entrega pronto. <code>users</code>, <code>roles_of(id)</code>, <code>emails</code> e <code>requests</code>
+mostram o que chegou. <code>fail_next</code> aqui recebe o método, o fim do caminho e a
+falha: uma exceção do <code>httpx</code> ou um status.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.identity.keycloak</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeycloakNewUser</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_integrations.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakeKeycloakServer</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">logging</span><span class="o">.</span><span class="n">disable</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="sd">"""Fail the insert, and then fail the deletion too."""</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="n">server</span><span class="p">:</span> <span class="n">FakeKeycloakServer</span> <span class="o">=</span> <span class="n">FakeKeycloakServer</span><span class="p">()</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">async</span> <span class="k">with</span> <span class="n">server</span><span class="o">.</span><span class="n">client</span><span class="p">()</span> <span class="k">as</span> <span class="n">admin</span><span class="p">:</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="n">server</span><span class="o">.</span><span class="n">fail_next</span><span class="p">(</span><span class="s2">"DELETE"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>            <span class="k">async</span> <span class="k">with</span> <span class="n">admin</span><span class="o">.</span><span class="n">provisioned_user</span><span class="p">(</span><span class="n">KeycloakNewUser</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">"ana"</span><span class="p">)):</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"insert failed"</span><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>        <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">server</span><span class="o">.</span><span class="n">users</span><span class="p">))</span>  <span class="c1"># insert failed 1</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Com <code>lose_answer=True</code>, a requisição vale e só a resposta se perde.
+<code>revoke_tokens()</code> faz o próximo pedido receber <code>401</code>. A receita está em
+<a href="../keycloak/">Keycloak</a>.</p>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Os dublês têm os métodos dos clientes, sem rede nem credencial; o do zap tem
