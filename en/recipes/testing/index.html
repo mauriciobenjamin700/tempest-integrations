@@ -1420,7 +1420,7 @@ fake. In the first four, answer in the provider's place with
 <a href="../openpix/">OpenPix</a>, <a href="../places/">places</a> and <a href="../google-drive/">Google Drive</a>
 recipes do.</p>
 <p>Each fake has every method of what it replaces, with one exception:
-<code>FakeZapClient</code> has only <code>send_text</code> and <code>get_message_media</code>. Calling another
+<code>FakeZapClient</code> has only <code>send_text</code>, <code>send_status</code> and <code>get_message_media</code>. Calling another
 <code>ZapClient</code> method on it raises <code>AttributeError</code>.</p>
 <p>Almost all have <code>calls</code> (the methods that ran) and <code>fail_next(error)</code>, which
 makes the next call raise <code>error</code>. Several <code>fail_next</code> queue up. Use the

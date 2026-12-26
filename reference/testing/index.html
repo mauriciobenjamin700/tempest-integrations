@@ -1941,6 +1941,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tempest_integrations.testing.zap.ZapSentStatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZapSentStatus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tempest_integrations.testing.zap.FakeZapClient" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1979,6 +1990,17 @@
     <span class="md-ellipsis">
       
         send_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.testing.zap.FakeZapClient.send_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        send_status
       
     </span>
   </a>
@@ -3127,6 +3149,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tempest_integrations.testing.zap.ZapSentStatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZapSentStatus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tempest_integrations.testing.zap.FakeZapClient" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3165,6 +3198,17 @@
     <span class="md-ellipsis">
       
         send_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.testing.zap.FakeZapClient.send_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        send_status
       
     </span>
   </a>
@@ -9269,7 +9313,8 @@ directly into any code annotated with <code>ZapClient</code> — a service, or
 touching the network. It implements the two methods <code>ZapInbox</code> calls —
 :meth:<code>send_text</code> (with <code>idempotency_key</code> deduplication, configurable
 response status and non-persistent mode) and :meth:<code>get_message_media</code> (backed
-by an in-memory map, answering <code>404</code> when absent) — and inherits
+by an in-memory map, answering <code>404</code> when absent) — plus
+:meth:<code>send_status</code>, which accepts sends the same way, and inherits
 :meth:<code>fail_next</code> and :attr:<code>calls</code> from :class:<code>_Steerable</code>.</p>
 <p>The module also provides :func:<code>sign_zap_webhook</code>, :func:<code>make_zap_inbound</code>
 and :func:<code>make_zap_status</code> so test suites can build and sign zap-api webhook
@@ -9347,7 +9392,8 @@ a second record here, mirroring the real gateway's outbox behavior.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Recipient phone digits, copied from <code>body.to</code>.</p>
+                <p>Recipient phone digits (<code>body.to</code>) or group JID
+(<code>body.chat</code>), whichever the request named.</p>
               </div>
             </td>
           </tr>
@@ -9400,6 +9446,141 @@ a second record here, mirroring the real gateway's outbox behavior.</p>
           </tr>
           <tr class="doc-section-item">
             <td><code><span title="tempest_integrations.testing.zap.ZapSentText.status">status</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="AcceptedResponseStatus (tempest_integrations.messaging.zap.schemas.AcceptedResponseStatus)" href="../messaging/#tempest_integrations.messaging.zap.schemas.AcceptedResponseStatus">AcceptedResponseStatus</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The <code>status</code> returned in
+:class:<code>AcceptedResponse</code>, or <code>None</code> in non-persistent mode.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.testing.zap.ZapSentStatus" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ZapSentStatus</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#tempest_integrations.testing.zap.ZapSentStatus" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One status update accepted by :class:<code>FakeZapClient</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.testing.zap.ZapSentStatus.body">body</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SendStatusRequest (tempest_integrations.messaging.zap.schemas.SendStatusRequest)" href="../messaging/#tempest_integrations.messaging.zap.schemas.SendStatusRequest">SendStatusRequest</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The request model passed to
+:meth:<code>FakeZapClient.send_status</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.testing.zap.ZapSentStatus.text">text</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Status text, copied from <code>body.text</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.testing.zap.ZapSentStatus.recipients">recipients</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who sees it, copied from
+<code>body.recipients</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.testing.zap.ZapSentStatus.idempotency_key">idempotency_key</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The idempotency key passed to
+<code>send_status</code>, when given.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.testing.zap.ZapSentStatus.outbound_id">outbound_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The <code>id</code> returned in
+:class:<code>AcceptedResponse</code>, or <code>None</code> in non-persistent mode.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.testing.zap.ZapSentStatus.status">status</span></code></td>
             <td>
                   <code><a class="autorefs autorefs-internal" title="AcceptedResponseStatus (tempest_integrations.messaging.zap.schemas.AcceptedResponseStatus)" href="../messaging/#tempest_integrations.messaging.zap.schemas.AcceptedResponseStatus">AcceptedResponseStatus</a> | None</code>
             </td>
@@ -9544,6 +9725,23 @@ order.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.testing.zap.FakeZapClient.statuses">statuses</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="ZapSentStatus
+
+
+  
+      dataclass
+   (tempest_integrations.testing.zap.ZapSentStatus)" href="#tempest_integrations.testing.zap.ZapSentStatus">ZapSentStatus</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Accepted (non-deduplicated) status
+updates, in order.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
             <td><code><span title="tempest_integrations.testing.zap.FakeZapClient.calls">calls</span></code></td>
             <td>
                   <code><span title="list">list</span>[<span title="str">str</span>]</code>
@@ -9681,7 +9879,7 @@ order.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Recipient phone digits (<code>chat_key</code>).</p>
+                <p>Recipient phone digits (<code>chat_key</code>) or group JID.</p>
               </div>
             </td>
             <td>
@@ -9774,6 +9972,151 @@ repeating a previously seen <code>idempotency_key</code> returns the original
             <td>
               <div class="doc-md-description">
                 <p>The text request payload.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>idempotency_key</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional idempotency key used to
+deduplicate retries.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>AcceptedResponse</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="AcceptedResponse (tempest_integrations.messaging.zap.schemas.AcceptedResponse)" href="../messaging/#tempest_integrations.messaging.zap.schemas.AcceptedResponse">AcceptedResponse</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The simulated <code>202</code> response.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>body</code> is <code>None</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="httpx.HTTPStatusError">HTTPStatusError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A <code>400</code> error when <code>body</code> names both
+<code>to</code> and <code>chat</code>, or neither, as the gateway answers.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="BaseException">BaseException</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whatever :meth:<code>fail_next</code> queued.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.testing.zap.FakeZapClient.send_status" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">send_status</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_integrations.testing.zap.FakeZapClient.send_status" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">send_status</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">body</span><span class="p">:</span> <span class="n">SendStatusRequest</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">idempotency_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AcceptedResponse</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Record a status update and return an :class:<code>AcceptedResponse</code>.</p>
+<p>Shares the id sequence and the idempotency keys of :meth:<code>send_text</code>,
+because on the gateway both go through one outbox.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>body</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SendStatusRequest (tempest_integrations.messaging.zap.schemas.SendStatusRequest)" href="../messaging/#tempest_integrations.messaging.zap.schemas.SendStatusRequest">SendStatusRequest</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The status request payload.</p>
               </div>
             </td>
             <td>
@@ -10131,7 +10474,11 @@ UTF-8.</p>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">media_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">timestamp</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">event</span><span class="p">:</span> <span class="n">ZapWebhookEventEnum</span> <span class="o">=</span> <span class="n">ZapWebhookEventEnum</span><span class="o">.</span><span class="n">MESSAGE_RECEIVED</span><span class="p">,</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ZapInboundMessage</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">session</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">chat_type</span><span class="p">:</span> <span class="n">ZapChatTypeEnum</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">participant</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">participant_number</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ZapInboundMessage</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10301,6 +10648,70 @@ UTC timestamp for deterministic tests.</p>
             </td>
             <td>
                   <code><span title="tempest_integrations.messaging.zap.webhooks.ZapWebhookEventEnum.MESSAGE_RECEIVED">MESSAGE_RECEIVED</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Gateway session the message arrived on.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>chat_type</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="ZapChatTypeEnum (tempest_integrations.messaging.zap.webhooks.ZapChatTypeEnum)" href="../messaging/#tempest_integrations.messaging.zap.webhooks.ZapChatTypeEnum">ZapChatTypeEnum</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kind of chat it arrived in.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>participant</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>JID of who wrote, in a group.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>participant_number</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Phone digits of <code>participant</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
             </td>
           </tr>
       </tbody>
