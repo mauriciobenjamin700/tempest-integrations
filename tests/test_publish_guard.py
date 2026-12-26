@@ -351,9 +351,18 @@ class TestSmokeCheckRunsAgainstThisPackage:
     """``SMOKE_CHECK`` names what this package exports."""
 
     def test_it_passes_on_the_source_tree(self, publish: ModuleType) -> None:
-        """A check that names another package's symbols only failed at publish time."""
+        """A check that names another package's symbols only failed at publish time.
+
+        The assertion on where the module came from is the one part that has to
+        fail here, so it is taken out before running the rest.
+        """
+        location: str = (
+            "assert 'site-packages' in m.__file__, f'smoke imported {m.__file__}'; "
+        )
+        assert publish.SMOKE_CHECK.count(location) == 1
+        check: str = publish.SMOKE_CHECK.replace(location, "")
         done: subprocess.CompletedProcess[str] = subprocess.run(
-            [sys.executable, "-c", publish.SMOKE_CHECK],
+            [sys.executable, "-c", check],
             cwd=ROOT,
             capture_output=True,
             text=True,
