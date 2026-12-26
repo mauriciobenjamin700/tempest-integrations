@@ -28,6 +28,7 @@ from tempest_integrations.messaging.zap import (
     ZAP_WEBHOOK_SIGNATURE_HEADER,
     ZAP_WEBHOOK_SIGNATURE_PREFIX,
     AcceptedResponseStatus,
+    ZapChatTypeEnum,
     ZapInboundMediaTypeEnum,
     ZapInboundMessage,
     ZapJidServerEnum,
@@ -188,7 +189,51 @@ class TestPortedConstants:
             "audio",
             "document",
             "reaction",
+            "status",
         ]
+
+    def test_chat_type_values(self) -> None:
+        """``ChatType`` in ``src/services/message-normalizer.ts``."""
+        assert [member.value for member in ZapChatTypeEnum] == [
+            "dm",
+            "group",
+            "status",
+            "newsletter",
+            "broadcast",
+        ]
+
+    def test_a_group_message_says_who_wrote(self) -> None:
+        """The group is ``from_``; the person is ``participant``."""
+        message = ZapInboundMessage.model_validate(
+            {
+                "event": "message.received",
+                "session": "default",
+                "messageId": "G1",
+                "chatType": "group",
+                "from": "120363000000000000@g.us",
+                "participant": "5511999999999@s.whatsapp.net",
+                "participantNumber": "5511999999999",
+                "chatKey": None,
+                "timestamp": "2026-04-21T18:30:00.000Z",
+            }
+        )
+        assert message.session == "default"
+        assert message.chat_type == ZapChatTypeEnum.GROUP
+        assert message.participant == "5511999999999@s.whatsapp.net"
+        assert message.participant_number == "5511999999999"
+
+    def test_a_chat_type_added_later_is_kept(self) -> None:
+        """An unknown kind must not refuse the delivery."""
+        message = ZapInboundMessage.model_validate(
+            {
+                "event": "message.received",
+                "messageId": "N1",
+                "chatType": "community",
+                "from": "1@newsletter",
+                "timestamp": "2026-04-21T18:30:00.000Z",
+            }
+        )
+        assert message.chat_type == "community"
 
     def test_jid_server_values(self) -> None:
         """Baileys' ``JidServer``, 7.0.0-rc14, as a set — order is ours."""

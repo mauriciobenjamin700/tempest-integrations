@@ -254,7 +254,6 @@ class KycValidationResult(BaseStrEnum):
 
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
-    NONE = None
 
 
 class KycValidationRiskLevel(BaseStrEnum):
@@ -264,7 +263,6 @@ class KycValidationRiskLevel(BaseStrEnum):
     LOW = "LOW"
     MEDIUM = "MEDIUM"
     HIGH = "HIGH"
-    NONE_2 = None
 
 
 class KycValidationStatus(BaseStrEnum):

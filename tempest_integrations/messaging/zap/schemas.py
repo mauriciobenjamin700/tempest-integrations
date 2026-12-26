@@ -11,6 +11,7 @@ Pydantic ``alias`` whenever the two differ, and every model enables
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 
 from pydantic import ConfigDict, Field
 from tempest_common.enums import BaseStrEnum
@@ -88,9 +89,192 @@ class ErrorResponse(BaseSchema):
 
     Attributes:
         error (str): Undocumented in the spec.
+        code (str | None): Machine-readable reason, stable across wording changes.
+            Present on the `/group` endpoints.
+        details (dict[str, Any] | None): Structured context, such as the fields that
+            failed validation.
     """
 
     error: str
+    code: str | None = Field(
+        description=(
+            "Machine-readable reason, stable across wording changes. Present on the "
+            "`/group` endpoints."
+        ),
+        default=None,
+    )
+    details: dict[str, Any] | None = Field(
+        description="Structured context, such as the fields that failed validation.",
+        default=None,
+    )
+
+
+class GroupHistoryAcceptedResponse(BaseSchema):
+    """Schema generated for GroupHistoryAcceptedResponse.
+
+    Attributes:
+        request_id (str): Undocumented in the spec.
+        count (int): Undocumented in the spec.
+        before (datetime): The search goes back from this instant.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    request_id: str = Field(
+        validation_alias="requestId",
+        serialization_alias="requestId",
+    )
+    count: int
+    before: datetime = Field(description="The search goes back from this instant.")
+
+
+class GroupHistoryRequest(BaseSchema):
+    """Schema generated for GroupHistoryRequest.
+
+    Attributes:
+        count (int | None): How many older messages to ask for (1-50).
+    """
+
+    count: int | None = Field(
+        description="How many older messages to ask for (1-50).",
+        ge=1,
+        le=50,
+        default=None,
+    )
+
+
+class GroupMember(BaseSchema):
+    """Schema generated for GroupMember.
+
+    Attributes:
+        participant (str): Undocumented in the spec.
+        participant_number (str | None): Phone digits, or null when WhatsApp does not
+            disclose them.
+        admin (bool): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    participant: str
+    participant_number: str | None = Field(
+        validation_alias="participantNumber",
+        serialization_alias="participantNumber",
+        description="Phone digits, or null when WhatsApp does not disclose them.",
+    )
+    admin: bool
+
+
+class GroupMessage(BaseSchema):
+    """Schema generated for GroupMessage.
+
+    Attributes:
+        seq (int): Order the message was stored in. Use it as `after` on `changes`.
+        message_id (str): Undocumented in the spec.
+        direction (HistoryMessageDirection): Undocumented in the spec.
+        participant (str | None): Who wrote, as WhatsApp addressed them. May be a LID.
+        participant_number (str | None): Phone digits of who wrote, or null when
+            unknown.
+        push_name (str | None): Name the author set in their own profile. Not a verified
+            identity.
+        text (str | None): Undocumented in the spec.
+        media_type (str | None): Undocumented in the spec.
+        has_media (bool): Whether `GET /message/{messageId}/media` has the file.
+        timestamp (datetime): Undocumented in the spec.
+        backfilled (bool): True when the message was recovered later instead of arriving
+            live. Check it before answering: the conversation may be long over.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    seq: int = Field(
+        description="Order the message was stored in. Use it as `after` on `changes`.",
+    )
+    message_id: str = Field(
+        validation_alias="messageId",
+        serialization_alias="messageId",
+    )
+    direction: HistoryMessageDirection
+    participant: str | None = Field(
+        description="Who wrote, as WhatsApp addressed them. May be a LID.",
+    )
+    participant_number: str | None = Field(
+        validation_alias="participantNumber",
+        serialization_alias="participantNumber",
+        description="Phone digits of who wrote, or null when unknown.",
+    )
+    push_name: str | None = Field(
+        validation_alias="pushName",
+        serialization_alias="pushName",
+        description=(
+            "Name the author set in their own profile. Not a verified identity."
+        ),
+    )
+    text: str | None
+    media_type: str | None = Field(
+        validation_alias="mediaType",
+        serialization_alias="mediaType",
+    )
+    has_media: bool = Field(
+        validation_alias="hasMedia",
+        serialization_alias="hasMedia",
+        description="Whether `GET /message/{messageId}/media` has the file.",
+    )
+    timestamp: datetime
+    backfilled: bool = Field(
+        description=(
+            "True when the message was recovered later instead of arriving live. Check "
+            "it before answering: the conversation may be long over."
+        ),
+    )
+
+
+class GroupSender(BaseSchema):
+    """Schema generated for GroupSender.
+
+    Attributes:
+        participant (str | None): Undocumented in the spec.
+        participant_number (str | None): Undocumented in the spec.
+        push_name (str | None): Undocumented in the spec.
+        messages (int): How many stored messages they wrote.
+        first_at (datetime): Undocumented in the spec.
+        last_at (datetime): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    participant: str | None
+    participant_number: str | None = Field(
+        validation_alias="participantNumber",
+        serialization_alias="participantNumber",
+    )
+    push_name: str | None = Field(
+        validation_alias="pushName",
+        serialization_alias="pushName",
+    )
+    messages: int = Field(description="How many stored messages they wrote.")
+    first_at: datetime = Field(
+        validation_alias="firstAt",
+        serialization_alias="firstAt",
+    )
+    last_at: datetime = Field(validation_alias="lastAt", serialization_alias="lastAt")
+
+
+class GroupSummary(BaseSchema):
+    """Schema generated for GroupSummary.
+
+    Attributes:
+        chat (str): Group JID. Pass it as `chat` to send to the group.
+        subject (str): Undocumented in the spec.
+        size (int): Number of members.
+        announce (bool): Whether only admins may write.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    chat: str = Field(description="Group JID. Pass it as `chat` to send to the group.")
+    subject: str
+    size: int = Field(description="Number of members.")
+    announce: bool = Field(description="Whether only admins may write.")
 
 
 class HistoryMessage(BaseSchema):
@@ -183,14 +367,32 @@ class SendAudioBase64Request(BaseSchema):
     """Schema generated for SendAudioBase64Request.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         data (str): File contents, base64-encoded. A `data:` URL prefix is accepted.
     """
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -209,14 +411,32 @@ class SendAudioRequest(BaseSchema):
     """Schema generated for SendAudioRequest.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         media (str): Undocumented in the spec.
     """
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -231,7 +451,10 @@ class SendDocumentBase64Request(BaseSchema):
     """Schema generated for SendDocumentBase64Request.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         data (str): File contents, base64-encoded. A `data:` URL prefix is accepted.
         file_name (str): Undocumented in the spec.
@@ -239,7 +462,22 @@ class SendDocumentBase64Request(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -265,7 +503,10 @@ class SendDocumentRequest(BaseSchema):
     """Schema generated for SendDocumentRequest.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         media (str): Undocumented in the spec.
         file_name (str): Undocumented in the spec.
@@ -273,7 +514,22 @@ class SendDocumentRequest(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -295,7 +551,10 @@ class SendImageBase64Request(BaseSchema):
     """Schema generated for SendImageBase64Request.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         data (str): File contents, base64-encoded. A `data:` URL prefix is accepted.
         caption (str | None): Undocumented in the spec.
@@ -303,7 +562,22 @@ class SendImageBase64Request(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -323,7 +597,10 @@ class SendImageRequest(BaseSchema):
     """Schema generated for SendImageRequest.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         media (str): Undocumented in the spec.
         caption (str | None): Undocumented in the spec.
@@ -331,7 +608,22 @@ class SendImageRequest(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -343,18 +635,83 @@ class SendImageRequest(BaseSchema):
     caption: str | None = Field(max_length=4096, default=None)
 
 
-class SendTextRequest(BaseSchema):
-    """Schema generated for SendTextRequest.
+class SendStatusRequest(BaseSchema):
+    """Schema generated for SendStatusRequest.
 
     Attributes:
-        to (str): Undocumented in the spec.
-        reply_to (str | None): Undocumented in the spec.
         text (str): Undocumented in the spec.
+        recipients (list[str]): Phone numbers (digits only) that will see the status —
+            Baileys' `statusJidList`. A number without a WhatsApp account is skipped.
+        background_color (str | None): Background of the text status, `#RRGGBB` or
+            `#AARRGGBB`.
+        link_preview (bool | None): Build a link preview from the Open Graph tags of the
+            first http(s) URL in the text (default `true`). A page that cannot be
+            fetched sends the text without a preview; `false` skips the fetch.
     """
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    text: str = Field(min_length=1, max_length=4096)
+    recipients: list[str] = Field(
+        description=(
+            "Phone numbers (digits only) that will see the status — Baileys' "
+            "`statusJidList`. A number without a WhatsApp account is skipped."
+        ),
+        min_length=1,
+        max_length=256,
+    )
+    background_color: str | None = Field(
+        validation_alias="backgroundColor",
+        serialization_alias="backgroundColor",
+        description="Background of the text status, `#RRGGBB` or `#AARRGGBB`.",
+        pattern="^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+        default=None,
+    )
+    link_preview: bool | None = Field(
+        validation_alias="linkPreview",
+        serialization_alias="linkPreview",
+        description=(
+            "Build a link preview from the Open Graph tags of the first http(s) URL in "
+            "the text (default `true`). A page that cannot be fetched sends the text "
+            "without a preview; `false` skips the fetch."
+        ),
+        default=None,
+    )
+
+
+class SendTextRequest(BaseSchema):
+    """Schema generated for SendTextRequest.
+
+    Attributes:
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
+        reply_to (str | None): Undocumented in the spec.
+        text (str): Undocumented in the spec.
+        link_preview (bool | None): Build a link preview from the Open Graph tags of the
+            first http(s) URL in the text (default `true`). A page that cannot be
+            fetched sends the text without a preview; `false` skips the fetch.
+    """
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -363,13 +720,26 @@ class SendTextRequest(BaseSchema):
         default=None,
     )
     text: str = Field(min_length=1, max_length=4096)
+    link_preview: bool | None = Field(
+        validation_alias="linkPreview",
+        serialization_alias="linkPreview",
+        description=(
+            "Build a link preview from the Open Graph tags of the first http(s) URL in "
+            "the text (default `true`). A page that cannot be fetched sends the text "
+            "without a preview; `false` skips the fetch."
+        ),
+        default=None,
+    )
 
 
 class SendVideoBase64Request(BaseSchema):
     """Schema generated for SendVideoBase64Request.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         data (str): File contents, base64-encoded. A `data:` URL prefix is accepted.
         caption (str | None): Undocumented in the spec.
@@ -377,7 +747,22 @@ class SendVideoBase64Request(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -397,7 +782,10 @@ class SendVideoRequest(BaseSchema):
     """Schema generated for SendVideoRequest.
 
     Attributes:
-        to (str): Undocumented in the spec.
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         reply_to (str | None): Undocumented in the spec.
         media (str): Undocumented in the spec.
         caption (str | None): Undocumented in the spec.
@@ -405,7 +793,22 @@ class SendVideoRequest(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(pattern="^\\d{10,15}$")
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
     reply_to: str | None = Field(
         validation_alias="replyTo",
         serialization_alias="replyTo",
@@ -463,16 +866,31 @@ class UploadAudioForm(BaseSchema):
     """Schema generated for UploadAudioForm.
 
     Attributes:
-        to (str): Recipient phone number, digits only
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         file (bytes): The file itself — the form's only file part
         reply_to (str | None): Message id being replied to, quoted above this one
     """
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(
-        description="Recipient phone number, digits only",
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
         pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
     )
     file: bytes = Field(description="The file itself — the form's only file part")
     reply_to: str | None = Field(
@@ -488,7 +906,10 @@ class UploadDocumentForm(BaseSchema):
     """Schema generated for UploadDocumentForm.
 
     Attributes:
-        to (str): Recipient phone number, digits only
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         file (bytes): The file itself — the form's only file part
         file_name (str | None): Name the recipient sees. Falls back to the uploaded
             part's own file name.
@@ -497,9 +918,21 @@ class UploadDocumentForm(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(
-        description="Recipient phone number, digits only",
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
         pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
     )
     file: bytes = Field(description="The file itself — the form's only file part")
     file_name: str | None = Field(
@@ -524,7 +957,10 @@ class UploadImageForm(BaseSchema):
     """Schema generated for UploadImageForm.
 
     Attributes:
-        to (str): Recipient phone number, digits only
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         file (bytes): The file itself — the form's only file part
         caption (str | None): Undocumented in the spec.
         reply_to (str | None): Message id being replied to, quoted above this one
@@ -532,9 +968,21 @@ class UploadImageForm(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(
-        description="Recipient phone number, digits only",
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
         pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
     )
     file: bytes = Field(description="The file itself — the form's only file part")
     caption: str | None = Field(max_length=4096, default=None)
@@ -551,7 +999,10 @@ class UploadVideoForm(BaseSchema):
     """Schema generated for UploadVideoForm.
 
     Attributes:
-        to (str): Recipient phone number, digits only
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
         file (bytes): The file itself — the form's only file part
         caption (str | None): Undocumented in the spec.
         reply_to (str | None): Message id being replied to, quoted above this one
@@ -559,9 +1010,21 @@ class UploadVideoForm(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    to: str = Field(
-        description="Recipient phone number, digits only",
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
         pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
     )
     file: bytes = Field(description="The file itself — the form's only file part")
     caption: str | None = Field(max_length=4096, default=None)
@@ -572,6 +1035,108 @@ class UploadVideoForm(BaseSchema):
         max_length=128,
         default=None,
     )
+
+
+class GroupChangesResponse(BaseSchema):
+    """Schema generated for GroupChangesResponse.
+
+    Attributes:
+        items (list[GroupMessage]): Undocumented in the spec.
+        next_after (int): Send it as `after` on the next call, even when `items` is
+            empty.
+        has_more (bool): Whether to call again right away instead of waiting.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    items: list[GroupMessage]
+    next_after: int = Field(
+        validation_alias="nextAfter",
+        serialization_alias="nextAfter",
+        description="Send it as `after` on the next call, even when `items` is empty.",
+    )
+    has_more: bool = Field(
+        validation_alias="hasMore",
+        serialization_alias="hasMore",
+        description="Whether to call again right away instead of waiting.",
+    )
+
+
+class GroupDetailResponse(BaseSchema):
+    """Schema generated for GroupDetailResponse.
+
+    Attributes:
+        chat (str): Group JID. Pass it as `chat` to send to the group.
+        subject (str): Undocumented in the spec.
+        size (int): Number of members.
+        announce (bool): Whether only admins may write.
+        description (str | None): Undocumented in the spec.
+        created_at (datetime | None): Undocumented in the spec.
+        members (list[GroupMember]): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    chat: str = Field(description="Group JID. Pass it as `chat` to send to the group.")
+    subject: str
+    size: int = Field(description="Number of members.")
+    announce: bool = Field(description="Whether only admins may write.")
+    description: str | None
+    created_at: datetime | None = Field(
+        validation_alias="createdAt",
+        serialization_alias="createdAt",
+    )
+    members: list[GroupMember]
+
+
+class GroupListResponse(BaseSchema):
+    """Schema generated for GroupListResponse.
+
+    Attributes:
+        groups (list[GroupSummary]): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    groups: list[GroupSummary]
+
+
+class GroupMessagePageResponse(BaseSchema):
+    """Schema generated for GroupMessagePageResponse.
+
+    Attributes:
+        items (list[GroupMessage]): The items on the current page.
+        next_cursor (str | None): Cursor for the next page, or null when exhausted.
+        has_more (bool): Whether another page is available.
+        limit (int): The page size used.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    items: list[GroupMessage] = Field(description="The items on the current page.")
+    next_cursor: str | None = Field(
+        validation_alias="nextCursor",
+        serialization_alias="nextCursor",
+        description="Cursor for the next page, or null when exhausted.",
+    )
+    has_more: bool = Field(
+        validation_alias="hasMore",
+        serialization_alias="hasMore",
+        description="Whether another page is available.",
+    )
+    limit: int = Field(description="The page size used.", ge=1)
+
+
+class GroupSendersResponse(BaseSchema):
+    """Schema generated for GroupSendersResponse.
+
+    Attributes:
+        senders (list[GroupSender]): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    senders: list[GroupSender]
 
 
 class HistoryResponse(BaseSchema):
@@ -593,6 +1158,17 @@ __all__: list[str] = [
     "AcceptedResponseStatus",
     "CheckNumberResponse",
     "ErrorResponse",
+    "GroupChangesResponse",
+    "GroupDetailResponse",
+    "GroupHistoryAcceptedResponse",
+    "GroupHistoryRequest",
+    "GroupListResponse",
+    "GroupMember",
+    "GroupMessage",
+    "GroupMessagePageResponse",
+    "GroupSender",
+    "GroupSendersResponse",
+    "GroupSummary",
     "HistoryMessage",
     "HistoryMessageDirection",
     "HistoryResponse",
@@ -605,6 +1181,7 @@ __all__: list[str] = [
     "SendDocumentRequest",
     "SendImageBase64Request",
     "SendImageRequest",
+    "SendStatusRequest",
     "SendTextRequest",
     "SendVideoBase64Request",
     "SendVideoRequest",

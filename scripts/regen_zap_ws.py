@@ -23,6 +23,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -43,7 +44,7 @@ DEFAULT_SPEC_URL: str = "http://127.0.0.1:3000/asyncapi.json"
 SPEC_URL_ENV: str = "ZAP_ASYNCAPI_URL"
 """Environment variable overriding :data:`DEFAULT_SPEC_URL`."""
 
-SPEC_SHA256: str = "78b106e3ccba764f04fd7ec71ec21b073a8d4bfc1007543e24d904206b2c643d"
+SPEC_SHA256: str = "e68dbd8278a8362f7bdd293225f21f7da34d5b63c4d183d37853462dd32f23b7"
 """Hex sha256 of the vendored file, printed by ``--fetch`` to be pasted here."""
 
 READ_TIMEOUT_SECONDS: float = 10.0
@@ -51,6 +52,19 @@ READ_TIMEOUT_SECONDS: float = 10.0
 
 PACKAGE_DIR: Path = REPO_ROOT / "tempest_integrations" / "messaging" / "zap_ws"
 """Where the generated package lands."""
+
+OPTIONAL_PAYLOAD_FIELDS: tuple[str, ...] = (
+    "session",
+    "chatType",
+    "participant",
+    "participantNumber",
+    "pushName",
+)
+"""Fields of the message payload the document requires and the client does not.
+
+A gateway deployed before they existed omits them, and requiring them would
+refuse every message it sends.
+"""
 
 GENERATED_FILES: tuple[str, ...] = ("schemas.py", "stream.py", "__init__.py")
 """What the generator owns here."""
@@ -302,6 +316,31 @@ def to_common_runtime(source: str) -> str:
     return swapped
 
 
+def relax(document: dict[str, Any]) -> dict[str, Any]:
+    """Stop requiring :data:`OPTIONAL_PAYLOAD_FIELDS`.
+
+    Args:
+        document (dict[str, Any]): The vendored document.
+
+    Returns:
+        dict[str, Any]: The same document, changed in place.
+
+    Raises:
+        ValueError: When the document no longer requires one of them, so a
+            refresh cannot leave a stale name in the list.
+    """
+    payload = document["components"]["schemas"]["ServerMessageFrame"]["properties"][
+        "payload"
+    ]
+    stale = set(OPTIONAL_PAYLOAD_FIELDS) - set(payload["required"])
+    if stale:
+        raise ValueError(f"the document does not require {sorted(stale)}")
+    payload["required"] = [
+        name for name in payload["required"] if name not in OPTIONAL_PAYLOAD_FIELDS
+    ]
+    return document
+
+
 def regenerate(destination: Path) -> list[Path]:
     """Generate the zap WebSocket modules into ``destination``.
 
@@ -314,9 +353,19 @@ def regenerate(destination: Path) -> list[Path]:
     """
     from tempest_fastapi_sdk.asyncapi.generate import generate_stream
 
-    result = generate_stream(
-        str(SPEC_PATH), out=destination, name="zap", run_format=True
-    )
+    with tempfile.TemporaryDirectory() as staging:
+        relaxed = Path(staging) / SPEC_PATH.name
+        relaxed.write_text(
+            yaml.safe_dump(
+                relax(yaml.safe_load(SPEC_PATH.read_text(encoding="utf-8"))),
+                sort_keys=False,
+                allow_unicode=True,
+            ),
+            encoding="utf-8",
+        )
+        result = generate_stream(
+            str(relaxed), out=destination, name="zap", run_format=True
+        )
     for path in result.written:
         source: str = adopt(
             to_common_runtime(path.read_text(encoding="utf-8")), "zap-ws-regen"

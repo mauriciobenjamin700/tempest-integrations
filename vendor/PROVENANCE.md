@@ -35,11 +35,12 @@ suíte. Evidência completa em [`openpix-evidence.md`](openpix-evidence.md).
 | `revenuecat-webhooks.md` | `https://www.revenuecat.com/docs/integrations/webhooks.md` | 2026-10-15 | `6afa1311aae8` | 12.570 |
 | `revenuecat-webhook-event-types.md` | `https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields.md` | 2026-10-15 | `e34cfe97441a` | 50.707 |
 | `revenuecat-webhook-sample-events.md` | `https://www.revenuecat.com/docs/integrations/webhooks/sample-events.md` | 2026-10-15 | `4c08ea30c7a1` | 27.741 |
-| `zap-openapi.yaml` | `/openapi.json` de um gateway zap-api rodando | 2026-09-06 | `4da5062eee17` | 74.934 |
-| `zap-asyncapi.yaml` | `/asyncapi.json` do mesmo gateway | 2026-09-06 | `78b106e3ccba` | 6.498 |
+| `zap-openapi.yaml` | documento do gateway zap-api, commit `82e6a68` | 2026-12-26 | `8e8a07cc157f` | 107.494 |
+| `zap-asyncapi.yaml` | `/asyncapi.json` do mesmo gateway | 2026-12-26 | `e68dbd8278a8` | 7.150 |
 
-A data da Stripe e a dos dois documentos do zap são as do commit que trouxe o
-arquivo: a hora do download não foi registrada.
+A data da Stripe é a do commit que trouxe o arquivo: a hora do download não foi
+registrada. Os dois documentos do zap foram gerados do código do gateway
+(`buildOpenApiDocument()` e `buildAsyncApiDocument()`), sem subir o serviço.
 
 ## `openpix-openapi.json`
 
@@ -185,9 +186,9 @@ atualizar a tabela e o `PINNED_SHA256` do teste, e consertar o que falhar.
 | `openapi` | `3.0.0` |
 | `info.title` | `zap-api` |
 | `info.version` | `1.0.0` |
-| Operações | 27 |
-| Schemas em `components` | 24 |
-| sha256 | `4da5062eee171704913305a54095e5a0192e2631e72a2934a62f83e40e0e0637` |
+| Operações | 34 |
+| Schemas em `components` | 36 |
+| sha256 | `8e8a07cc157fe4569092079e205d2994eb47e0420aeb39d813a4a81ead16c0b1` |
 | Gera | `tempest_integrations/messaging/zap/{schemas,client}.py` |
 | Refresh | `make zap-fetch` (gateway rodando) · `make zap-regen` (offline) |
 
@@ -208,7 +209,7 @@ resposta do gateway.
 | `asyncapi` | `3.0.0` |
 | `info.title` | `zap-api WebSocket` |
 | `info.version` | `1.0.0` |
-| sha256 | `78b106e3ccba764f04fd7ec71ec21b073a8d4bfc1007543e24d904206b2c643d` |
+| sha256 | `e68dbd8278a8362f7bdd293225f21f7da34d5b63c4d183d37853462dd32f23b7` |
 | Gera | `tempest_integrations/messaging/zap_ws/{schemas,stream}.py` |
 | Refresh | `make zap-ws-fetch` (gateway rodando) · `make zap-ws-regen` (offline) |
 

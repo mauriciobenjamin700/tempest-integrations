@@ -1668,16 +1668,16 @@ wheels = [
 
 [[package]]
 name = "tempest-agents"
-version = "0.5.0"
+version = "0.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
     { name = "tempest-common" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/f0/8ec97af7d6f73a721b380346180fd6f612789c5f3c257d9d514da8adcf35/tempest_agents-0.5.0.tar.gz", hash = "sha256:114d0ac51ec83ef265e28faf85df966d90399f9157cace5528820e97e84f3eae", size = 1215070, upload-time = "2026-12-24T01:27:02.725Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/8d/0c1b3838d3a5f74510344d7c3600ff7ea37d59109a430cd01bad80f6913c/tempest_agents-0.6.1.tar.gz", hash = "sha256:76d0e688bfe0d2a56e66720c731f297674bd49ffbed7c4a0aaa4f484909160b0", size = 1255382, upload-time = "2026-12-25T00:21:19.905Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/29/1f/10eb0537f160629f5dd9aad5420665616ddce1928810b74eaad94121e2d7/tempest_agents-0.5.0-py3-none-any.whl", hash = "sha256:de0b5ed44e30146c165a6e14eb3c3fb94374d40731f32d32819c5a4081b84c50", size = 494931, upload-time = "2026-12-24T01:26:51.592Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/42/1ce6ac04b9ecd8283e5a9d7ac9c35b17a232ad0b316ddc68029e11b3a208/tempest_agents-0.6.1-py3-none-any.whl", hash = "sha256:10bf11ab3c786acc909d9464591144441b6213382ae10727f2a4b04df947a4b4", size = 508865, upload-time = "2026-12-25T00:21:14.96Z" },
 ]
 
 [[package]]
@@ -1695,7 +1695,7 @@ wheels = [
 
 [[package]]
 name = "tempest-common"
-version = "0.7.1"
+version = "0.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
@@ -1703,15 +1703,40 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/e9/a296122c09e7cc4ded223129a91586d951b20b1d33f01c94f28cd55f2b8b/tempest_common-0.7.1.tar.gz", hash = "sha256:8b2b1bd9d86ccef6183f7d3dcbc70d93b8ac54746ee1c40c05bf1f63268115fa", size = 1556355, upload-time = "2026-12-25T00:20:46.735Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/88/b1/801880244a42f35391364e6924eead009de16c00ccd8dcb174c4cf9c042e/tempest_common-0.10.0.tar.gz", hash = "sha256:8e5e31dc844881426c23851ced988f74bb4eaba7e2d9af5daf2e410d97de8f35", size = 1574176, upload-time = "2026-12-26T16:14:04.163Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/01/99/0b122c48accc966a4f81bcd1fc234c46ea0f26e9e5ec58d770fe2ce27ced/tempest_common-0.7.1-py3-none-any.whl", hash = "sha256:33feec0a23dd80764ee9aab099ed9f437e4dd84c5f28e65786a2beef7b63a122", size = 707574, upload-time = "2026-12-25T00:20:33.807Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/1a/38462f4c06c324083f140b8c269d15e86a8a55b117aee940c103d0dc8fb0/tempest_common-0.10.0-py3-none-any.whl", hash = "sha256:617cfd2a43ffd8494ad0e3c35f7064b0165f66809e61c01c1198adcaa7ae66be", size = 712075, upload-time = "2026-12-26T16:14:02.504Z" },
+]
+
+[[package]]
+name = "tempest-core"
+version = "0.23.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/40/99/521f50f87f7f063b9732e0ace3204461977c5a5a821709f17f8a40fa4112/tempest_core-0.23.0.tar.gz", hash = "sha256:9d1bcf8bfa5597624c13f36b4ec1e753321354716480b9ae6f02c1b409168274", size = 536976, upload-time = "2026-10-17T21:56:52.768Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ce/e1/e133db9a5862ec8fbcbea44c10f7628ec9a6c9c121220622a062abeeb353/tempest_core-0.23.0-py3-none-any.whl", hash = "sha256:2a5b228205c9e4858661ab51486ede940f0526c21a9df64b7f8a09c215ea6027", size = 228652, upload-time = "2026-10-17T21:56:50.714Z" },
+]
+
+[[package]]
+name = "tempest-faces"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "tempest-common" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f3/b1/71f2f1cd6731e2c017fcd7e517054a62d72285a4e70261605a7457761451/tempest_faces-0.1.0.tar.gz", hash = "sha256:f734f1dc42565e9a3ad720dc25be2a31637e6e041c1719e06da551a99f292aa2", size = 176454, upload-time = "2026-12-26T16:15:25.327Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7b/a6/cc2d3a566233952672578dd73dcd367738448723c6b978b6e6a3969c1105/tempest_faces-0.1.0-py3-none-any.whl", hash = "sha256:90892d2eb641e88334702a3ed888f1164dfdbc8d443c1ac7b0c48fb6cd640dd8", size = 24758, upload-time = "2026-12-26T16:15:22.546Z" },
 ]
 
 [[package]]
 name = "tempest-fastapi-sdk"
-version = "1.9.0"
-source = { git = "https://github.com/mauriciobenjamin700/tempest-fastapi-sdk?rev=48c94a7b9175b887f46e4397b443f140e9647b3b#48c94a7b9175b887f46e4397b443f140e9647b3b" }
+version = "1.14.0"
+source = { git = "https://github.com/mauriciobenjamin700/tempest-fastapi-sdk?rev=2b11a75665ba0f88d40ec403d3518fefaa0af3a7#2b11a75665ba0f88d40ec403d3518fefaa0af3a7" }
 dependencies = [
     { name = "alembic" },
     { name = "email-validator" },
@@ -1722,7 +1747,14 @@ dependencies = [
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "tempest-agents" },
     { name = "tempest-common" },
+    { name = "tempest-faces" },
     { name = "tempest-geo" },
+    { name = "tempest-hostbridge" },
+    { name = "tempest-integrations" },
+    { name = "tempest-modelops" },
+    { name = "tempest-rooms" },
+    { name = "tempest-workers" },
+    { name = "tempestweb" },
 ]
 
 [package.optional-dependencies]
@@ -1744,6 +1776,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/0e/36/4c14c58c9443c36f6d7123d9e76537dd3c15162a4c849b8aa59bb21ca3e6/tempest_geo-0.3.0.tar.gz", hash = "sha256:a26f62d07a4da575d42cbc5d7c9862ea243b314ba8e1314e84970f520bf08ede", size = 524096, upload-time = "2026-12-25T00:21:33.427Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bc/f8/a4e030a6cc8f55029b0c94567acdd44c92e1c91222422599b7f088f67b03/tempest_geo-0.3.0-py3-none-any.whl", hash = "sha256:8768c0a0f0d25a7419cf7da283eecedc7fb04c60df11e4d3d522ac94f17c06e1", size = 266567, upload-time = "2026-12-25T00:21:31.745Z" },
+]
+
+[[package]]
+name = "tempest-hostbridge"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+    { name = "pydantic" },
+    { name = "tempest-common" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b0/58/c14561e9be5d5d4cfc0ee05e030d8a4237e8e507c1538963eb136ce1d3a1/tempest_hostbridge-0.1.0.tar.gz", hash = "sha256:79389e7074acf74b5753710fbb1128b6a05b961614c71f8626acdf6d97aeca58", size = 207767, upload-time = "2026-12-25T10:45:23.868Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/19/f5/1e38567bd6272282b32ff54d265ef091b3fa6586e6c82be4a3c360df3f9d/tempest_hostbridge-0.1.0-py3-none-any.whl", hash = "sha256:9e62a1cee4e5f9c6f195a7126c3feea81dd6a6d181678505ef03b6f95a58bad3", size = 36611, upload-time = "2026-12-25T10:45:18.346Z" },
 ]
 
 [[package]]
@@ -1820,7 +1866,7 @@ dev = [
     { name = "pytest-xdist", specifier = ">=3.8.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "ruff", specifier = "==0.16.5" },
-    { name = "tempest-fastapi-sdk", extras = ["cli"], git = "https://github.com/mauriciobenjamin700/tempest-fastapi-sdk?rev=48c94a7b9175b887f46e4397b443f140e9647b3b" },
+    { name = "tempest-fastapi-sdk", extras = ["cli"], git = "https://github.com/mauriciobenjamin700/tempest-fastapi-sdk?rev=2b11a75665ba0f88d40ec403d3518fefaa0af3a7" },
     { name = "types-pyyaml", specifier = ">=6.0.12" },
 ]
 docs = [
@@ -1829,6 +1875,57 @@ docs = [
     { name = "mkdocs-static-i18n", specifier = ">=1.3.1" },
     { name = "mkdocstrings", extras = ["python"], specifier = ">=1.0.6" },
     { name = "pymdown-extensions", specifier = ">=11.0.2" },
+]
+
+[[package]]
+name = "tempest-modelops"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "tempest-agents" },
+    { name = "tempest-common" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7d/19/36c42f2dd965975735a221bc8853b592270c380118c0d375b1aff6ad1ee1/tempest_modelops-0.1.1.tar.gz", hash = "sha256:a96500e5b6a33cb44fc78cc0a6dfaa9ca458ad750ed72a9c4bae7e98043d6047", size = 384247, upload-time = "2026-12-25T14:31:05.664Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6d/9d/e64b9eaa385f6baef2ff24b2a3ca4f45d2bdff293032ff2f41a357a18489/tempest_modelops-0.1.1-py3-none-any.whl", hash = "sha256:a5e7fe0fa52d90ef8e15e23e7f21152f16ad96afb8b060a58e2bcc205de7800f", size = 127887, upload-time = "2026-12-25T14:30:50.357Z" },
+]
+
+[[package]]
+name = "tempest-rooms"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tempest-common" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b0/01/66dbe0faae4bfed862fcc42823d2ca4417e06cb1c5e2f9523adb67390f80/tempest_rooms-0.1.1.tar.gz", hash = "sha256:c767d10973c1f87d83983221c99450539ef4d7ac0da4353ba1e723325e4ad1d9", size = 201674, upload-time = "2026-12-25T14:27:03.935Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/88/0bcd5eaf8ca94b59aebc5cf4d0aea1611830189d481ab4e20172d93cfa1f/tempest_rooms-0.1.1-py3-none-any.whl", hash = "sha256:b64563942c06ebc3aa55cc080a2dd5dbbf0e5c5d2ae534aaf43efe2a95199d2a", size = 38686, upload-time = "2026-12-25T14:27:02.522Z" },
+]
+
+[[package]]
+name = "tempest-workers"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "tempest-common" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a0/26/a549533fd8cdeaa611506c194364c661bcd7aefd19f64d3814311c34832e/tempest_workers-0.3.0.tar.gz", hash = "sha256:ad14c3fdbbeb906b4fb89f92cda7e9688ba61679810cd4d7a1474ceb17890d5f", size = 530057, upload-time = "2026-12-26T12:49:11.362Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/00/7b/b1ef8f0301c723cb662fa52753666bb854c1b389ddc807b448571153b33c/tempest_workers-0.3.0-py3-none-any.whl", hash = "sha256:19c957117d0ed0a1da1f50974974d59beced9d86f8a1ef56ba7691ad1fb1f991", size = 178618, upload-time = "2026-12-26T12:49:02.05Z" },
+]
+
+[[package]]
+name = "tempestweb"
+version = "0.143.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tempest-core" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a6/ca/e8c95abf6965a746c249cb5cfaa36d6b60478ce5433b99cda37c2b23d105/tempestweb-0.143.0.tar.gz", hash = "sha256:2cd0083a406e6c9379ede320cb848f5d24965526bee1401ceabcbde1bd144d8d", size = 1205062, upload-time = "2026-12-25T13:16:48.256Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d3/22/631ddba8e7f25366b5dd2a3de0db6094a7481be7caff348f57c9ec25219c/tempestweb-0.143.0-py3-none-any.whl", hash = "sha256:2f8531e4f588001a42c13f77bcf497d42659be4c27e671145d3b709bd40cd004", size = 973085, upload-time = "2026-12-25T13:16:15.543Z" },
 ]
 
 [[package]]

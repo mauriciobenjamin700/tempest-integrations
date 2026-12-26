@@ -41,6 +41,16 @@ class SendFrameAction(BaseStrEnum):
     SEND = "send"
 
 
+class ServerMessageFramePayloadChatType(BaseStrEnum):
+    """Allowed values for ServerMessageFramePayloadChatType."""
+
+    DM = "dm"
+    GROUP = "group"
+    STATUS = "status"
+    NEWSLETTER = "newsletter"
+    BROADCAST = "broadcast"
+
+
 class ServerMessageFramePayloadDirection(BaseStrEnum):
     """Allowed values for ServerMessageFramePayloadDirection."""
 
@@ -118,7 +128,12 @@ class ServerMessageFramePayload(BaseSchema):
     """Schema generated for ServerMessageFramePayload.
 
     Attributes:
+        session (str | None): Undocumented in the spec.
         remote_jid (str): Undocumented in the spec.
+        chat_type (ServerMessageFramePayloadChatType | None): Undocumented in the spec.
+        participant (str | None): Undocumented in the spec.
+        participant_number (str | None): Undocumented in the spec.
+        push_name (str | None): Undocumented in the spec.
         message_id (str): Undocumented in the spec.
         direction (ServerMessageFramePayloadDirection): Undocumented in the spec.
         text (str | None): Undocumented in the spec.
@@ -128,9 +143,26 @@ class ServerMessageFramePayload(BaseSchema):
 
     model_config = ConfigDict(populate_by_name=True)
 
+    session: str | None = None
     remote_jid: str = Field(
         validation_alias="remoteJid",
         serialization_alias="remoteJid",
+    )
+    chat_type: ServerMessageFramePayloadChatType | None = Field(
+        validation_alias="chatType",
+        serialization_alias="chatType",
+        default=None,
+    )
+    participant: str | None = None
+    participant_number: str | None = Field(
+        validation_alias="participantNumber",
+        serialization_alias="participantNumber",
+        default=None,
+    )
+    push_name: str | None = Field(
+        validation_alias="pushName",
+        serialization_alias="pushName",
+        default=None,
     )
     message_id: str = Field(
         validation_alias="messageId",
@@ -215,6 +247,7 @@ __all__: list[str] = [
     "SendFrameAction",
     "ServerMessageFrame",
     "ServerMessageFramePayload",
+    "ServerMessageFramePayloadChatType",
     "ServerMessageFramePayloadDirection",
     "ServerMessageFrameType",
     "SocketHeaders",

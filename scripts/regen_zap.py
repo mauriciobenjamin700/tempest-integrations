@@ -76,7 +76,7 @@ DEFAULT_SPEC_URL: str = "http://127.0.0.1:3000/openapi.json"
 SPEC_URL_ENV: str = "ZAP_OPENAPI_URL"
 """Environment variable overriding :data:`DEFAULT_SPEC_URL`."""
 
-SPEC_SHA256: str = "4da5062eee171704913305a54095e5a0192e2631e72a2934a62f83e40e0e0637"
+SPEC_SHA256: str = "8e8a07cc157fe4569092079e205d2994eb47e0420aeb39d813a4a81ead16c0b1"
 """Hex sha256 of the vendored file, printed by ``--fetch`` to be pasted here.
 
 Empty means unpinned. Unlike the OpenPix digest this cannot be checked

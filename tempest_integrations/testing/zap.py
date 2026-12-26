@@ -7,7 +7,8 @@ directly into any code annotated with ``ZapClient`` — a service, or
 touching the network. It implements the two methods ``ZapInbox`` calls —
 :meth:`send_text` (with ``idempotency_key`` deduplication, configurable
 response status and non-persistent mode) and :meth:`get_message_media` (backed
-by an in-memory map, answering ``404`` when absent) — and inherits
+by an in-memory map, answering ``404`` when absent) — plus
+:meth:`send_status`, which accepts sends the same way, and inherits
 :meth:`fail_next` and :attr:`calls` from :class:`_Steerable`.
 
 The module also provides :func:`sign_zap_webhook`, :func:`make_zap_inbound`
@@ -29,10 +30,12 @@ from tempest_integrations.messaging.zap.client import ZapClient
 from tempest_integrations.messaging.zap.schemas import (
     AcceptedResponse,
     AcceptedResponseStatus,
+    SendStatusRequest,
     SendTextRequest,
 )
 from tempest_integrations.messaging.zap.webhooks import (
     ZAP_WEBHOOK_SIGNATURE_PREFIX,
+    ZapChatTypeEnum,
     ZapInboundMediaTypeEnum,
     ZapInboundMessage,
     ZapOutboundKindEnum,
@@ -52,6 +55,29 @@ _STATUS_EVENT_MAP: dict[AcceptedResponseStatus, ZapWebhookEventEnum] = {
 }
 
 
+def _refusal(
+    method: str, path: str, status_code: int, message: str
+) -> httpx.HTTPStatusError:
+    """Build the error ``ZapClient`` raises for a refused request.
+
+    Args:
+        method (str): HTTP method of the request.
+        path (str): Path of the request.
+        status_code (int): Status the gateway answers.
+        message (str): Text of the exception.
+
+    Returns:
+        httpx.HTTPStatusError: The error, with its request and response.
+    """
+    request: httpx.Request = httpx.Request(method, f"http://zap.fake{path}")
+    response: httpx.Response = httpx.Response(
+        status_code,
+        json={"error": "not found" if status_code == 404 else message},
+        request=request,
+    )
+    return httpx.HTTPStatusError(message, request=request, response=response)
+
+
 @dataclass(frozen=True, slots=True)
 class ZapSentText:
     """One text message accepted by :class:`FakeZapClient`.
@@ -62,7 +88,8 @@ class ZapSentText:
     Attributes:
         body (SendTextRequest): The request model passed to
             :meth:`FakeZapClient.send_text`.
-        to (str): Recipient phone digits, copied from ``body.to``.
+        to (str): Recipient phone digits (``body.to``) or group JID
+            (``body.chat``), whichever the request named.
         text (str): Message body, copied from ``body.text``.
         reply_to (str | None): Quoted WhatsApp message id, copied from
             ``body.reply_to``.
@@ -78,6 +105,32 @@ class ZapSentText:
     to: str
     text: str
     reply_to: str | None = None
+    idempotency_key: str | None = None
+    outbound_id: str | None = None
+    status: AcceptedResponseStatus | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ZapSentStatus:
+    """One status update accepted by :class:`FakeZapClient`.
+
+    Attributes:
+        body (SendStatusRequest): The request model passed to
+            :meth:`FakeZapClient.send_status`.
+        text (str): Status text, copied from ``body.text``.
+        recipients (tuple[str, ...]): Who sees it, copied from
+            ``body.recipients``.
+        idempotency_key (str | None): The idempotency key passed to
+            ``send_status``, when given.
+        outbound_id (str | None): The ``id`` returned in
+            :class:`AcceptedResponse`, or ``None`` in non-persistent mode.
+        status (AcceptedResponseStatus | None): The ``status`` returned in
+            :class:`AcceptedResponse`, or ``None`` in non-persistent mode.
+    """
+
+    body: SendStatusRequest
+    text: str
+    recipients: tuple[str, ...]
     idempotency_key: str | None = None
     outbound_id: str | None = None
     status: AcceptedResponseStatus | None = None
@@ -104,6 +157,8 @@ class FakeZapClient(_Steerable, ZapClient):
             media bytes returned by :meth:`get_message_media`.
         sent (list[ZapSentText]): Accepted (non-deduplicated) text sends, in
             order.
+        statuses (list[ZapSentStatus]): Accepted (non-deduplicated) status
+            updates, in order.
         calls (list[str]): Method names invoked on this fake, in order.
     """
 
@@ -139,6 +194,7 @@ class FakeZapClient(_Steerable, ZapClient):
         self.id_prefix: str = id_prefix
         self.media: dict[str, bytes] = dict(media) if media is not None else {}
         self.sent: list[ZapSentText] = []
+        self.statuses: list[ZapSentStatus] = []
         self._by_key: dict[str, AcceptedResponse] = {}
         self._counter: int = 0
 
@@ -155,12 +211,40 @@ class FakeZapClient(_Steerable, ZapClient):
         """Return every accepted text sent to one recipient.
 
         Args:
-            to (str): Recipient phone digits (``chat_key``).
+            to (str): Recipient phone digits (``chat_key``) or group JID.
 
         Returns:
             list[ZapSentText]: Matching sent records, in send order.
         """
         return [item for item in self.sent if item.to == to]
+
+    def _accept(self, idempotency_key: str | None) -> tuple[AcceptedResponse, bool]:
+        """Answer one send as the gateway's outbox does.
+
+        Args:
+            idempotency_key (str | None): The key passed to the send.
+
+        Returns:
+            tuple[AcceptedResponse, bool]: The ``202`` body, and whether it is
+            a new row rather than a repeated key.
+        """
+        if not self.persistent or self.status is None:
+            return AcceptedResponse(id=None, status=None, deduped=False), True
+        if idempotency_key is not None and idempotency_key in self._by_key:
+            original: AcceptedResponse = self._by_key[idempotency_key]
+            repeated: AcceptedResponse = AcceptedResponse(
+                id=original.id, status=original.status, deduped=True
+            )
+            return repeated, False
+        self._counter += 1
+        response: AcceptedResponse = AcceptedResponse(
+            id=f"{self.id_prefix}{self._counter}",
+            status=self.status,
+            deduped=False,
+        )
+        if idempotency_key is not None:
+            self._by_key[idempotency_key] = response
+        return response, True
 
     async def send_text(
         self,
@@ -186,44 +270,74 @@ class FakeZapClient(_Steerable, ZapClient):
 
         Raises:
             ValueError: When ``body`` is ``None``.
+            httpx.HTTPStatusError: A ``400`` error when ``body`` names both
+                ``to`` and ``chat``, or neither, as the gateway answers.
             BaseException: Whatever :meth:`fail_next` queued.
         """
         self._record("send_text")
         if body is None:
             raise ValueError("body is required")
-        if self.persistent and self.status is not None:
-            if idempotency_key is not None and idempotency_key in self._by_key:
-                original: AcceptedResponse = self._by_key[idempotency_key]
-                return AcceptedResponse(
-                    id=original.id,
-                    status=original.status,
-                    deduped=True,
+        recipient: str | None = body.to or body.chat
+        if recipient is None or (body.to and body.chat):
+            raise _refusal(
+                "POST",
+                "/message/send-text",
+                400,
+                "send_text takes exactly one of `to` and `chat`",
+            )
+        response, is_new = self._accept(idempotency_key)
+        if is_new:
+            self.sent.append(
+                ZapSentText(
+                    body=body,
+                    to=recipient,
+                    text=body.text,
+                    reply_to=body.reply_to,
+                    idempotency_key=idempotency_key,
+                    outbound_id=response.id,
+                    status=None if response.status is None else self.status,
                 )
-            self._counter += 1
-            outbound_id: str | None = f"{self.id_prefix}{self._counter}"
-            sent_status: AcceptedResponseStatus | None = self.status
-            response: AcceptedResponse = AcceptedResponse(
-                id=outbound_id,
-                status=sent_status,
-                deduped=False,
             )
-            if idempotency_key is not None:
-                self._by_key[idempotency_key] = response
-        else:
-            outbound_id = None
-            sent_status = None
-            response = AcceptedResponse(id=None, status=None, deduped=False)
-        self.sent.append(
-            ZapSentText(
-                body=body,
-                to=body.to,
-                text=body.text,
-                reply_to=body.reply_to,
-                idempotency_key=idempotency_key,
-                outbound_id=outbound_id,
-                status=sent_status,
+        return response
+
+    async def send_status(
+        self,
+        *,
+        body: SendStatusRequest | None = None,
+        idempotency_key: str | None = None,
+    ) -> AcceptedResponse:
+        """Record a status update and return an :class:`AcceptedResponse`.
+
+        Shares the id sequence and the idempotency keys of :meth:`send_text`,
+        because on the gateway both go through one outbox.
+
+        Args:
+            body (SendStatusRequest | None): The status request payload.
+            idempotency_key (str | None): Optional idempotency key used to
+                deduplicate retries.
+
+        Returns:
+            AcceptedResponse: The simulated ``202`` response.
+
+        Raises:
+            ValueError: When ``body`` is ``None``.
+            BaseException: Whatever :meth:`fail_next` queued.
+        """
+        self._record("send_status")
+        if body is None:
+            raise ValueError("body is required")
+        response, is_new = self._accept(idempotency_key)
+        if is_new:
+            self.statuses.append(
+                ZapSentStatus(
+                    body=body,
+                    text=body.text,
+                    recipients=tuple(body.recipients),
+                    idempotency_key=idempotency_key,
+                    outbound_id=response.id,
+                    status=None if response.status is None else self.status,
+                )
             )
-        )
         return response
 
     async def get_message_media(
@@ -251,17 +365,12 @@ class FakeZapClient(_Steerable, ZapClient):
             raise ValueError(f"invalid path segment: {message_id!r}")
         data: bytes | None = self.media.get(message_id)
         if data is None:
-            request: httpx.Request = httpx.Request(
-                "GET", f"http://zap.fake/message/{message_id}/media"
-            )
-            response: httpx.Response = httpx.Response(
-                404, json={"error": "not found"}, request=request
-            )
-            raise httpx.HTTPStatusError(
+            raise _refusal(
+                "GET",
+                f"/message/{message_id}/media",
+                404,
                 f"FakeZapClient has no media for {message_id!r}; "
                 "seed it with media={...} or set_media()",
-                request=request,
-                response=response,
             )
         return data
 
@@ -303,6 +412,10 @@ def make_zap_inbound(
     media_url: str | None = None,
     timestamp: datetime | None = None,
     event: ZapWebhookEventEnum = ZapWebhookEventEnum.MESSAGE_RECEIVED,
+    session: str | None = None,
+    chat_type: ZapChatTypeEnum | None = None,
+    participant: str | None = None,
+    participant_number: str | None = None,
 ) -> ZapInboundMessage:
     """Build a valid :class:`ZapInboundMessage` with sensible defaults.
 
@@ -326,6 +439,10 @@ def make_zap_inbound(
             UTC timestamp for deterministic tests.
         event (ZapWebhookEventEnum): Webhook event name. Defaults to
             :attr:`ZapWebhookEventEnum.MESSAGE_RECEIVED`.
+        session (str | None): Gateway session the message arrived on.
+        chat_type (ZapChatTypeEnum | None): Kind of chat it arrived in.
+        participant (str | None): JID of who wrote, in a group.
+        participant_number (str | None): Phone digits of ``participant``.
 
     Returns:
         ZapInboundMessage: Validated inbound message schema.
@@ -340,6 +457,10 @@ def make_zap_inbound(
         media_type=media_type,
         media_url=media_url,
         timestamp=_DEFAULT_TIMESTAMP if timestamp is None else timestamp,
+        session=session,
+        chat_type=None if chat_type is None else chat_type.value,
+        participant=participant,
+        participant_number=participant_number,
     )
 
 
@@ -409,6 +530,7 @@ def make_zap_status(
 
 __all__: list[str] = [
     "FakeZapClient",
+    "ZapSentStatus",
     "ZapSentText",
     "make_zap_inbound",
     "make_zap_status",

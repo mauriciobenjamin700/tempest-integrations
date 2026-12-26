@@ -97,6 +97,9 @@ if TYPE_CHECKING:
         ZAP_WEBHOOK_SIGNATURE_PREFIX as ZAP_WEBHOOK_SIGNATURE_PREFIX,
     )
     from tempest_integrations.messaging.zap.webhooks import (
+        ZapChatTypeEnum as ZapChatTypeEnum,
+    )
+    from tempest_integrations.messaging.zap.webhooks import (
         ZapInboundMediaTypeEnum as ZapInboundMediaTypeEnum,
     )
     from tempest_integrations.messaging.zap.webhooks import (
@@ -138,6 +141,7 @@ _HAND_WRITTEN: dict[str, str] = {
     "ZAP_INBOUND_EVENT": "webhooks",
     "ZAP_WEBHOOK_SIGNATURE_HEADER": "webhooks",
     "ZAP_WEBHOOK_SIGNATURE_PREFIX": "webhooks",
+    "ZapChatTypeEnum": "webhooks",
     "ZapInboundMediaTypeEnum": "webhooks",
     "ZapInboundMessage": "webhooks",
     "ZapJidServerEnum": "webhooks",
@@ -244,6 +248,17 @@ __all__: list[str] = [
     "AcceptedResponseStatus",
     "CheckNumberResponse",
     "ErrorResponse",
+    "GroupChangesResponse",
+    "GroupDetailResponse",
+    "GroupHistoryAcceptedResponse",
+    "GroupHistoryRequest",
+    "GroupListResponse",
+    "GroupMember",
+    "GroupMessage",
+    "GroupMessagePageResponse",
+    "GroupSender",
+    "GroupSendersResponse",
+    "GroupSummary",
     "HistoryMessage",
     "HistoryMessageDirection",
     "HistoryResponse",
@@ -256,6 +271,7 @@ __all__: list[str] = [
     "SendDocumentRequest",
     "SendImageBase64Request",
     "SendImageRequest",
+    "SendStatusRequest",
     "SendTextRequest",
     "SendVideoBase64Request",
     "SendVideoRequest",
@@ -268,6 +284,7 @@ __all__: list[str] = [
     "UploadDocumentForm",
     "UploadImageForm",
     "UploadVideoForm",
+    "ZapChatTypeEnum",
     "ZapClient",
     "ZapInboundMediaTypeEnum",
     "ZapInboundMessage",
