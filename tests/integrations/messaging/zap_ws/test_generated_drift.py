@@ -46,6 +46,37 @@ PACKAGE_DIR: Path = SCRIPT.PACKAGE_DIR
 SPEC_PATH: Path = SCRIPT.SPEC_PATH
 
 
+class TestOlderGateway:
+    """A field the document added does not refuse an older gateway."""
+
+    def test_a_message_without_the_new_fields_is_read(self) -> None:
+        """The payload a gateway sent before 2026-12 still parses."""
+        from tempest_integrations.messaging.zap_ws import ServerMessageFrame
+
+        frame = ServerMessageFrame.model_validate(
+            {
+                "type": "message",
+                "payload": {
+                    "remoteJid": "5511999999999@s.whatsapp.net",
+                    "messageId": "M1",
+                    "direction": "incoming",
+                    "text": "oi",
+                    "mediaType": None,
+                    "timestamp": "2026-04-21T18:30:00.000Z",
+                },
+            }
+        )
+        assert frame.payload.chat_type is None
+        assert frame.payload.session is None
+
+    def test_a_stale_name_is_refused(self) -> None:
+        """A field the document stops requiring has to leave the list."""
+        payload = {"properties": {"payload": {"required": ["remoteJid"]}}}
+        document = {"components": {"schemas": {"ServerMessageFrame": payload}}}
+        with pytest.raises(ValueError, match="session"):
+            SCRIPT.relax(document)
+
+
 class TestVendoredDocument:
     """The pinned document is present, usable, and out of the wheel."""
 

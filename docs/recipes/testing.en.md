@@ -16,7 +16,7 @@ fake. In the first four, answer in the provider's place with
 recipes do.
 
 Each fake has every method of what it replaces, with one exception:
-`FakeZapClient` has only `send_text` and `get_message_media`. Calling another
+`FakeZapClient` has only `send_text`, `send_status` and `get_message_media`. Calling another
 `ZapClient` method on it raises `AttributeError`.
 
 Almost all have `calls` (the methods that ran) and `fail_next(error)`, which

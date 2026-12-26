@@ -82,7 +82,7 @@ docs = [
 # is a tool of this repository, never a dependency of the package: no module
 # under tempest_integrations imports it (tests/test_no_framework_import_guard.py).
 [tool.uv.sources]
-tempest-fastapi-sdk = { git = "https://github.com/mauriciobenjamin700/tempest-fastapi-sdk", rev = "48c94a7b9175b887f46e4397b443f140e9647b3b" }
+tempest-fastapi-sdk = { git = "https://github.com/mauriciobenjamin700/tempest-fastapi-sdk", rev = "2b11a75665ba0f88d40ec403d3518fefaa0af3a7" }
 
 [tool.ruff]
 line-length = 88

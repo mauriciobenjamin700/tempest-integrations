@@ -6,6 +6,37 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-26
+
+### Adicionado
+
+- `messaging.zap`: envio para **grupo** (`chat`, o JID `...@g.us`), publicação
+  no **status** (`send_status`) e **prévia de link** (`link_preview` no
+  `SendTextRequest` e no `SendStatusRequest`). O `to` das requisições de envio
+  deixa de ser obrigatório: mande `to` ou `chat`
+  (mauriciobenjamin700/tempest-fastapi-sdk#816).
+- `messaging.zap`: leitura de grupos com `list_groups`, `get_group`,
+  `list_group_messages`, `list_group_senders`, `list_group_changes` e
+  `request_group_history`.
+- `ZapInboundMessage` ganha `session`, `chat_type`, `participant` e
+  `participant_number`, com `ZapChatTypeEnum`. Os quatro são `None` num gateway
+  que ainda não os envia. `ZapOutboundKindEnum` ganha `STATUS`.
+- `messaging.zap_ws`: os mesmos quatro campos e o `push_name` no payload de
+  `ServerMessageFrame`, opcionais pelo mesmo motivo.
+- `FakeZapClient.send_status`, `FakeZapClient.statuses` e `ZapSentStatus`. O
+  `make_zap_inbound` aceita os campos de grupo.
+
+### Alterado
+
+- `FakeZapClient.send_text` responde `400` quando o corpo traz `to` e `chat`, ou
+  nenhum dos dois, como o gateway. `ZapSentText.to` guarda o que foi usado.
+
+### Corrigido
+
+- `KycValidationResult.NONE` e `KycValidationRiskLevel.NONE_2`, em
+  `payment.openpix`, saem: valiam a string `"None"`, que a API não envia. O
+  `null` que a especificação lista entre os valores deixa o campo anulável.
+
 ## [0.3.0] — 2026-12-25
 
 ### Adicionado

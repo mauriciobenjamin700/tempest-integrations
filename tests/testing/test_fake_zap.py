@@ -10,7 +10,9 @@ import pytest
 from tempest_integrations.messaging.zap import (
     ZAP_WEBHOOK_SIGNATURE_PREFIX,
     AcceptedResponseStatus,
+    SendStatusRequest,
     SendTextRequest,
+    ZapChatTypeEnum,
     ZapClient,
     ZapInboundMediaTypeEnum,
     ZapInboundMessage,
@@ -22,6 +24,7 @@ from tempest_integrations.messaging.zap import (
 )
 from tempest_integrations.testing import (
     FakeZapClient,
+    ZapSentStatus,
     ZapSentText,
     make_zap_inbound,
     make_zap_status,
@@ -195,6 +198,74 @@ class TestFakeZapClientSendText:
         assert accepted.id == "out-1"
         assert accepted.deduped is False
         assert len(fake.sent) == 1
+
+
+class TestFakeZapClientGroupsAndStatus:
+    """Groups and status updates are accepted as the gateway accepts them."""
+
+    async def test_a_group_is_the_recipient(self) -> None:
+        """``chat`` lands in ``ZapSentText.to``, so ``sent_to`` finds it."""
+        fake = FakeZapClient()
+        group = "120363000000000000@g.us"
+        await fake.send_text(body=SendTextRequest(chat=group, text="oi"))
+        assert [item.text for item in fake.sent_to(group)] == ["oi"]
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            SendTextRequest(text="oi"),
+            SendTextRequest(
+                to="5511999999999", chat="120363000000000000@g.us", text="oi"
+            ),
+        ],
+    )
+    async def test_both_or_neither_recipient_is_a_400(
+        self, body: SendTextRequest
+    ) -> None:
+        """The gateway takes exactly one of ``to`` and ``chat``."""
+        fake = FakeZapClient()
+        with pytest.raises(httpx.HTTPStatusError) as caught:
+            await fake.send_text(body=body)
+        assert caught.value.response.status_code == 400
+        assert fake.sent == []
+
+    async def test_send_status_records_and_deduplicates(self) -> None:
+        """A repeated key answers the same row and records nothing."""
+        fake = FakeZapClient()
+        body = SendStatusRequest(text="oi", recipients=["5511999999999"])
+        first = await fake.send_status(body=body, idempotency_key="k")
+        second = await fake.send_status(body=body, idempotency_key="k")
+        assert (first.id, first.deduped) == ("out-1", False)
+        assert (second.id, second.deduped) == ("out-1", True)
+        assert fake.statuses == [
+            ZapSentStatus(
+                body=body,
+                text="oi",
+                recipients=("5511999999999",),
+                idempotency_key="k",
+                outbound_id="out-1",
+                status=AcceptedResponseStatus.QUEUED,
+            )
+        ]
+        assert fake.sent == []
+
+    async def test_send_status_without_body_raises(self) -> None:
+        """Same guard as ``send_text``."""
+        with pytest.raises(ValueError, match="body is required"):
+            await FakeZapClient().send_status()
+
+    def test_make_zap_inbound_builds_a_group_message(self) -> None:
+        """The group fields survive the wire."""
+        message = make_zap_inbound(
+            from_="120363000000000000@g.us",
+            chat_key=None,
+            chat_type=ZapChatTypeEnum.GROUP,
+            participant="5511999999999@s.whatsapp.net",
+            participant_number="5511999999999",
+        )
+        wire = message.model_dump(by_alias=True)
+        assert wire["chatType"] == "group"
+        assert wire["participantNumber"] == "5511999999999"
 
 
 class TestFakeZapClientMedia:

@@ -123,6 +123,35 @@ class ZapInboundMediaTypeEnum(BaseStrEnum):
     STICKER = "sticker"
 
 
+class ZapChatTypeEnum(BaseStrEnum):
+    """The kind of chat a message arrived in.
+
+    The value of :attr:`ZapInboundMessage.chat_type`. The gateway notifies
+    ``dm`` and ``group``; it drops the others unless configured to send them.
+
+    Ported from zap-api's ``ChatType``
+    (``src/services/message-normalizer.ts``).
+
+    Attributes:
+        DM: A private conversation with one contact.
+        GROUP: A group. :attr:`ZapInboundMessage.from_` is the group, and
+            :attr:`ZapInboundMessage.participant` is who wrote.
+        STATUS: A contact's status story.
+        NEWSLETTER: A channel.
+        BROADCAST: A broadcast list.
+
+    Examples:
+        >>> ZapChatTypeEnum.GROUP == "group"
+        True
+    """
+
+    DM = "dm"
+    GROUP = "group"
+    STATUS = "status"
+    NEWSLETTER = "newsletter"
+    BROADCAST = "broadcast"
+
+
 class ZapOutboundKindEnum(BaseStrEnum):
     """What kind of send a status notification is about.
 
@@ -141,6 +170,8 @@ class ZapOutboundKindEnum(BaseStrEnum):
         AUDIO: ``send_audio`` and its variants.
         DOCUMENT: ``send_document`` and its variants.
         REACTION: ``react``.
+        STATUS: ``send_status``. :attr:`ZapStatusCallback.to` is then
+            ``status@broadcast``, not a phone number.
 
     Examples:
         >>> ZapOutboundKindEnum.REACTION == "reaction"
@@ -153,6 +184,7 @@ class ZapOutboundKindEnum(BaseStrEnum):
     AUDIO = "audio"
     DOCUMENT = "document"
     REACTION = "reaction"
+    STATUS = "status"
 
 
 class ZapJidServerEnum(BaseStrEnum):
@@ -256,6 +288,19 @@ class ZapInboundMessage(BaseSchema):
             ``media_type`` set means the download failed or exceeded
             ``MEDIA_MAX_BYTES``, and the media cannot be fetched again.
         timestamp (datetime): When the message was sent, per WhatsApp.
+        session (str | None): The gateway session (WhatsApp number) the
+            message arrived on. ``None`` from a gateway that predates it, as
+            are the three fields below.
+        chat_type (str | None): Where it arrived, one of
+            :class:`ZapChatTypeEnum`. Typed ``str`` so a kind the gateway adds
+            later does not turn the message into an ``event=None`` delivery.
+        participant (str | None): The JID of who wrote, in a group. ``None``
+            in a private conversation, where it is :attr:`from_`.
+        participant_number (str | None): Phone digits of :attr:`participant`,
+            when the gateway knows them.
+
+    To answer in the group, send with ``chat=message.from_``; ``to`` only
+    takes a phone number.
 
     Examples:
         >>> message = ZapInboundMessage.model_validate(
@@ -311,6 +356,18 @@ class ZapInboundMessage(BaseSchema):
         serialization_alias="mediaUrl",
     )
     timestamp: datetime
+    session: str | None = None
+    chat_type: str | None = Field(
+        default=None,
+        validation_alias="chatType",
+        serialization_alias="chatType",
+    )
+    participant: str | None = None
+    participant_number: str | None = Field(
+        default=None,
+        validation_alias="participantNumber",
+        serialization_alias="participantNumber",
+    )
 
     @property
     def from_server(self) -> ZapJidServerEnum | None:
@@ -656,6 +713,7 @@ __all__: list[str] = [
     "ZAP_INBOUND_EVENT",
     "ZAP_WEBHOOK_SIGNATURE_HEADER",
     "ZAP_WEBHOOK_SIGNATURE_PREFIX",
+    "ZapChatTypeEnum",
     "ZapInboundMediaTypeEnum",
     "ZapInboundMessage",
     "ZapJidServerEnum",

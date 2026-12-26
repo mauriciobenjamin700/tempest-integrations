@@ -2,9 +2,10 @@
 
 Every fake here implements one of this package's provider seams and talks to
 nobody: no credential, no sandbox account, no network. ``FakeZapClient`` is
-the partial one: it implements ``send_text`` and ``get_message_media``. Two
-uses, one object: run the app locally without signing up for anything, and
-assert on a flow in a test without a hand-written mock.
+the partial one: it implements ``send_text``, ``send_status`` and
+``get_message_media``. Two uses, one object: run the app locally without
+signing up for anything, and assert on a flow in a test without a hand-written
+mock.
 
 What separates these from a mock is that they are **steerable**. A mock
 answers the call you set up; these hold state and let you move it: mark a Pix
@@ -62,6 +63,7 @@ if TYPE_CHECKING:
         FakeRevenueCatClient as FakeRevenueCatClient,
     )
     from tempest_integrations.testing.zap import FakeZapClient as FakeZapClient
+    from tempest_integrations.testing.zap import ZapSentStatus as ZapSentStatus
     from tempest_integrations.testing.zap import ZapSentText as ZapSentText
     from tempest_integrations.testing.zap import make_zap_inbound as make_zap_inbound
     from tempest_integrations.testing.zap import make_zap_status as make_zap_status
@@ -83,6 +85,7 @@ _EXPORTS: dict[str, str] = {
     "MercadoPagoDelivery": "mercado_pago",
     "PublishedLinkedInPost": "linkedin",
     "UploadedLinkedInImage": "linkedin",
+    "ZapSentStatus": "zap",
     "ZapSentText": "zap",
     "build_mercado_pago_delivery": "mercado_pago",
     "make_zap_inbound": "zap",
@@ -141,6 +144,7 @@ __all__: list[str] = [
     "MercadoPagoDelivery",
     "PublishedLinkedInPost",
     "UploadedLinkedInImage",
+    "ZapSentStatus",
     "ZapSentText",
     "build_mercado_pago_delivery",
     "make_zap_inbound",

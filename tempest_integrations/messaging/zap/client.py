@@ -21,6 +21,14 @@ from tempest_common.http import HTTPClient
 from .schemas import (
     AcceptedResponse,
     CheckNumberResponse,
+    GroupChangesResponse,
+    GroupDetailResponse,
+    GroupHistoryAcceptedResponse,
+    GroupHistoryRequest,
+    GroupListResponse,
+    GroupMessagePageResponse,
+    GroupSendersResponse,
+    HistoryMessageDirection,
     HistoryResponse,
     QrResponse,
     ReactionRequest,
@@ -31,6 +39,7 @@ from .schemas import (
     SendDocumentRequest,
     SendImageBase64Request,
     SendImageRequest,
+    SendStatusRequest,
     SendTextRequest,
     SendVideoBase64Request,
     SendVideoRequest,
@@ -166,6 +175,224 @@ class ZapClient:
                 credentials via its ``default_headers``.
         """
         self._client: HTTPClient = client
+
+    async def list_groups(self) -> GroupListResponse:
+        """Groups this number is in.
+
+        Read from WhatsApp and reused for a minute. Use `chat` of an entry on the other
+        group endpoints and to send to the group.
+
+        Returns:
+            GroupListResponse: The 200 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                401, 429, 500, 503.
+        """
+        path = "/group"
+        response = await self._client.request(
+            "GET",
+            path,
+        )
+        response.raise_for_status()
+        return _validate(GroupListResponse, response.json())
+
+    async def get_group(
+        self,
+        chat: str,
+    ) -> GroupDetailResponse:
+        """One group and its members.
+
+        Read from WhatsApp and reused for a minute.
+
+        Args:
+            chat (str): The chat value.
+
+        Returns:
+            GroupDetailResponse: The 200 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                400, 401, 404, 429, 500, 503.
+        """
+        path = f"/group/{_path_param(chat)}"
+        response = await self._client.request(
+            "GET",
+            path,
+        )
+        response.raise_for_status()
+        return _validate(GroupDetailResponse, response.json())
+
+    async def list_group_changes(
+        self,
+        chat: str,
+        *,
+        after: int | None = None,
+        limit: int | None = None,
+        participant: str | None = None,
+    ) -> GroupChangesResponse:
+        """What was stored since you last looked, oldest first.
+
+        For following a group without a socket. Keep `nextAfter` and send it as `after`
+        on the next call: nothing is skipped or repeated, and what arrived while you
+        were down is still there. Messages recovered from the past also show up here,
+        marked `backfilled`. For real time, use the webhook or the WebSocket.
+
+        Args:
+            chat (str): The chat value.
+            after (int | None): `nextAfter` of the previous call, or the `seq` of the
+                last message you have. `0` starts from the first stored message. Omitted
+                from the query when None.
+            limit (int | None): How many messages to return (1-200). Omitted from the
+                query when None.
+            participant (str | None): Only messages written by this person: phone
+                digits, or the `participant` a webhook or a message of this API
+                delivered. Omitted from the query when None.
+
+        Returns:
+            GroupChangesResponse: The 200 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                400, 401, 500, 503.
+        """
+        path = f"/group/{_path_param(chat)}/changes"
+        params: dict[str, Any] = {}
+        if after is not None:
+            params["after"] = _param(after)
+        if limit is not None:
+            params["limit"] = _param(limit)
+        if participant is not None:
+            params["participant"] = _param(participant)
+        response = await self._client.request(
+            "GET",
+            path,
+            params=params,
+        )
+        response.raise_for_status()
+        return _validate(GroupChangesResponse, response.json())
+
+    async def request_group_history(
+        self,
+        chat: str,
+        *,
+        body: GroupHistoryRequest | None = None,
+    ) -> GroupHistoryAcceptedResponse:
+        """Ask the phone for older messages.
+
+        Asks for the messages before the oldest one stored. The answer comes from the
+        paired phone, which has to be online, so `202` means asked, not received. What
+        arrives is stored without firing the webhook or the WebSocket; read it from
+        `messages` or `changes`.
+
+        Args:
+            chat (str): The chat value.
+            body (GroupHistoryRequest): The request body. Optional.
+
+        Returns:
+            GroupHistoryAcceptedResponse: The 202 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                400, 401, 409, 429, 500, 503.
+        """
+        path = f"/group/{_path_param(chat)}/history"
+        payload = None if body is None else _dump(body)
+        response = await self._client.request(
+            "POST",
+            path,
+            json=payload,
+        )
+        response.raise_for_status()
+        return _validate(GroupHistoryAcceptedResponse, response.json())
+
+    async def list_group_messages(
+        self,
+        chat: str,
+        *,
+        limit: int | None = None,
+        cursor: str | None = None,
+        participant: str | None = None,
+        direction: HistoryMessageDirection | None = None,
+        since: datetime | None = None,
+        until: datetime | None = None,
+    ) -> GroupMessagePageResponse:
+        """Stored messages of a group, newest first.
+
+        `limit` is how many to read; send `nextCursor` back as `cursor` to go further
+        into the past. `participant` keeps only what one person wrote.
+
+        Args:
+            chat (str): The chat value.
+            limit (int | None): How many messages to return (1-200). Omitted from the
+                query when None.
+            cursor (str | None): `nextCursor` of the previous page. Omit it for the
+                newest page. Omitted from the query when None.
+            participant (str | None): Only messages written by this person: phone
+                digits, or the `participant` a webhook or a message of this API
+                delivered. Omitted from the query when None.
+            direction (HistoryMessageDirection | None): Only messages received, or only
+                messages this number sent. Omitted from the query when None.
+            since (datetime | None): Only messages written at or after this instant (ISO
+                8601). Omitted from the query when None.
+            until (datetime | None): Only messages written before this instant (ISO
+                8601). Omitted from the query when None.
+
+        Returns:
+            GroupMessagePageResponse: The 200 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                400, 401, 500, 503.
+        """
+        path = f"/group/{_path_param(chat)}/messages"
+        params: dict[str, Any] = {}
+        if limit is not None:
+            params["limit"] = _param(limit)
+        if cursor is not None:
+            params["cursor"] = _param(cursor)
+        if participant is not None:
+            params["participant"] = _param(participant)
+        if direction is not None:
+            params["direction"] = _param(direction)
+        if since is not None:
+            params["since"] = _param(since)
+        if until is not None:
+            params["until"] = _param(until)
+        response = await self._client.request(
+            "GET",
+            path,
+            params=params,
+        )
+        response.raise_for_status()
+        return _validate(GroupMessagePageResponse, response.json())
+
+    async def list_group_senders(
+        self,
+        chat: str,
+    ) -> GroupSendersResponse:
+        """Who wrote in a group.
+
+        One entry per person, most recently active first, counted over the stored
+        messages. Messages stored before the author was recorded are not counted.
+
+        Args:
+            chat (str): The chat value.
+
+        Returns:
+            GroupSendersResponse: The 200 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                400, 401, 500, 503.
+        """
+        path = f"/group/{_path_param(chat)}/senders"
+        response = await self._client.request(
+            "GET",
+            path,
+        )
+        response.raise_for_status()
+        return _validate(GroupSendersResponse, response.json())
 
     async def health(self) -> None:
         """Liveness probe — always 200 while the process is up.
@@ -330,6 +557,10 @@ class ZapClient:
     ) -> AcceptedResponse:
         """Enqueue an audio message.
 
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
+
         Args:
             body (SendAudioRequest): The request body. Optional.
             idempotency_key (str | None): Optional. Guards against a retry becoming a
@@ -371,6 +602,10 @@ class ZapClient:
         idempotency_key: str | None = None,
     ) -> AcceptedResponse:
         """Enqueue an audio file sent as base64.
+
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
 
         Args:
             body (SendAudioBase64Request): The request body. Optional.
@@ -414,6 +649,10 @@ class ZapClient:
     ) -> AcceptedResponse:
         """Enqueue a document message.
 
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
+
         Args:
             body (SendDocumentRequest): The request body. Optional.
             idempotency_key (str | None): Optional. Guards against a retry becoming a
@@ -455,6 +694,10 @@ class ZapClient:
         idempotency_key: str | None = None,
     ) -> AcceptedResponse:
         """Enqueue a document sent as base64.
+
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
 
         Args:
             body (SendDocumentBase64Request): The request body. Optional.
@@ -498,6 +741,10 @@ class ZapClient:
     ) -> AcceptedResponse:
         """Enqueue an image message.
 
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
+
         Args:
             body (SendImageRequest): The request body. Optional.
             idempotency_key (str | None): Optional. Guards against a retry becoming a
@@ -540,6 +787,10 @@ class ZapClient:
     ) -> AcceptedResponse:
         """Enqueue an image sent as base64.
 
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
+
         Args:
             body (SendImageBase64Request): The request body. Optional.
             idempotency_key (str | None): Optional. Guards against a retry becoming a
@@ -574,6 +825,62 @@ class ZapClient:
         response.raise_for_status()
         return _validate(AcceptedResponse, response.json())
 
+    async def send_status(
+        self,
+        *,
+        body: SendStatusRequest | None = None,
+        idempotency_key: str | None = None,
+    ) -> AcceptedResponse:
+        """Enqueue a text status update.
+
+        Publishes a text status (story) seen only by `recipients` — WhatsApp has no "all
+        contacts" on the wire, so the list is required (Baileys' `statusJidList`, at
+        most 256 numbers). Numbers are resolved to accounts at dispatch; one without an
+        account is skipped, and the send fails only when none has one. Image and video
+        status are not supported.
+
+        When the text contains an http(s) URL, the gateway fetches the first one at
+        dispatch and builds the preview Baileys sends with the message from its Open
+        Graph tags (`og:title`, `og:description`, `og:image` as the thumbnail). The
+        fetch only reaches public addresses — a host that resolves to a private,
+        loopback or link-local address is not fetched — and is bounded in time and size.
+        A page that cannot be fetched sends the text without a preview; it never fails
+        the send. `linkPreview: false` skips the fetch.
+
+        Args:
+            body (SendStatusRequest): The request body. Optional.
+            idempotency_key (str | None): Optional. Guards against a retry becoming a
+                duplicate message.  Because the send is asynchronous, a lost `202`
+                leaves you unable to tell whether the message was enqueued. Send a fresh
+                key (a UUID) with each new message, and reuse that same key when
+                retrying it: the second call returns the original row with `deduped:
+                true` instead of enqueueing a second message. The key is scoped to your
+                consumer, and stays claimed for as long as the row exists — so reusing
+                an old key for a *new* message answers `deduped: true` and sends
+                nothing.  This header does not authenticate. Auth is `x-api-key`
+                (Authorize, top right). Omitted from the request headers when None.
+
+        Returns:
+            AcceptedResponse: The 202 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                400, 401, 429, 500.
+        """
+        path = "/message/send-status"
+        headers: dict[str, str] = {}
+        if idempotency_key is not None:
+            headers["idempotency-key"] = str(idempotency_key)
+        payload = None if body is None else _dump(body)
+        response = await self._client.request(
+            "POST",
+            path,
+            headers=headers,
+            json=payload,
+        )
+        response.raise_for_status()
+        return _validate(AcceptedResponse, response.json())
+
     async def send_text(
         self,
         *,
@@ -581,6 +888,18 @@ class ZapClient:
         idempotency_key: str | None = None,
     ) -> AcceptedResponse:
         """Enqueue a text message.
+
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
+
+        When the text contains an http(s) URL, the gateway fetches the first one at
+        dispatch and builds the preview Baileys sends with the message from its Open
+        Graph tags (`og:title`, `og:description`, `og:image` as the thumbnail). The
+        fetch only reaches public addresses — a host that resolves to a private,
+        loopback or link-local address is not fetched — and is bounded in time and size.
+        A page that cannot be fetched sends the text without a preview; it never fails
+        the send. `linkPreview: false` skips the fetch.
 
         Args:
             body (SendTextRequest): The request body. Optional.
@@ -624,6 +943,10 @@ class ZapClient:
     ) -> AcceptedResponse:
         """Enqueue a video message.
 
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
+
         Args:
             body (SendVideoRequest): The request body. Optional.
             idempotency_key (str | None): Optional. Guards against a retry becoming a
@@ -665,6 +988,10 @@ class ZapClient:
         idempotency_key: str | None = None,
     ) -> AcceptedResponse:
         """Enqueue a video sent as base64.
+
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
 
         Args:
             body (SendVideoBase64Request): The request body. Optional.
@@ -736,7 +1063,8 @@ class ZapClient:
         self,
         *,
         file: bytes,
-        to: str,
+        to: str | None = None,
+        chat: str | None = None,
         reply_to: str | None = None,
         idempotency_key: str | None = None,
     ) -> AcceptedResponse:
@@ -751,7 +1079,10 @@ class ZapClient:
 
         Args:
             file (bytes): The file itself — the form's only file part
-            to (str): Recipient phone number, digits only
+            to (str | None): Recipient phone number, digits only. Mutually exclusive
+                with `chat`. Omitted from the form body when None.
+            chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers
+                it. Mutually exclusive with `to`. Omitted from the form body when None.
             reply_to (str | None): Message id being replied to, quoted above this one.
                 Omitted from the form body when None.
             idempotency_key (str | None): Optional. Guards against a retry becoming a
@@ -777,7 +1108,10 @@ class ZapClient:
         if idempotency_key is not None:
             headers["idempotency-key"] = str(idempotency_key)
         data: dict[str, Any] = {}
-        data["to"] = _param(to)
+        if to is not None:
+            data["to"] = _param(to)
+        if chat is not None:
+            data["chat"] = _param(chat)
         if reply_to is not None:
             data["replyTo"] = _param(reply_to)
         files: dict[str, Any] = {}
@@ -796,7 +1130,8 @@ class ZapClient:
         self,
         *,
         file: bytes,
-        to: str,
+        to: str | None = None,
+        chat: str | None = None,
         file_name: str | None = None,
         reply_to: str | None = None,
         idempotency_key: str | None = None,
@@ -812,7 +1147,10 @@ class ZapClient:
 
         Args:
             file (bytes): The file itself — the form's only file part
-            to (str): Recipient phone number, digits only
+            to (str | None): Recipient phone number, digits only. Mutually exclusive
+                with `chat`. Omitted from the form body when None.
+            chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers
+                it. Mutually exclusive with `to`. Omitted from the form body when None.
             file_name (str | None): Name the recipient sees. Falls back to the uploaded
                 part's own file name. Omitted from the form body when None.
             reply_to (str | None): Message id being replied to, quoted above this one.
@@ -840,7 +1178,10 @@ class ZapClient:
         if idempotency_key is not None:
             headers["idempotency-key"] = str(idempotency_key)
         data: dict[str, Any] = {}
-        data["to"] = _param(to)
+        if to is not None:
+            data["to"] = _param(to)
+        if chat is not None:
+            data["chat"] = _param(chat)
         if file_name is not None:
             data["fileName"] = _param(file_name)
         if reply_to is not None:
@@ -861,7 +1202,8 @@ class ZapClient:
         self,
         *,
         file: bytes,
-        to: str,
+        to: str | None = None,
+        chat: str | None = None,
         caption: str | None = None,
         reply_to: str | None = None,
         idempotency_key: str | None = None,
@@ -877,7 +1219,10 @@ class ZapClient:
 
         Args:
             file (bytes): The file itself — the form's only file part
-            to (str): Recipient phone number, digits only
+            to (str | None): Recipient phone number, digits only. Mutually exclusive
+                with `chat`. Omitted from the form body when None.
+            chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers
+                it. Mutually exclusive with `to`. Omitted from the form body when None.
             caption (str | None): The caption value. Omitted from the form body when
                 None.
             reply_to (str | None): Message id being replied to, quoted above this one.
@@ -905,7 +1250,10 @@ class ZapClient:
         if idempotency_key is not None:
             headers["idempotency-key"] = str(idempotency_key)
         data: dict[str, Any] = {}
-        data["to"] = _param(to)
+        if to is not None:
+            data["to"] = _param(to)
+        if chat is not None:
+            data["chat"] = _param(chat)
         if caption is not None:
             data["caption"] = _param(caption)
         if reply_to is not None:
@@ -926,7 +1274,8 @@ class ZapClient:
         self,
         *,
         file: bytes,
-        to: str,
+        to: str | None = None,
+        chat: str | None = None,
         caption: str | None = None,
         reply_to: str | None = None,
         idempotency_key: str | None = None,
@@ -942,7 +1291,10 @@ class ZapClient:
 
         Args:
             file (bytes): The file itself — the form's only file part
-            to (str): Recipient phone number, digits only
+            to (str | None): Recipient phone number, digits only. Mutually exclusive
+                with `chat`. Omitted from the form body when None.
+            chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers
+                it. Mutually exclusive with `to`. Omitted from the form body when None.
             caption (str | None): The caption value. Omitted from the form body when
                 None.
             reply_to (str | None): Message id being replied to, quoted above this one.
@@ -970,7 +1322,10 @@ class ZapClient:
         if idempotency_key is not None:
             headers["idempotency-key"] = str(idempotency_key)
         data: dict[str, Any] = {}
-        data["to"] = _param(to)
+        if to is not None:
+            data["to"] = _param(to)
+        if chat is not None:
+            data["chat"] = _param(chat)
         if caption is not None:
             data["caption"] = _param(caption)
         if reply_to is not None:
@@ -1044,7 +1399,11 @@ class ZapClient:
         return response.content
 
     async def ready(self) -> None:
-        """Readiness probe — 503 until the WhatsApp session is connected.
+        """Readiness probe — 503 unless every paired number is connected.
+
+        200 when at least one session is connected and no session that was ever paired
+        is down. A number registered but not yet paired does not count against
+        readiness. The body lists every session.
 
         Returns:
             None: Nothing — the operation answers 200 with no body.
@@ -1144,7 +1503,7 @@ class ZapClient:
         return _validate(SessionStartResponse, response.json())
 
     async def get_session_status(self) -> SessionStatusResponse:
-        """Current WhatsApp session status.
+        """Status of the WhatsApp number this API key is bound to.
 
         Returns:
             SessionStatusResponse: The 200 response body, validated.

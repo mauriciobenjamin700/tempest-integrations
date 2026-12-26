@@ -68,7 +68,7 @@ components:
       name: SubscribeFrame
       contentType: application/json
       summary: Join a room
-      description: '`room` is a bare phone number, a JID, or `*` for every message.'
+      description: '`room` is a bare phone number, a JID, a group JID (`…@g.us`), or `*` for every message.'
       payload:
         $ref: '#/components/schemas/SubscribeFrame'
     UnsubscribeFrame:
@@ -203,8 +203,30 @@ components:
         payload:
           type: object
           properties:
+            session:
+              type: string
             remoteJid:
               type: string
+            chatType:
+              type: string
+              enum:
+              - dm
+              - group
+              - status
+              - newsletter
+              - broadcast
+            participant:
+              type:
+              - string
+              - 'null'
+            participantNumber:
+              type:
+              - string
+              - 'null'
+            pushName:
+              type:
+              - string
+              - 'null'
             messageId:
               type: string
             direction:
@@ -223,7 +245,12 @@ components:
             timestamp:
               type: string
           required:
+          - session
           - remoteJid
+          - chatType
+          - participant
+          - participantNumber
+          - pushName
           - messageId
           - direction
           - text

@@ -14,7 +14,10 @@ info:
     \ \\\n  -H \"x-api-key: $API_KEY\" \\\n  -H \"Idempotency-Key: $(uuidgen)\" \\\n  -H \"Content-Type:\
     \ application/json\" \\\n  -d '{\"to\":\"5511999999999\",\"text\":\"Oi\"}'\n```\n\nReal-time inbound\
     \ messages arrive over the WebSocket at `/ws`, which OpenAPI cannot describe; see the README for its\
-    \ frame protocol."
+    \ frame protocol.\n\n## One key, one number\n\nA gateway can hold several WhatsApp numbers (sessions).\
+    \ Each API key is bound to one of them when it is issued, and every endpoint here acts on that number:\
+    \ sends go out through it, `/session/*` reports and controls it, history and media are read from it.\
+    \ No request field selects the number — to use another one, use a key issued for it."
 servers:
 - url: /
   description: This gateway
@@ -57,6 +60,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -65,8 +75,12 @@ components:
           type: string
           minLength: 1
           maxLength: 4096
+        linkPreview:
+          type: boolean
+          description: Build a link preview from the Open Graph tags of the first http(s) URL in the text
+            (default `true`). A page that cannot be fetched sends the text without a preview; `false`
+            skips the fetch.
       required:
-      - to
       - text
     SendImageRequest:
       type: object
@@ -74,6 +88,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -86,7 +107,6 @@ components:
           type: string
           maxLength: 4096
       required:
-      - to
       - media
     SendVideoRequest:
       type: object
@@ -94,6 +114,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -106,7 +133,6 @@ components:
           type: string
           maxLength: 4096
       required:
-      - to
       - media
     SendAudioRequest:
       type: object
@@ -114,6 +140,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -123,7 +156,6 @@ components:
           minLength: 1
           maxLength: 8192
       required:
-      - to
       - media
     SendDocumentRequest:
       type: object
@@ -131,6 +163,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -145,7 +184,6 @@ components:
           maxLength: 255
           pattern: ^[^\\/\x00]+$
       required:
-      - to
       - media
       - fileName
     SendImageBase64Request:
@@ -154,6 +192,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -167,7 +212,6 @@ components:
           type: string
           maxLength: 4096
       required:
-      - to
       - data
     SendVideoBase64Request:
       type: object
@@ -175,6 +219,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -188,7 +239,6 @@ components:
           type: string
           maxLength: 4096
       required:
-      - to
       - data
     SendAudioBase64Request:
       type: object
@@ -196,6 +246,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -206,7 +263,6 @@ components:
           maxLength: 14000000
           description: File contents, base64-encoded. A `data:` URL prefix is accepted.
       required:
-      - to
       - data
     SendDocumentBase64Request:
       type: object
@@ -214,6 +270,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         replyTo:
           type: string
           minLength: 1
@@ -229,16 +292,49 @@ components:
           maxLength: 255
           pattern: ^[^\\/\x00]+$
       required:
-      - to
       - data
       - fileName
+    SendStatusRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 4096
+        recipients:
+          type: array
+          items:
+            type: string
+            pattern: ^\d{10,15}$
+          minItems: 1
+          maxItems: 256
+          description: Phone numbers (digits only) that will see the status — Baileys' `statusJidList`.
+            A number without a WhatsApp account is skipped.
+        backgroundColor:
+          type: string
+          pattern: ^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$
+          description: Background of the text status, `#RRGGBB` or `#AARRGGBB`.
+        linkPreview:
+          type: boolean
+          description: Build a link preview from the Open Graph tags of the first http(s) URL in the text
+            (default `true`). A page that cannot be fetched sends the text without a preview; `false`
+            skips the fetch.
+      required:
+      - text
+      - recipients
     UploadImageForm:
       type: object
       properties:
         to:
           type: string
           pattern: ^\d{10,15}$
-          description: Recipient phone number, digits only
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         file:
           type: string
           format: binary
@@ -251,7 +347,6 @@ components:
           maxLength: 128
           description: Message id being replied to, quoted above this one
       required:
-      - to
       - file
     UploadVideoForm:
       type: object
@@ -259,7 +354,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
-          description: Recipient phone number, digits only
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         file:
           type: string
           format: binary
@@ -272,7 +373,6 @@ components:
           maxLength: 128
           description: Message id being replied to, quoted above this one
       required:
-      - to
       - file
     UploadAudioForm:
       type: object
@@ -280,7 +380,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
-          description: Recipient phone number, digits only
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         file:
           type: string
           format: binary
@@ -290,7 +396,6 @@ components:
           maxLength: 128
           description: Message id being replied to, quoted above this one
       required:
-      - to
       - file
     UploadDocumentForm:
       type: object
@@ -298,7 +403,13 @@ components:
         to:
           type: string
           pattern: ^\d{10,15}$
-          description: Recipient phone number, digits only
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
         file:
           type: string
           format: binary
@@ -312,7 +423,6 @@ components:
           maxLength: 128
           description: Message id being replied to, quoted above this one
       required:
-      - to
       - file
     ReactionRequest:
       type: object
@@ -385,6 +495,7 @@ components:
           - delivered
           - read
           - failed
+          - null
         deduped:
           type: boolean
       required:
@@ -396,6 +507,15 @@ components:
       properties:
         error:
           type: string
+        code:
+          type: string
+          description: Machine-readable reason, stable across wording changes. Present on the `/group`
+            endpoints.
+        details:
+          type: object
+          additionalProperties:
+            nullable: true
+          description: Structured context, such as the fields that failed validation.
       required:
       - error
     SessionStatusResponse:
@@ -457,12 +577,253 @@ components:
       required:
       - chat
       - messages
+    GroupSummary:
+      type: object
+      properties:
+        chat:
+          type: string
+          description: Group JID. Pass it as `chat` to send to the group.
+        subject:
+          type: string
+        size:
+          type: integer
+          description: Number of members.
+        announce:
+          type: boolean
+          description: Whether only admins may write.
+      required:
+      - chat
+      - subject
+      - size
+      - announce
+    GroupMember:
+      type: object
+      properties:
+        participant:
+          type: string
+        participantNumber:
+          type: string
+          nullable: true
+          description: Phone digits, or null when WhatsApp does not disclose them.
+        admin:
+          type: boolean
+      required:
+      - participant
+      - participantNumber
+      - admin
+    GroupMessage:
+      type: object
+      properties:
+        seq:
+          type: integer
+          description: Order the message was stored in. Use it as `after` on `changes`.
+        messageId:
+          type: string
+        direction:
+          type: string
+          enum:
+          - incoming
+          - outgoing
+        participant:
+          type: string
+          nullable: true
+          description: Who wrote, as WhatsApp addressed them. May be a LID.
+        participantNumber:
+          type: string
+          nullable: true
+          description: Phone digits of who wrote, or null when unknown.
+        pushName:
+          type: string
+          nullable: true
+          description: Name the author set in their own profile. Not a verified identity.
+        text:
+          type: string
+          nullable: true
+        mediaType:
+          type: string
+          nullable: true
+        hasMedia:
+          type: boolean
+          description: Whether `GET /message/{messageId}/media` has the file.
+        timestamp:
+          type: string
+          format: date-time
+        backfilled:
+          type: boolean
+          description: 'True when the message was recovered later instead of arriving live. Check it before
+            answering: the conversation may be long over.'
+      required:
+      - seq
+      - messageId
+      - direction
+      - participant
+      - participantNumber
+      - pushName
+      - text
+      - mediaType
+      - hasMedia
+      - timestamp
+      - backfilled
+    GroupSender:
+      type: object
+      properties:
+        participant:
+          type: string
+          nullable: true
+        participantNumber:
+          type: string
+          nullable: true
+        pushName:
+          type: string
+          nullable: true
+        messages:
+          type: integer
+          description: How many stored messages they wrote.
+        firstAt:
+          type: string
+          format: date-time
+        lastAt:
+          type: string
+          format: date-time
+      required:
+      - participant
+      - participantNumber
+      - pushName
+      - messages
+      - firstAt
+      - lastAt
+    GroupListResponse:
+      type: object
+      properties:
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupSummary'
+      required:
+      - groups
+    GroupDetailResponse:
+      type: object
+      properties:
+        chat:
+          type: string
+          description: Group JID. Pass it as `chat` to send to the group.
+        subject:
+          type: string
+        size:
+          type: integer
+          description: Number of members.
+        announce:
+          type: boolean
+          description: Whether only admins may write.
+        description:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+          format: date-time
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupMember'
+      required:
+      - chat
+      - subject
+      - size
+      - announce
+      - description
+      - createdAt
+      - members
+    GroupMessagePageResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupMessage'
+          description: The items on the current page.
+        nextCursor:
+          type: string
+          nullable: true
+          description: Cursor for the next page, or null when exhausted.
+        hasMore:
+          type: boolean
+          description: Whether another page is available.
+        limit:
+          type: integer
+          minimum: 1
+          description: The page size used.
+      required:
+      - items
+      - nextCursor
+      - hasMore
+      - limit
+    GroupChangesResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupMessage'
+        nextAfter:
+          type: integer
+          description: Send it as `after` on the next call, even when `items` is empty.
+        hasMore:
+          type: boolean
+          description: Whether to call again right away instead of waiting.
+      required:
+      - items
+      - nextAfter
+      - hasMore
+    GroupSendersResponse:
+      type: object
+      properties:
+        senders:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupSender'
+      required:
+      - senders
+    GroupHistoryRequest:
+      type: object
+      properties:
+        count:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 50
+          description: How many older messages to ask for (1-50).
+    GroupHistoryAcceptedResponse:
+      type: object
+      properties:
+        requestId:
+          type: string
+        count:
+          type: integer
+        before:
+          type: string
+          format: date-time
+          description: The search goes back from this instant.
+      required:
+      - requestId
+      - count
+      - before
   parameters: {}
 paths:
   /message/send-text:
     post:
       operationId: sendText
       summary: Enqueue a text message
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.
+
+
+        When the text contains an http(s) URL, the gateway fetches the first one at dispatch and builds
+        the preview Baileys sends with the message from its Open Graph tags (`og:title`, `og:description`,
+        `og:image` as the thumbnail). The fetch only reaches public addresses — a host that resolves to
+        a private, loopback or link-local address is not fetched — and is bounded in time and size. A
+        page that cannot be fetched sends the text without a preview; it never fails the send. `linkPreview:
+        false` skips the fetch.'
       tags:
       - Messages
       security:
@@ -501,9 +862,107 @@ paths:
           application/json:
             example:
               to: '5511999999999'
-              text: Seu pedido saiu para entrega.
+              text: 'Seu pedido saiu para entrega: https://example.com/pedidos/42'
             schema:
               $ref: '#/components/schemas/SendTextRequest'
+      responses:
+        '202':
+          description: 'Accepted and enqueued. The message is dispatched asynchronously; status transitions
+            arrive on the consumer webhook.
+
+
+            A gateway running without persistence (`DATABASE_URL` unset) sends inline instead of enqueueing,
+            and answers this same status and body with `id` and `status` null — there is no outbox row
+            to name or to report a status for. It is the only case where they are null, and the reason
+            the fields are nullable.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcceptedResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded for this consumer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /message/send-status:
+    post:
+      operationId: sendStatus
+      summary: Enqueue a text status update
+      description: 'Publishes a text status (story) seen only by `recipients` — WhatsApp has no "all contacts"
+        on the wire, so the list is required (Baileys'' `statusJidList`, at most 256 numbers). Numbers
+        are resolved to accounts at dispatch; one without an account is skipped, and the send fails only
+        when none has one. Image and video status are not supported.
+
+
+        When the text contains an http(s) URL, the gateway fetches the first one at dispatch and builds
+        the preview Baileys sends with the message from its Open Graph tags (`og:title`, `og:description`,
+        `og:image` as the thumbnail). The fetch only reaches public addresses — a host that resolves to
+        a private, loopback or link-local address is not fetched — and is bounded in time and size. A
+        page that cannot be fetched sends the text without a preview; it never fails the send. `linkPreview:
+        false` skips the fetch.'
+      tags:
+      - Messages
+      security:
+      - apiKey: []
+      parameters:
+      - schema:
+          type: string
+          maxLength: 255
+          description: 'Optional. Guards against a retry becoming a duplicate message.
+
+
+            Because the send is asynchronous, a lost `202` leaves you unable to tell whether the message
+            was enqueued. Send a fresh key (a UUID) with each new message, and reuse that same key when
+            retrying it: the second call returns the original row with `deduped: true` instead of enqueueing
+            a second message. The key is scoped to your consumer, and stays claimed for as long as the
+            row exists — so reusing an old key for a *new* message answers `deduped: true` and sends nothing.
+
+
+            This header does not authenticate. Auth is `x-api-key` (Authorize, top right).'
+        required: false
+        description: 'Optional. Guards against a retry becoming a duplicate message.
+
+
+          Because the send is asynchronous, a lost `202` leaves you unable to tell whether the message
+          was enqueued. Send a fresh key (a UUID) with each new message, and reuse that same key when
+          retrying it: the second call returns the original row with `deduped: true` instead of enqueueing
+          a second message. The key is scoped to your consumer, and stays claimed for as long as the row
+          exists — so reusing an old key for a *new* message answers `deduped: true` and sends nothing.
+
+
+          This header does not authenticate. Auth is `x-api-key` (Authorize, top right).'
+        name: idempotency-key
+        in: header
+      requestBody:
+        content:
+          application/json:
+            example:
+              text: 'Novidade no catálogo: https://example.com/s/abc123'
+              recipients:
+              - '5511999999999'
+              - '5511988888888'
+              backgroundColor: '#128C7E'
+            schema:
+              $ref: '#/components/schemas/SendStatusRequest'
       responses:
         '202':
           description: 'Accepted and enqueued. The message is dispatched asynchronously; status transitions
@@ -546,6 +1005,8 @@ paths:
     post:
       operationId: sendImage
       summary: Enqueue an image message
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -630,6 +1091,8 @@ paths:
     post:
       operationId: sendVideo
       summary: Enqueue a video message
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -713,6 +1176,8 @@ paths:
     post:
       operationId: sendAudio
       summary: Enqueue an audio message
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -796,6 +1261,8 @@ paths:
     post:
       operationId: sendDocument
       summary: Enqueue a document message
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -1249,6 +1716,8 @@ paths:
     post:
       operationId: sendImageBase64
       summary: Enqueue an image sent as base64
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -1339,6 +1808,8 @@ paths:
     post:
       operationId: sendVideoBase64
       summary: Enqueue a video sent as base64
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -1428,6 +1899,8 @@ paths:
     post:
       operationId: sendAudioBase64
       summary: Enqueue an audio file sent as base64
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -1517,6 +1990,8 @@ paths:
     post:
       operationId: sendDocumentBase64
       summary: Enqueue a document sent as base64
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
       tags:
       - Messages
       security:
@@ -1932,7 +2407,7 @@ paths:
   /session/status:
     get:
       operationId: getSessionStatus
-      summary: Current WhatsApp session status
+      summary: Status of the WhatsApp number this API key is bound to
       tags:
       - Session
       security:
@@ -2067,14 +2542,17 @@ paths:
   /ready:
     get:
       operationId: ready
-      summary: Readiness probe — 503 until the WhatsApp session is connected
+      summary: Readiness probe — 503 unless every paired number is connected
+      description: 200 when at least one session is connected and no session that was ever paired is down.
+        A number registered but not yet paired does not count against readiness. The body lists every
+        session.
       tags:
       - Meta
       responses:
         '200':
-          description: Session connected
+          description: Every paired session is connected
         '503':
-          description: Session not connected yet
+          description: A paired session is down, or none is connected
   /metrics:
     get:
       operationId: metrics
@@ -2088,12 +2566,416 @@ paths:
             text/plain:
               schema:
                 type: string
-tags:
-- name: Messages
-  description: 'Sending, reacting, and the signals a conversational bot needs: presence, read receipts
-    and stored history.'
-- name: Session
-  description: Pairing and the lifecycle of the single WhatsApp connection this gateway holds.
-- name: Meta
-  description: Unauthenticated probes. `/health` is liveness and stays 200 while WhatsApp is down; `/ready`
-    is what a load balancer should watch.
+  /group:
+    get:
+      operationId: listGroups
+      summary: Groups this number is in
+      description: Read from WhatsApp and reused for a minute. Use `chat` of an entry on the other group
+        endpoints and to send to the group.
+      tags:
+      - Groups
+      security:
+      - apiKey: []
+      responses:
+        '200':
+          description: The groups, by name
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupListResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded for this consumer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The WhatsApp number is offline, WhatsApp did not answer, or persistence is disabled.
+            `code` tells them apart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /group/{chat}:
+    get:
+      operationId: getGroup
+      summary: One group and its members
+      description: Read from WhatsApp and reused for a minute.
+      tags:
+      - Groups
+      security:
+      - apiKey: []
+      parameters:
+      - schema:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+        required: true
+        name: chat
+        in: path
+      responses:
+        '200':
+          description: The group
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupDetailResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The group does not exist, or this number is not in it
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded for this consumer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The WhatsApp number is offline, WhatsApp did not answer, or persistence is disabled.
+            `code` tells them apart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /group/{chat}/messages:
+    get:
+      operationId: listGroupMessages
+      summary: Stored messages of a group, newest first
+      description: '`limit` is how many to read; send `nextCursor` back as `cursor` to go further into
+        the past. `participant` keeps only what one person wrote.'
+      tags:
+      - Groups
+      security:
+      - apiKey: []
+      parameters:
+      - schema:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+        required: true
+        name: chat
+        in: path
+      - schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+          description: How many messages to return (1-200).
+        required: false
+        description: How many messages to return (1-200).
+        name: limit
+        in: query
+      - schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: '`nextCursor` of the previous page. Omit it for the newest page.'
+        required: false
+        description: '`nextCursor` of the previous page. Omit it for the newest page.'
+        name: cursor
+        in: query
+      - schema:
+          type: string
+          maxLength: 64
+          pattern: ^(\d{10,15}(@s\.whatsapp\.net)?|\d{5,20}@lid)$
+          description: 'Only messages written by this person: phone digits, or the `participant` a webhook
+            or a message of this API delivered.'
+        required: false
+        description: 'Only messages written by this person: phone digits, or the `participant` a webhook
+          or a message of this API delivered.'
+        name: participant
+        in: query
+      - schema:
+          type: string
+          enum:
+          - incoming
+          - outgoing
+          description: Only messages received, or only messages this number sent.
+        required: false
+        description: Only messages received, or only messages this number sent.
+        name: direction
+        in: query
+      - schema:
+          type: string
+          format: date-time
+          description: Only messages written at or after this instant (ISO 8601).
+        required: false
+        description: Only messages written at or after this instant (ISO 8601).
+        name: since
+        in: query
+      - schema:
+          type: string
+          format: date-time
+          description: Only messages written before this instant (ISO 8601).
+        required: false
+        description: Only messages written before this instant (ISO 8601).
+        name: until
+        in: query
+      responses:
+        '200':
+          description: One page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupMessagePageResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The WhatsApp number is offline, WhatsApp did not answer, or persistence is disabled.
+            `code` tells them apart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /group/{chat}/changes:
+    get:
+      operationId: listGroupChanges
+      summary: What was stored since you last looked, oldest first
+      description: 'For following a group without a socket. Keep `nextAfter` and send it as `after` on
+        the next call: nothing is skipped or repeated, and what arrived while you were down is still there.
+        Messages recovered from the past also show up here, marked `backfilled`. For real time, use the
+        webhook or the WebSocket.'
+      tags:
+      - Groups
+      security:
+      - apiKey: []
+      parameters:
+      - schema:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+        required: true
+        name: chat
+        in: path
+      - schema:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 9007199254740991
+          default: 0
+          description: '`nextAfter` of the previous call, or the `seq` of the last message you have. `0`
+            starts from the first stored message.'
+        required: false
+        description: '`nextAfter` of the previous call, or the `seq` of the last message you have. `0`
+          starts from the first stored message.'
+        name: after
+        in: query
+      - schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+          description: How many messages to return (1-200).
+        required: false
+        description: How many messages to return (1-200).
+        name: limit
+        in: query
+      - schema:
+          type: string
+          maxLength: 64
+          pattern: ^(\d{10,15}(@s\.whatsapp\.net)?|\d{5,20}@lid)$
+          description: 'Only messages written by this person: phone digits, or the `participant` a webhook
+            or a message of this API delivered.'
+        required: false
+        description: 'Only messages written by this person: phone digits, or the `participant` a webhook
+          or a message of this API delivered.'
+        name: participant
+        in: query
+      responses:
+        '200':
+          description: The new rows
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupChangesResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The WhatsApp number is offline, WhatsApp did not answer, or persistence is disabled.
+            `code` tells them apart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /group/{chat}/senders:
+    get:
+      operationId: listGroupSenders
+      summary: Who wrote in a group
+      description: One entry per person, most recently active first, counted over the stored messages.
+        Messages stored before the author was recorded are not counted.
+      tags:
+      - Groups
+      security:
+      - apiKey: []
+      parameters:
+      - schema:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+        required: true
+        name: chat
+        in: path
+      responses:
+        '200':
+          description: The authors
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupSendersResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The WhatsApp number is offline, WhatsApp did not answer, or persistence is disabled.
+            `code` tells them apart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /group/{chat}/history:
+    post:
+      operationId: requestGroupHistory
+      summary: Ask the phone for older messages
+      description: Asks for the messages before the oldest one stored. The answer comes from the paired
+        phone, which has to be online, so `202` means asked, not received. What arrives is stored without
+        firing the webhook or the WebSocket; read it from `messages` or `changes`.
+      tags:
+      - Groups
+      security:
+      - apiKey: []
+      parameters:
+      - schema:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+        required: true
+        name: chat
+        in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupHistoryRequest'
+      responses:
+        '202':
+          description: The phone was asked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupHistoryAcceptedResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: No stored message in this group yet to search backwards from
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded for this consumer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The WhatsApp number is offline, WhatsApp did not answer, or persistence is disabled.
+            `code` tells them apart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'

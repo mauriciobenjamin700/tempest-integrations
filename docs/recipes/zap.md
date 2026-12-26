@@ -49,9 +49,54 @@ A autenticação é o header `x-api-key`, posto por `zap_http_client`. O `httpx.
 
 Use uma `idempotency_key` nova por mensagem e **a mesma** ao repetir aquela mensagem. Ela também cobre a repetição automática: o cliente de `zap_http_client` tenta até 3 vezes quando a resposta se perde, e sem a chave cada tentativa pode virar uma mensagem.
 
+## Grupo, status e prévia de link
+
+*(desde a 0.4.0)* O `send_text` manda para uma pessoa com `to` ou para um grupo com `chat`. O `send_status` publica no status, visto só por quem está em `recipients`:
+
+```python
+import asyncio
+
+from tempest_integrations.messaging.zap import (
+    SendStatusRequest,
+    SendTextRequest,
+    ZapClient,
+)
+from tempest_integrations.testing import FakeZapClient
+
+LINK: str = "https://example.com/share/42"
+
+
+async def publish(client: ZapClient) -> None:
+    """Send one link to a person, a group and the status."""
+    await client.send_text(
+        body=SendTextRequest(to="5511999999999", text=LINK),
+        idempotency_key="share-42-person",
+    )
+    await client.send_text(
+        body=SendTextRequest(chat="120363000000000000@g.us", text=LINK),
+        idempotency_key="share-42-group",
+    )
+    await client.send_status(
+        body=SendStatusRequest(text=LINK, recipients=["5511999999999"]),
+        idempotency_key="share-42-status",
+    )
+
+
+fake = FakeZapClient()
+asyncio.run(publish(fake))
+print([item.to for item in fake.sent])  # ['5511999999999', '120363000000000000@g.us']
+print(fake.statuses[0].recipients)  # ('5511999999999',)
+```
+
+- **Grupo:** `chat` é o JID `...@g.us` que o webhook entrega em `message.from_`. Vale também para imagem, vídeo, áudio e documento. Mande `to` **ou** `chat`: os dois, ou nenhum, é `400`.
+- **Status:** só texto, com até 256 números em `recipients`. No webhook, o `kind` é `ZapOutboundKindEnum.STATUS`.
+- **Prévia:** com uma URL no texto, o gateway busca a primeira e monta o cartão com as tags Open Graph da página (`og:title`, `og:description` e `og:image`). Se a página não responde, a mensagem sai sem o cartão. `link_preview=False` desliga a busca. A página precisa estar num endereço público: o gateway não busca em `localhost` nem em rede privada.
+
+Quem escreveu num grupo está em `message.participant`, e `message.chat_type` separa grupo de conversa particular. Um gateway anterior a esses campos deixa os dois em `None`, e o `send_status` depende de um gateway que já tenha a rota `/message/send-status`.
+
 ## Testar sem gateway
 
-`FakeZapClient` é um `ZapClient` em memória. Ele cobre `send_text` e `get_message_media`:
+`FakeZapClient` é um `ZapClient` em memória. Ele cobre `send_text`, `send_status` e `get_message_media`:
 
 ```python
 import asyncio
@@ -274,7 +319,7 @@ O documento do gateway não promete reenviar o que passou com a conexão fora. `
 
 ## De onde vêm os clientes
 
-O HTTP é gerado de `vendor/zap-openapi.yaml` (27 operações na 0.1.0); o WebSocket, de `vendor/zap-asyncapi.yaml`. Não há URL pública: a origem é um gateway rodando, na constante `DEFAULT_SPEC_URL` de `scripts/regen_zap.py` (`http://127.0.0.1:3000/openapi.json`) e de `scripts/regen_zap_ws.py` (`.../asyncapi.json`). `ZAP_OPENAPI_URL` e `ZAP_ASYNCAPI_URL` trocam o endereço.
+O HTTP é gerado de `vendor/zap-openapi.yaml` (34 operações na 0.4.0); o WebSocket, de `vendor/zap-asyncapi.yaml`. Não há URL pública: a origem é um gateway rodando, na constante `DEFAULT_SPEC_URL` de `scripts/regen_zap.py` (`http://127.0.0.1:3000/openapi.json`) e de `scripts/regen_zap_ws.py` (`.../asyncapi.json`). `ZAP_OPENAPI_URL` e `ZAP_ASYNCAPI_URL` trocam o endereço.
 
 ```bash
 make zap-fetch
