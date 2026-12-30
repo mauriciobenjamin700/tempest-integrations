@@ -39,6 +39,7 @@ from .schemas import (
     SendDocumentRequest,
     SendImageBase64Request,
     SendImageRequest,
+    SendLocationRequest,
     SendStatusRequest,
     SendTextRequest,
     SendVideoBase64Request,
@@ -812,6 +813,52 @@ class ZapClient:
                 400, 401, 413, 429, 500.
         """
         path = "/message/send-image-base64"
+        headers: dict[str, str] = {}
+        if idempotency_key is not None:
+            headers["idempotency-key"] = str(idempotency_key)
+        payload = None if body is None else _dump(body)
+        response = await self._client.request(
+            "POST",
+            path,
+            headers=headers,
+            json=payload,
+        )
+        response.raise_for_status()
+        return _validate(AcceptedResponse, response.json())
+
+    async def send_location(
+        self,
+        *,
+        body: SendLocationRequest | None = None,
+        idempotency_key: str | None = None,
+    ) -> AcceptedResponse:
+        """Enqueue a location message.
+
+        Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the
+        inbound webhook delivers as `remoteJid`). Exactly one of the two: both, or
+        neither, is a `400`.
+
+        Args:
+            body (SendLocationRequest): The request body. Optional.
+            idempotency_key (str | None): Optional. Guards against a retry becoming a
+                duplicate message.  Because the send is asynchronous, a lost `202`
+                leaves you unable to tell whether the message was enqueued. Send a fresh
+                key (a UUID) with each new message, and reuse that same key when
+                retrying it: the second call returns the original row with `deduped:
+                true` instead of enqueueing a second message. The key is scoped to your
+                consumer, and stays claimed for as long as the row exists — so reusing
+                an old key for a *new* message answers `deduped: true` and sends
+                nothing.  This header does not authenticate. Auth is `x-api-key`
+                (Authorize, top right). Omitted from the request headers when None.
+
+        Returns:
+            AcceptedResponse: The 202 response body, validated.
+
+        Raises:
+            httpx.HTTPStatusError: For any non-2xx response. The specification documents
+                400, 401, 429, 500.
+        """
+        path = "/message/send-location"
         headers: dict[str, str] = {}
         if idempotency_key is not None:
             headers["idempotency-key"] = str(idempotency_key)

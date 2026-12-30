@@ -18,6 +18,9 @@ from .schemas import (
 from .schemas import (
     ServerMessageFramePayloadDirection as ServerMessageFramePayloadDirection,
 )
+from .schemas import (
+    ServerMessageFramePayloadLocation as ServerMessageFramePayloadLocation,
+)
 from .schemas import ServerMessageFrameType as ServerMessageFrameType
 from .schemas import SocketHeaders as SocketHeaders
 from .schemas import SubscribeFrame as SubscribeFrame
@@ -43,6 +46,7 @@ __all__: list[str] = [
     "ServerMessageFramePayload",
     "ServerMessageFramePayloadChatType",
     "ServerMessageFramePayloadDirection",
+    "ServerMessageFramePayloadLocation",
     "ServerMessageFrameType",
     "SocketHeaders",
     "SubscribeFrame",

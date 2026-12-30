@@ -164,70 +164,6 @@ class GroupMember(BaseSchema):
     admin: bool
 
 
-class GroupMessage(BaseSchema):
-    """Schema generated for GroupMessage.
-
-    Attributes:
-        seq (int): Order the message was stored in. Use it as `after` on `changes`.
-        message_id (str): Undocumented in the spec.
-        direction (HistoryMessageDirection): Undocumented in the spec.
-        participant (str | None): Who wrote, as WhatsApp addressed them. May be a LID.
-        participant_number (str | None): Phone digits of who wrote, or null when
-            unknown.
-        push_name (str | None): Name the author set in their own profile. Not a verified
-            identity.
-        text (str | None): Undocumented in the spec.
-        media_type (str | None): Undocumented in the spec.
-        has_media (bool): Whether `GET /message/{messageId}/media` has the file.
-        timestamp (datetime): Undocumented in the spec.
-        backfilled (bool): True when the message was recovered later instead of arriving
-            live. Check it before answering: the conversation may be long over.
-    """
-
-    model_config = ConfigDict(populate_by_name=True, extra="allow")
-
-    seq: int = Field(
-        description="Order the message was stored in. Use it as `after` on `changes`.",
-    )
-    message_id: str = Field(
-        validation_alias="messageId",
-        serialization_alias="messageId",
-    )
-    direction: HistoryMessageDirection
-    participant: str | None = Field(
-        description="Who wrote, as WhatsApp addressed them. May be a LID.",
-    )
-    participant_number: str | None = Field(
-        validation_alias="participantNumber",
-        serialization_alias="participantNumber",
-        description="Phone digits of who wrote, or null when unknown.",
-    )
-    push_name: str | None = Field(
-        validation_alias="pushName",
-        serialization_alias="pushName",
-        description=(
-            "Name the author set in their own profile. Not a verified identity."
-        ),
-    )
-    text: str | None
-    media_type: str | None = Field(
-        validation_alias="mediaType",
-        serialization_alias="mediaType",
-    )
-    has_media: bool = Field(
-        validation_alias="hasMedia",
-        serialization_alias="hasMedia",
-        description="Whether `GET /message/{messageId}/media` has the file.",
-    )
-    timestamp: datetime
-    backfilled: bool = Field(
-        description=(
-            "True when the message was recovered later instead of arriving live. Check "
-            "it before answering: the conversation may be long over."
-        ),
-    )
-
-
 class GroupSender(BaseSchema):
     """Schema generated for GroupSender.
 
@@ -277,30 +213,49 @@ class GroupSummary(BaseSchema):
     announce: bool = Field(description="Whether only admins may write.")
 
 
-class HistoryMessage(BaseSchema):
-    """Schema generated for HistoryMessage.
+class MessageLocation(BaseSchema):
+    """Schema generated for MessageLocation.
 
     Attributes:
-        message_id (str): Undocumented in the spec.
-        direction (HistoryMessageDirection): Undocumented in the spec.
-        text (str | None): Undocumented in the spec.
-        media_type (str | None): Undocumented in the spec.
-        timestamp (datetime): Undocumented in the spec.
+        latitude (float): Latitude in degrees. (0,0) is treated as missing and never
+            delivered.
+        longitude (float): Longitude in degrees. (0,0) is treated as missing and never
+            delivered.
+        name (str | None): Name of the place, cut at 256 characters; `null` when absent.
+        address (str | None): Street address, cut at 1024 characters; `null` when
+            absent.
+        live (bool): `true` for a live location, which the sender keeps updating: the
+            updates repeat.
     """
 
-    model_config = ConfigDict(populate_by_name=True, extra="allow")
+    model_config = ConfigDict(extra="allow")
 
-    message_id: str = Field(
-        validation_alias="messageId",
-        serialization_alias="messageId",
+    latitude: float = Field(
+        description=(
+            "Latitude in degrees. (0,0) is treated as missing and never delivered."
+        ),
+        ge=-90,
+        le=90,
     )
-    direction: HistoryMessageDirection
-    text: str | None
-    media_type: str | None = Field(
-        validation_alias="mediaType",
-        serialization_alias="mediaType",
+    longitude: float = Field(
+        description=(
+            "Longitude in degrees. (0,0) is treated as missing and never delivered."
+        ),
+        ge=-180,
+        le=180,
     )
-    timestamp: datetime
+    name: str | None = Field(
+        description="Name of the place, cut at 256 characters; `null` when absent.",
+    )
+    address: str | None = Field(
+        description="Street address, cut at 1024 characters; `null` when absent.",
+    )
+    live: bool = Field(
+        description=(
+            "`true` for a live location, which the sender keeps updating: the updates "
+            "repeat."
+        ),
+    )
 
 
 class QrResponse(BaseSchema):
@@ -633,6 +588,66 @@ class SendImageRequest(BaseSchema):
     )
     media: str = Field(min_length=1, max_length=8192)
     caption: str | None = Field(max_length=4096, default=None)
+
+
+class SendLocationRequest(BaseSchema):
+    """Schema generated for SendLocationRequest.
+
+    Attributes:
+        to (str | None): Recipient phone number, digits only. Mutually exclusive with
+            `chat`.
+        chat (str | None): Group JID (`<id>@g.us`), as the inbound webhook delivers it.
+            Mutually exclusive with `to`.
+        latitude (float): Latitude in degrees, -90 to 90. Cannot be 0 together with
+            `longitude`.
+        longitude (float): Longitude in degrees, -180 to 180. Cannot be 0 together with
+            `latitude`.
+        name (str | None): Name of the place, shown as the pin's title.
+        address (str | None): Street address, shown under the name.
+    """
+
+    to: str | None = Field(
+        description=(
+            "Recipient phone number, digits only. Mutually exclusive with `chat`."
+        ),
+        pattern="^\\d{10,15}$",
+        default=None,
+    )
+    chat: str | None = Field(
+        description=(
+            "Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually "
+            "exclusive with `to`."
+        ),
+        max_length=32,
+        pattern="^\\d{5,20}(-\\d{5,15})?@g\\.us$",
+        default=None,
+    )
+    latitude: float = Field(
+        description=(
+            "Latitude in degrees, -90 to 90. Cannot be 0 together with `longitude`."
+        ),
+        ge=-90,
+        le=90,
+    )
+    longitude: float = Field(
+        description=(
+            "Longitude in degrees, -180 to 180. Cannot be 0 together with `latitude`."
+        ),
+        ge=-180,
+        le=180,
+    )
+    name: str | None = Field(
+        description="Name of the place, shown as the pin's title.",
+        min_length=1,
+        max_length=256,
+        default=None,
+    )
+    address: str | None = Field(
+        description="Street address, shown under the name.",
+        min_length=1,
+        max_length=1024,
+        default=None,
+    )
 
 
 class SendStatusRequest(BaseSchema):
@@ -1037,31 +1052,6 @@ class UploadVideoForm(BaseSchema):
     )
 
 
-class GroupChangesResponse(BaseSchema):
-    """Schema generated for GroupChangesResponse.
-
-    Attributes:
-        items (list[GroupMessage]): Undocumented in the spec.
-        next_after (int): Send it as `after` on the next call, even when `items` is
-            empty.
-        has_more (bool): Whether to call again right away instead of waiting.
-    """
-
-    model_config = ConfigDict(populate_by_name=True, extra="allow")
-
-    items: list[GroupMessage]
-    next_after: int = Field(
-        validation_alias="nextAfter",
-        serialization_alias="nextAfter",
-        description="Send it as `after` on the next call, even when `items` is empty.",
-    )
-    has_more: bool = Field(
-        validation_alias="hasMore",
-        serialization_alias="hasMore",
-        description="Whether to call again right away instead of waiting.",
-    )
-
-
 class GroupDetailResponse(BaseSchema):
     """Schema generated for GroupDetailResponse.
 
@@ -1101,6 +1091,145 @@ class GroupListResponse(BaseSchema):
     groups: list[GroupSummary]
 
 
+class GroupMessage(BaseSchema):
+    """Schema generated for GroupMessage.
+
+    Attributes:
+        seq (int): Order the message was stored in. Use it as `after` on `changes`.
+        message_id (str): Undocumented in the spec.
+        direction (HistoryMessageDirection): Undocumented in the spec.
+        participant (str | None): Who wrote, as WhatsApp addressed them. May be a LID.
+        participant_number (str | None): Phone digits of who wrote, or null when
+            unknown.
+        push_name (str | None): Name the author set in their own profile. Not a verified
+            identity.
+        text (str | None): Undocumented in the spec.
+        media_type (str | None): Undocumented in the spec.
+        has_media (bool): Whether `GET /message/{messageId}/media` has the file.
+        timestamp (datetime): Undocumented in the spec.
+        backfilled (bool): True when the message was recovered later instead of arriving
+            live. Check it before answering: the conversation may be long over.
+        location (MessageLocation | None): Shared location; null unless the message is a
+            location pin.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    seq: int = Field(
+        description="Order the message was stored in. Use it as `after` on `changes`.",
+    )
+    message_id: str = Field(
+        validation_alias="messageId",
+        serialization_alias="messageId",
+    )
+    direction: HistoryMessageDirection
+    participant: str | None = Field(
+        description="Who wrote, as WhatsApp addressed them. May be a LID.",
+    )
+    participant_number: str | None = Field(
+        validation_alias="participantNumber",
+        serialization_alias="participantNumber",
+        description="Phone digits of who wrote, or null when unknown.",
+    )
+    push_name: str | None = Field(
+        validation_alias="pushName",
+        serialization_alias="pushName",
+        description=(
+            "Name the author set in their own profile. Not a verified identity."
+        ),
+    )
+    text: str | None
+    media_type: str | None = Field(
+        validation_alias="mediaType",
+        serialization_alias="mediaType",
+    )
+    has_media: bool = Field(
+        validation_alias="hasMedia",
+        serialization_alias="hasMedia",
+        description="Whether `GET /message/{messageId}/media` has the file.",
+    )
+    timestamp: datetime
+    backfilled: bool = Field(
+        description=(
+            "True when the message was recovered later instead of arriving live. Check "
+            "it before answering: the conversation may be long over."
+        ),
+    )
+    location: MessageLocation | None = Field(
+        description="Shared location; null unless the message is a location pin.",
+        default=None,
+    )
+
+
+class GroupSendersResponse(BaseSchema):
+    """Schema generated for GroupSendersResponse.
+
+    Attributes:
+        senders (list[GroupSender]): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    senders: list[GroupSender]
+
+
+class HistoryMessage(BaseSchema):
+    """Schema generated for HistoryMessage.
+
+    Attributes:
+        message_id (str): Undocumented in the spec.
+        direction (HistoryMessageDirection): Undocumented in the spec.
+        text (str | None): Undocumented in the spec.
+        media_type (str | None): Undocumented in the spec.
+        location (MessageLocation | None): Shared location; null unless the message is a
+            location pin.
+        timestamp (datetime): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    message_id: str = Field(
+        validation_alias="messageId",
+        serialization_alias="messageId",
+    )
+    direction: HistoryMessageDirection
+    text: str | None
+    media_type: str | None = Field(
+        validation_alias="mediaType",
+        serialization_alias="mediaType",
+    )
+    location: MessageLocation | None = Field(
+        description="Shared location; null unless the message is a location pin.",
+        default=None,
+    )
+    timestamp: datetime
+
+
+class GroupChangesResponse(BaseSchema):
+    """Schema generated for GroupChangesResponse.
+
+    Attributes:
+        items (list[GroupMessage]): Undocumented in the spec.
+        next_after (int): Send it as `after` on the next call, even when `items` is
+            empty.
+        has_more (bool): Whether to call again right away instead of waiting.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    items: list[GroupMessage]
+    next_after: int = Field(
+        validation_alias="nextAfter",
+        serialization_alias="nextAfter",
+        description="Send it as `after` on the next call, even when `items` is empty.",
+    )
+    has_more: bool = Field(
+        validation_alias="hasMore",
+        serialization_alias="hasMore",
+        description="Whether to call again right away instead of waiting.",
+    )
+
+
 class GroupMessagePageResponse(BaseSchema):
     """Schema generated for GroupMessagePageResponse.
 
@@ -1125,18 +1254,6 @@ class GroupMessagePageResponse(BaseSchema):
         description="Whether another page is available.",
     )
     limit: int = Field(description="The page size used.", ge=1)
-
-
-class GroupSendersResponse(BaseSchema):
-    """Schema generated for GroupSendersResponse.
-
-    Attributes:
-        senders (list[GroupSender]): Undocumented in the spec.
-    """
-
-    model_config = ConfigDict(extra="allow")
-
-    senders: list[GroupSender]
 
 
 class HistoryResponse(BaseSchema):
@@ -1172,6 +1289,7 @@ __all__: list[str] = [
     "HistoryMessage",
     "HistoryMessageDirection",
     "HistoryResponse",
+    "MessageLocation",
     "QrResponse",
     "ReactionRequest",
     "ReadRequest",
@@ -1181,6 +1299,7 @@ __all__: list[str] = [
     "SendDocumentRequest",
     "SendImageBase64Request",
     "SendImageRequest",
+    "SendLocationRequest",
     "SendStatusRequest",
     "SendTextRequest",
     "SendVideoBase64Request",

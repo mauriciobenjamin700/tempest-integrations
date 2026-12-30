@@ -15,7 +15,8 @@ dublê. Nos quatro primeiros, responda no lugar do provedor com
 [OpenPix](openpix.md), [lugares](places.md) e [Google Drive](google-drive.md).
 
 Cada dublê tem todos os métodos do que substitui, com uma exceção: o
-`FakeZapClient` só tem `send_text`, `send_status` e `get_message_media`.
+`FakeZapClient` só tem `send_text`, `send_status`, `send_location` e
+`get_message_media`.
 Chamar outro método do `ZapClient` nele levanta `AttributeError`.
 
 Quase todos têm `calls` (os métodos que rodaram) e `fail_next(erro)`, que faz

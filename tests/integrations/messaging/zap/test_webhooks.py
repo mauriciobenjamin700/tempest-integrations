@@ -190,6 +190,7 @@ class TestPortedConstants:
             "document",
             "reaction",
             "status",
+            "location",
         ]
 
     def test_chat_type_values(self) -> None:

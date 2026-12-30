@@ -9,7 +9,7 @@ Available:
 - **`whatsapp`** — the provider-agnostic WhatsApp contract,
   :class:`~tempest_integrations.messaging.whatsapp.base.WhatsAppProvider`,
   so that changing provider is configuration.
-- **`zap`** — the in-house WhatsApp gateway over HTTP. 40 schemas, 34
+- **`zap`** — the in-house WhatsApp gateway over HTTP. 42 schemas, 35
   operations, a typed client over
   :class:`~tempest_common.http.HTTPClient`.
 - **`zap_ws`** — the same gateway's WebSocket, generated from its AsyncAPI

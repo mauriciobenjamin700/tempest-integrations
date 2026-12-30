@@ -10,6 +10,7 @@ import pytest
 from tempest_integrations.messaging.zap import (
     ZAP_WEBHOOK_SIGNATURE_PREFIX,
     AcceptedResponseStatus,
+    SendLocationRequest,
     SendStatusRequest,
     SendTextRequest,
     ZapChatTypeEnum,
@@ -24,6 +25,7 @@ from tempest_integrations.messaging.zap import (
 )
 from tempest_integrations.testing import (
     FakeZapClient,
+    ZapSentLocation,
     ZapSentStatus,
     ZapSentText,
     make_zap_inbound,
@@ -402,3 +404,49 @@ class TestWebhookHelpers:
         """``queued`` and ``sending`` require an explicit ``event``."""
         with pytest.raises(ValueError, match="has no webhook event"):
             make_zap_status(status=non_callback_status)
+
+
+class TestFakeZapClientSendLocation:
+    """``FakeZapClient.send_location`` mirrors the gateway."""
+
+    async def test_records_and_deduplicates(self) -> None:
+        """A repeated key answers the first row and records nothing."""
+        fake = FakeZapClient()
+        body = SendLocationRequest(to="5511999999999", latitude=-5.09, longitude=-42.8)
+
+        first = await fake.send_location(body=body, idempotency_key="k")
+        second = await fake.send_location(body=body, idempotency_key="k")
+
+        assert (first.id, first.deduped) == ("out-1", False)
+        assert (second.id, second.deduped) == ("out-1", True)
+        assert fake.locations == [
+            ZapSentLocation(
+                body=body,
+                to="5511999999999",
+                idempotency_key="k",
+                outbound_id="out-1",
+                status=AcceptedResponseStatus.QUEUED,
+            )
+        ]
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            SendLocationRequest(to="5511999999999", latitude=0, longitude=0),
+            SendLocationRequest(latitude=1, longitude=1),
+        ],
+    )
+    async def test_refuses_what_the_gateway_refuses(
+        self, body: SendLocationRequest
+    ) -> None:
+        """The null island and a missing recipient are both ``400``."""
+        fake = FakeZapClient()
+        with pytest.raises(httpx.HTTPStatusError) as caught:
+            await fake.send_location(body=body)
+        assert caught.value.response.status_code == 400
+        assert fake.locations == []
+
+    async def test_without_body_raises(self) -> None:
+        """The body is required."""
+        with pytest.raises(ValueError, match="body is required"):
+            await FakeZapClient().send_location()

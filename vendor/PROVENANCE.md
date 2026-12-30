@@ -35,8 +35,8 @@ suíte. Evidência completa em [`openpix-evidence.md`](openpix-evidence.md).
 | `revenuecat-webhooks.md` | `https://www.revenuecat.com/docs/integrations/webhooks.md` | 2026-10-15 | `6afa1311aae8` | 12.570 |
 | `revenuecat-webhook-event-types.md` | `https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields.md` | 2026-10-15 | `e34cfe97441a` | 50.707 |
 | `revenuecat-webhook-sample-events.md` | `https://www.revenuecat.com/docs/integrations/webhooks/sample-events.md` | 2026-10-15 | `4c08ea30c7a1` | 27.741 |
-| `zap-openapi.yaml` | documento do gateway zap-api, commit `82e6a68` | 2026-12-26 | `8e8a07cc157f` | 107.494 |
-| `zap-asyncapi.yaml` | `/asyncapi.json` do mesmo gateway | 2026-12-26 | `e68dbd8278a8` | 7.150 |
+| `zap-openapi.yaml` | documento do gateway zap-api, commit `035ca77` | 2026-12-30 | `7ebac762210d` | 113.820 |
+| `zap-asyncapi.yaml` | `/asyncapi.json` do mesmo gateway | 2026-12-30 | `e1d742aa7dda` | 8.530 |
 
 A data da Stripe é a do commit que trouxe o arquivo: a hora do download não foi
 registrada. Os dois documentos do zap foram gerados do código do gateway
@@ -186,9 +186,9 @@ atualizar a tabela e o `PINNED_SHA256` do teste, e consertar o que falhar.
 | `openapi` | `3.0.0` |
 | `info.title` | `zap-api` |
 | `info.version` | `1.0.0` |
-| Operações | 34 |
-| Schemas em `components` | 36 |
-| sha256 | `8e8a07cc157fe4569092079e205d2994eb47e0420aeb39d813a4a81ead16c0b1` |
+| Operações | 35 |
+| Schemas em `components` | 38 |
+| sha256 | `7ebac762210d416428c17aebc88c049069dc95c78adede76370000b2ce5ff229` |
 | Gera | `tempest_integrations/messaging/zap/{schemas,client}.py` |
 | Refresh | `make zap-fetch` (gateway rodando) · `make zap-regen` (offline) |
 
@@ -209,7 +209,7 @@ resposta do gateway.
 | `asyncapi` | `3.0.0` |
 | `info.title` | `zap-api WebSocket` |
 | `info.version` | `1.0.0` |
-| sha256 | `e68dbd8278a8362f7bdd293225f21f7da34d5b63c4d183d37853462dd32f23b7` |
+| sha256 | `e1d742aa7dda65fbbe9c2faeadec7b023df4545df942c26e0510a28501c48e8f` |
 | Gera | `tempest_integrations/messaging/zap_ws/{schemas,stream}.py` |
 | Refresh | `make zap-ws-fetch` (gateway rodando) · `make zap-ws-regen` (offline) |
 

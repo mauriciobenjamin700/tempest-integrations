@@ -44,7 +44,7 @@ DEFAULT_SPEC_URL: str = "http://127.0.0.1:3000/asyncapi.json"
 SPEC_URL_ENV: str = "ZAP_ASYNCAPI_URL"
 """Environment variable overriding :data:`DEFAULT_SPEC_URL`."""
 
-SPEC_SHA256: str = "e68dbd8278a8362f7bdd293225f21f7da34d5b63c4d183d37853462dd32f23b7"
+SPEC_SHA256: str = "e1d742aa7dda65fbbe9c2faeadec7b023df4545df942c26e0510a28501c48e8f"
 """Hex sha256 of the vendored file, printed by ``--fetch`` to be pasted here."""
 
 READ_TIMEOUT_SECONDS: float = 10.0
@@ -59,6 +59,7 @@ OPTIONAL_PAYLOAD_FIELDS: tuple[str, ...] = (
     "participant",
     "participantNumber",
     "pushName",
+    "location",
 )
 """Fields of the message payload the document requires and the client does not.
 

@@ -84,6 +84,7 @@ if TYPE_CHECKING:
         sign_cloud_api_webhook as sign_cloud_api_webhook,
     )
     from tempest_integrations.testing.zap import FakeZapClient as FakeZapClient
+    from tempest_integrations.testing.zap import ZapSentLocation as ZapSentLocation
     from tempest_integrations.testing.zap import ZapSentStatus as ZapSentStatus
     from tempest_integrations.testing.zap import ZapSentText as ZapSentText
     from tempest_integrations.testing.zap import make_zap_inbound as make_zap_inbound
@@ -109,6 +110,7 @@ _EXPORTS: dict[str, str] = {
     "MercadoPagoDelivery": "mercado_pago",
     "PublishedLinkedInPost": "linkedin",
     "UploadedLinkedInImage": "linkedin",
+    "ZapSentLocation": "zap",
     "ZapSentStatus": "zap",
     "ZapSentText": "zap",
     "build_mercado_pago_delivery": "mercado_pago",
@@ -175,6 +177,7 @@ __all__: list[str] = [
     "MercadoPagoDelivery",
     "PublishedLinkedInPost",
     "UploadedLinkedInImage",
+    "ZapSentLocation",
     "ZapSentStatus",
     "ZapSentText",
     "build_mercado_pago_delivery",

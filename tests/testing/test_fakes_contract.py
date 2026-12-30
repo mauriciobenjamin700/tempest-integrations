@@ -73,7 +73,7 @@ METHOD_SEAMS: list[tuple[type[Any], type[Any], tuple[str, ...]]] = [
     (
         FakeZapClient,
         ZapClient,
-        ("send_text", "send_status", "get_message_media"),
+        ("send_text", "send_status", "send_location", "get_message_media"),
     ),
 ]
 """Fakes that stand in for some methods of a concrete class."""
