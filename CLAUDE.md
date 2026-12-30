@@ -10,7 +10,7 @@ Clientes de provedores de terceiros do `tempest-fastapi-sdk`
   hand` saem de `make <provedor>-regen`; o ruff do grupo `dev` está fixado
   porque a saída é formatada por ele.
 - **Erro sobe por `XError.build(...)`**, sobre `TempestError`
-  (`tempest_integrations/errors.py`).
+  (`tempest_integrations/errors/`).
 - **Referência a outro repositório leva o nome dele.** Arquivo citado em
   docstring existe aqui, e issue se escreve `tempest-fastapi-sdk#238`, nunca
   o número sozinho. Guard: `tests/test_docstring_reference_guard.py`.

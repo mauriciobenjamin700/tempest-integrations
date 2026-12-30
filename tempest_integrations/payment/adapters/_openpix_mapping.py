@@ -13,7 +13,7 @@ from typing import Any
 
 from tempest_common.http import HTTPClient
 
-from tempest_integrations.payment.adapters._pix_create import single_attempt
+from tempest_integrations._http import single_attempt
 from tempest_integrations.payment.openpix import OpenPixClient, to_cents
 
 

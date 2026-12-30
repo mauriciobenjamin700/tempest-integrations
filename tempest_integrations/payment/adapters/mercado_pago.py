@@ -30,6 +30,7 @@ from typing import Any, overload
 
 import httpx
 
+from tempest_integrations._http import single_attempt
 from tempest_integrations.payment.adapters._mercado_pago_client import (
     MercadoPagoOrderDelivery as MercadoPagoOrderDelivery,
 )
@@ -122,7 +123,6 @@ from tempest_integrations.payment.adapters._mercado_pago_mapping import (
 )
 from tempest_integrations.payment.adapters._pix_create import (
     create_classified,
-    single_attempt,
 )
 from tempest_integrations.payment.base import (
     CardCharge,

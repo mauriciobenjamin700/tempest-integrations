@@ -78,6 +78,7 @@ plugins:
               - RevenueCat: recipes/revenuecat.md
               - Stripe: recipes/stripe.md
               - Testing with fakes: recipes/testing.md
+              - WhatsApp with several providers: recipes/whatsapp-providers.md
               - zap (WhatsApp): recipes/zap.md
             - Coming from tempest-fastapi-sdk: from-sdk.md
             - Reference:
@@ -141,6 +142,7 @@ nav:
     - RevenueCat: recipes/revenuecat.md
     - Stripe: recipes/stripe.md
     - Testes com dublês: recipes/testing.md
+    - WhatsApp com vários provedores: recipes/whatsapp-providers.md
     - zap (WhatsApp): recipes/zap.md
   - Vindo do tempest-fastapi-sdk: from-sdk.md
   - Referência:

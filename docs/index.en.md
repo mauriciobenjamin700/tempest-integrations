@@ -67,6 +67,7 @@ fake. `charge_order` does not change.
 | Payment | [OpenPix / Woovi](recipes/openpix.md) | `payment.openpix` | `openpix`, to verify the webhook |
 | Payment | [Stripe](recipes/stripe.md) | `payment.stripe` | none |
 | Messaging | [zap (WhatsApp gateway)](recipes/zap.md) | `messaging.zap`, `messaging.zap_ws` | `zap-ws`, only for `zap_ws` |
+| Messaging | [WhatsApp: Evolution API and Cloud API](recipes/whatsapp-providers.md) | `messaging.whatsapp` | none |
 | Identity | [Keycloak](recipes/keycloak.md) | `identity.keycloak` | none |
 | Subscriptions | [RevenueCat](recipes/revenuecat.md) | `subscriptions.revenuecat` | none |
 | Places | [Google Places](recipes/places.md) | `places.google_places` | `places` |
@@ -77,7 +78,9 @@ fake. `charge_order` does not change.
 
 Each name leads to its recipe. The fakes live in `tempest_integrations.testing`
 ([recipe](recipes/testing.md)), and switching Pix providers without changing
-the service is in [Pix with several providers](recipes/pix-providers.md).
+the service is in [Pix with several providers](recipes/pix-providers.md). The same
+goes for WhatsApp in
+[WhatsApp with several providers](recipes/whatsapp-providers.md).
 
 ## What is not here
 

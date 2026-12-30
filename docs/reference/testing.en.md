@@ -41,3 +41,7 @@ Generated from the docstrings. Back to the [reference index](../reference.md).
 ## `tempest_integrations.testing.subscriptions`
 
 ::: tempest_integrations.testing.subscriptions
+
+## `tempest_integrations.testing.whatsapp`
+
+::: tempest_integrations.testing.whatsapp

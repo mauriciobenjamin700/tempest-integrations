@@ -11,13 +11,11 @@ The table is in :mod:`tempest_integrations.payment.routing`.
 from __future__ import annotations
 
 import asyncio
-import copy
-import dataclasses
 from collections.abc import Awaitable, Callable
 from typing import Final
 
 import httpx
-from tempest_common.http import CircuitOpenError, HTTPClient, RetryPolicy
+from tempest_common.http import CircuitOpenError, RetryPolicy
 
 from tempest_integrations.errors import (
     PixCreateError,
@@ -53,23 +51,6 @@ NOT_SENT_ERRORS: Final[tuple[type[Exception], ...]] = (
 ``httpx`` raises them while it opens the connection (TLS included) or waits
 for a free one, and the breaker of ``HTTPClient`` before calling ``httpx``.
 """
-
-
-def single_attempt(http: HTTPClient) -> HTTPClient:
-    """Return a client that sends each request once.
-
-    Args:
-        http (HTTPClient): The configured client.
-
-    Returns:
-        HTTPClient: A copy that shares the connection pool, the headers and
-        the circuit breaker; ``http`` itself when it already sends once.
-    """
-    if not isinstance(http, HTTPClient) or http.retry_policy.max_attempts == 1:
-        return http
-    single = copy.copy(http)
-    single.retry_policy = dataclasses.replace(http.retry_policy, max_attempts=1)
-    return single
 
 
 def _classify(

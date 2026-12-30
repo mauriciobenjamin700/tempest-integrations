@@ -41,3 +41,7 @@ Gerada das docstrings (em inglês). Voltar ao [índice da referência](../refere
 ## `tempest_integrations.testing.subscriptions`
 
 ::: tempest_integrations.testing.subscriptions
+
+## `tempest_integrations.testing.whatsapp`
+
+::: tempest_integrations.testing.whatsapp

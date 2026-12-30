@@ -6,6 +6,38 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-30
+
+### Adicionado
+
+- `messaging.whatsapp`: contrato `WhatsAppProvider` para um número de WhatsApp,
+  com os schemas `WhatsAppInboundMessage`, `WhatsAppMedia`, `WhatsAppLocation`,
+  `WhatsAppSendResult` e `WhatsAppConnectionStatus`, e `capabilities` para o
+  que cada provedor faz.
+- `messaging.whatsapp.adapters`: `EvolutionWhatsAppProvider` (Evolution API) e
+  `CloudApiWhatsAppProvider` (Cloud API da Meta, com `verify_subscription` para
+  o handshake do webhook).
+- No contrato, o destinatário só aceita dígitos, `+`, `-`, parênteses e
+  espaços: um JID (`...@g.us`, `...@lid`) ou texto com letras levanta
+  `WhatsAppInvalidRecipientError`. Um tipo de mensagem não reconhecido, o
+  `unsupported` da Cloud API incluído, chega como `UNKNOWN`.
+- Os erros `WhatsAppError`, `WhatsAppSendError`, `WhatsAppOutsideWindowError`,
+  `WhatsAppRequestError`, `WhatsAppUnsupportedError`,
+  `WhatsAppInvalidRecipientError`, `WhatsAppWebhookSignatureError` e
+  `WhatsAppMediaUnavailableError`.
+- `testing.whatsapp`: `FakeWhatsAppProvider`, `FakeSentMessage`,
+  `make_whatsapp_inbound`, `make_evolution_webhook`, `make_cloud_api_webhook` e
+  `sign_cloud_api_webhook`.
+- Receita "WhatsApp com vários provedores".
+
+### Alterado
+
+- `tempest_integrations.errors` passa a ser um pacote; o caminho de import não
+  muda.
+- Os helpers privados `payment.base._EnumSafeSchema` e
+  `payment.adapters._pix_create.single_attempt` mudaram de lugar (internos, sem
+  alias).
+
 ## [0.4.0] — 2026-12-26
 
 ### Adicionado

@@ -24,11 +24,11 @@ from __future__ import annotations
 from pydantic import Field
 from tempest_common.enums import BaseStrEnum
 
+from tempest_integrations._schema import EnumSafeSchema
 from tempest_integrations.payment.base import (
     PaymentStatusEnum,
     PixCharge,
     PixProvider,
-    _EnumSafeSchema,
 )
 
 
@@ -56,7 +56,7 @@ class PixConfirmationOutcomeEnum(BaseStrEnum):
     AMOUNT_MISMATCH = "amount_mismatch"
 
 
-class PixPaymentConfirmation(_EnumSafeSchema):
+class PixPaymentConfirmation(EnumSafeSchema):
     """The result of re-reading a charge against what the order expects.
 
     Attributes:

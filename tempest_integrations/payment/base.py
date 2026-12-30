@@ -22,10 +22,12 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any, Protocol
 
-from pydantic import ConfigDict, Field
+from pydantic import Field
 from tempest_common.br import PixKeyType
 from tempest_common.enums import BaseStrEnum
 from tempest_common.schemas import BaseSchema
+
+from tempest_integrations._schema import EnumSafeSchema
 
 
 class PaymentStatusEnum(BaseStrEnum):
@@ -103,38 +105,6 @@ class PixEventTypeEnum(BaseStrEnum):
     UNKNOWN = "unknown"
 
 
-class _EnumSafeSchema(BaseSchema):
-    """A :class:`BaseSchema` that keeps enum members as enum members.
-
-    ``BaseSchema`` sets ``use_enum_values=True``, which stores the *value*
-    instead of the member. A field annotated ``PaymentStatusEnum`` would then
-    hold a plain ``str`` at runtime while the type-checker still reads it
-    as the enum, so ``charge.status is PaymentStatusEnum.PAID`` is always
-    ``False`` — silently, on every charge. ``BaseStrEnum`` mixes in ``str``,
-    so ``==`` keeps working either way, which is exactly what makes the
-    defect survive review.
-
-    The same trap is why
-    :class:`~tempest_integrations.payment.openpix.OpenPixWebhookEvent`
-    is a dataclass. Here the schemas are wire DTOs a service serializes in a
-    response, so the fix is to keep Pydantic and turn the flag off:
-    ``model_dump(mode="json")`` still renders ``"paid"``.
-
-    Attributes:
-        model_config (ConfigDict): ``BaseSchema``'s configuration with
-            ``use_enum_values`` disabled.
-    """
-
-    model_config = ConfigDict(
-        extra="ignore",
-        from_attributes=True,
-        use_enum_values=False,
-        str_strip_whitespace=True,
-        validate_assignment=True,
-        arbitrary_types_allowed=True,
-    )
-
-
 class PixPayer(BaseSchema):
     """Who is paying, to the extent a provider accepts being told.
 
@@ -197,7 +167,7 @@ class PixChargeRequest(BaseSchema):
     payer: PixPayer | None = Field(default=None, description="Dados do pagador.")
 
 
-class PixCharge(_EnumSafeSchema):
+class PixCharge(EnumSafeSchema):
     """A Pix charge, in the shape every provider is mapped into.
 
     Attributes:
@@ -277,7 +247,7 @@ class PixCharge(_EnumSafeSchema):
     )
 
 
-class PixPaymentEvent(_EnumSafeSchema):
+class PixPaymentEvent(EnumSafeSchema):
     """A webhook delivery, after the provider's verifier accepted it.
 
     Verification stays with the provider — RSA-1024 at OpenPix, HMAC at
@@ -403,7 +373,7 @@ class PixRefundStatusEnum(BaseStrEnum):
     UNKNOWN = "unknown"
 
 
-class PixRefund(_EnumSafeSchema):
+class PixRefund(EnumSafeSchema):
     """One refund of a Pix charge, in the shape every provider is mapped into.
 
     Attributes:
@@ -594,7 +564,7 @@ class CardChargeRequest(BaseSchema):
     payer: PixPayer | None = Field(default=None, description="Dados do pagador.")
 
 
-class CardCharge(_EnumSafeSchema):
+class CardCharge(EnumSafeSchema):
     """A card charge, in the shape every provider is mapped into.
 
     Attributes:
@@ -784,7 +754,7 @@ class PayoutRequest(BaseSchema):
     )
 
 
-class PayoutResult(_EnumSafeSchema):
+class PayoutResult(EnumSafeSchema):
     """What the provider answered when it accepted a payout.
 
     Attributes:
