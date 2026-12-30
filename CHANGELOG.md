@@ -6,6 +6,22 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-30
+
+### Adicionado
+
+- `messaging.zap`: **localização**. `ZapClient.send_location` com
+  `SendLocationRequest` manda um ponto no mapa; `MessageLocation` chega em
+  `ZapInboundMessage.location`, no histórico e nas mensagens de grupo, e
+  `ZapOutboundKindEnum.LOCATION` nomeia o envio nos estados.
+- `messaging.zap_ws`: `location` na mensagem do stream, `None` num gateway
+  anterior ao campo.
+- `messaging.whatsapp`: `ZapWhatsAppProvider`, o contrato `WhatsAppProvider`
+  sobre a zap-api, com todas as `capabilities`. É o único adapter em que a
+  `idempotency_key` vale.
+- `testing`: `FakeZapClient.send_location`, `ZapSentLocation` e o argumento
+  `location` de `make_zap_inbound`.
+
 ## [0.5.0] — 2026-12-30
 
 ### Adicionado

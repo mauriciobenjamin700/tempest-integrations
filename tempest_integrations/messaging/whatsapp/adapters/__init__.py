@@ -35,6 +35,9 @@ if TYPE_CHECKING:
     from tempest_integrations.messaging.whatsapp.adapters.evolution import (
         EvolutionWhatsAppProvider as EvolutionWhatsAppProvider,
     )
+    from tempest_integrations.messaging.whatsapp.adapters.zap import (
+        ZapWhatsAppProvider as ZapWhatsAppProvider,
+    )
 
 _EXPORTS: dict[str, str] = {
     "CLOUD_API_BASE_URL": "cloud_api",
@@ -45,6 +48,7 @@ _EXPORTS: dict[str, str] = {
     "CloudApiWhatsAppProvider": "cloud_api",
     "EVOLUTION_TOKEN_HEADER": "evolution",
     "EvolutionWhatsAppProvider": "evolution",
+    "ZapWhatsAppProvider": "zap",
 }
 """Public name to the module that defines it."""
 
@@ -89,4 +93,5 @@ __all__: list[str] = [
     "META_MEDIA_HOST_SUFFIXES",
     "CloudApiWhatsAppProvider",
     "EvolutionWhatsAppProvider",
+    "ZapWhatsAppProvider",
 ]

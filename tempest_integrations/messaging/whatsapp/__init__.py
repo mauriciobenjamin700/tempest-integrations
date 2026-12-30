@@ -37,6 +37,9 @@ if TYPE_CHECKING:
     from tempest_integrations.messaging.whatsapp.adapters import (
         EvolutionWhatsAppProvider as EvolutionWhatsAppProvider,
     )
+    from tempest_integrations.messaging.whatsapp.adapters import (
+        ZapWhatsAppProvider as ZapWhatsAppProvider,
+    )
     from tempest_integrations.messaging.whatsapp.base import (
         WhatsAppCapabilityEnum as WhatsAppCapabilityEnum,
     )
@@ -74,6 +77,7 @@ _EXPORTS: dict[str, str] = {
     "CloudApiWhatsAppProvider": "adapters",
     "EVOLUTION_TOKEN_HEADER": "adapters",
     "EvolutionWhatsAppProvider": "adapters",
+    "ZapWhatsAppProvider": "adapters",
     "WhatsAppCapabilityEnum": "base",
     "WhatsAppConnectionStatus": "base",
     "WhatsAppInboundMessage": "base",
@@ -138,5 +142,6 @@ __all__: list[str] = [
     "WhatsAppProvider",
     "WhatsAppProviderNameEnum",
     "WhatsAppSendResult",
+    "ZapWhatsAppProvider",
     "adapters",
 ]
