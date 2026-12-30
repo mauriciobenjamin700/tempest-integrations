@@ -1447,7 +1447,8 @@ dublê. Nos quatro primeiros, responda no lugar do provedor com
 <code>httpx.MockTransport</code>, como fazem os exemplos das receitas de <a href="../stripe/">Stripe</a>,
 <a href="../openpix/">OpenPix</a>, <a href="../places/">lugares</a> e <a href="../google-drive/">Google Drive</a>.</p>
 <p>Cada dublê tem todos os métodos do que substitui, com uma exceção: o
-<code>FakeZapClient</code> só tem <code>send_text</code>, <code>send_status</code> e <code>get_message_media</code>.
+<code>FakeZapClient</code> só tem <code>send_text</code>, <code>send_status</code>, <code>send_location</code> e
+<code>get_message_media</code>.
 Chamar outro método do <code>ZapClient</code> nele levanta <code>AttributeError</code>.</p>
 <p>Quase todos têm <code>calls</code> (os métodos que rodaram) e <code>fail_next(erro)</code>, que faz
 a próxima chamada levantar <code>erro</code>. Vários <code>fail_next</code> entram em fila. Use a
