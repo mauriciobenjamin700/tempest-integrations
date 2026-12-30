@@ -19,6 +19,7 @@ from typing import Any
 import pytest
 
 import tempest_integrations.testing as fakes
+from tempest_integrations.messaging.whatsapp import WhatsAppProvider
 from tempest_integrations.messaging.zap import ZapClient
 from tempest_integrations.payment import (
     CardProvider,
@@ -38,6 +39,7 @@ from tempest_integrations.testing import (
     FakePayoutProvider,
     FakePixProvider,
     FakeRevenueCatClient,
+    FakeWhatsAppProvider,
     FakeZapClient,
 )
 
@@ -50,6 +52,7 @@ SEAMS: list[tuple[type[Any], type[Any]]] = [
     (FakeGmapsScraperClient, GmapsScraperClient),
     (FakeApifyClient, ApifyClient),
     (FakeLinkedInClient, LinkedInClient),
+    (FakeWhatsAppProvider, WhatsAppProvider),
 ]
 """Every fake, beside the seam it stands in for."""
 
@@ -76,6 +79,10 @@ METHOD_SEAMS: list[tuple[type[Any], type[Any], tuple[str, ...]]] = [
 """Fakes that stand in for some methods of a concrete class."""
 
 
+RECORDS: frozenset[str] = frozenset({"FakeSentMessage"})
+"""``Fake``-prefixed names that are records a fake keeps, not stand-ins."""
+
+
 def _protocol_methods(seam: type[Any]) -> list[str]:
     """List the callables a seam requires.
 
@@ -99,7 +106,7 @@ def test_every_exported_fake_has_a_seam() -> None:
     Without this, the file below silently stops covering the package the day
     someone adds the ninth fake.
     """
-    exported = {name for name in fakes.__all__ if name.startswith("Fake")}
+    exported = {name for name in fakes.__all__ if name.startswith("Fake")} - RECORDS
     covered = (
         {fake.__name__ for fake, _ in SEAMS}
         | set(HTTP_API_FAKES)

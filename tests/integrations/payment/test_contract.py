@@ -310,7 +310,7 @@ def test_charge_keeps_the_enum_member_not_its_value() -> None:
     ``BaseSchema`` sets ``use_enum_values=True``, which would make
     ``charge.status is PaymentStatusEnum.PAID`` false on every charge while
     ``==`` kept working — a defect that survives review precisely because
-    the obvious check still passes. ``_EnumSafeSchema`` turns the flag off,
+    the obvious check still passes. ``EnumSafeSchema`` turns the flag off,
     and this test is what keeps it off.
     """
     charge = PixCharge(

@@ -6,6 +6,18 @@ description: "Referência de API de tempest_integrations.messaging, gerada das d
 
 Gerada das docstrings (em inglês). Voltar ao [índice da referência](../reference.md).
 
+## `tempest_integrations.messaging.whatsapp`
+
+::: tempest_integrations.messaging.whatsapp
+
+## `tempest_integrations.messaging.whatsapp.base`
+
+::: tempest_integrations.messaging.whatsapp.base
+
+## `tempest_integrations.messaging.whatsapp.adapters`
+
+::: tempest_integrations.messaging.whatsapp.adapters
+
 ## `tempest_integrations.messaging.zap.http_client`
 
 ::: tempest_integrations.messaging.zap.http_client

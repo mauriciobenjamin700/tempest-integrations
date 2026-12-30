@@ -6,6 +6,9 @@ rather than edited — plus whatever the document leaves out.
 
 Available:
 
+- **`whatsapp`** — the provider-agnostic WhatsApp contract,
+  :class:`~tempest_integrations.messaging.whatsapp.base.WhatsAppProvider`,
+  so that changing provider is configuration.
 - **`zap`** — the in-house WhatsApp gateway over HTTP. 40 schemas, 34
   operations, a typed client over
   :class:`~tempest_common.http.HTTPClient`.
@@ -45,6 +48,7 @@ of ``__all__``: a star import does not require the extra.
 
 from typing import TYPE_CHECKING, Any
 
+from tempest_integrations.messaging import whatsapp as whatsapp
 from tempest_integrations.messaging import zap as zap
 
 if TYPE_CHECKING:
@@ -72,4 +76,4 @@ if not TYPE_CHECKING:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-__all__: list[str] = ["zap"]
+__all__: list[str] = ["whatsapp", "zap"]

@@ -82,6 +82,19 @@ def subpackages() -> list[str]:
     )
 
 
+def public_root_modules() -> list[str]:
+    """List the modules directly under the root that are not private.
+
+    Returns:
+        list[str]: Names without a leading underscore, sorted.
+    """
+    return sorted(
+        info.name
+        for info in pkgutil.iter_modules(tempest_integrations.__path__)
+        if not info.name.startswith("_")
+    )
+
+
 def loaded_after(statement: str) -> list[str]:
     """List the package's modules a statement leaves in ``sys.modules``.
 
@@ -134,10 +147,8 @@ def mypy_output(directory: Path) -> list[str]:
 
 
 def test_all_lists_every_submodule_on_disk() -> None:
-    """``__all__`` is the version plus every direct submodule."""
-    on_disk = {
-        info.name for info in pkgutil.iter_modules(tempest_integrations.__path__)
-    }
+    """``__all__`` is the version plus every public direct submodule."""
+    on_disk = set(public_root_modules())
     assert set(tempest_integrations.__all__) == on_disk | {"__version__"}
 
 
@@ -197,10 +208,10 @@ def test_two_star_imports_do_not_fight_over_a_name() -> None:
     second star import would replace the provider with its fakes.
     """
     owners: dict[str, list[str]] = {}
-    for info in pkgutil.iter_modules(tempest_integrations.__path__):
-        module = importlib.import_module(f"{tempest_integrations.__name__}.{info.name}")
+    for root_name in public_root_modules():
+        module = importlib.import_module(f"{tempest_integrations.__name__}.{root_name}")
         for name in module.__all__:
-            owners.setdefault(name, []).append(info.name)
+            owners.setdefault(name, []).append(root_name)
     assert {name: where for name, where in owners.items() if len(where) > 1} == {}
 
 

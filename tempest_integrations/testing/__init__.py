@@ -62,6 +62,27 @@ if TYPE_CHECKING:
     from tempest_integrations.testing.subscriptions import (
         FakeRevenueCatClient as FakeRevenueCatClient,
     )
+    from tempest_integrations.testing.whatsapp import (
+        FAKE_WEBHOOK_TOKEN_HEADER as FAKE_WEBHOOK_TOKEN_HEADER,
+    )
+    from tempest_integrations.testing.whatsapp import (
+        FakeSentMessage as FakeSentMessage,
+    )
+    from tempest_integrations.testing.whatsapp import (
+        FakeWhatsAppProvider as FakeWhatsAppProvider,
+    )
+    from tempest_integrations.testing.whatsapp import (
+        make_cloud_api_webhook as make_cloud_api_webhook,
+    )
+    from tempest_integrations.testing.whatsapp import (
+        make_evolution_webhook as make_evolution_webhook,
+    )
+    from tempest_integrations.testing.whatsapp import (
+        make_whatsapp_inbound as make_whatsapp_inbound,
+    )
+    from tempest_integrations.testing.whatsapp import (
+        sign_cloud_api_webhook as sign_cloud_api_webhook,
+    )
     from tempest_integrations.testing.zap import FakeZapClient as FakeZapClient
     from tempest_integrations.testing.zap import ZapSentStatus as ZapSentStatus
     from tempest_integrations.testing.zap import ZapSentText as ZapSentText
@@ -71,6 +92,7 @@ if TYPE_CHECKING:
 
 _EXPORTS: dict[str, str] = {
     "ApifyActorCall": "apify",
+    "FAKE_WEBHOOK_TOKEN_HEADER": "whatsapp",
     "FakeApifyClient": "apify",
     "FakeCardProvider": "payment",
     "FakeGmapsScraperClient": "gmaps_scraper",
@@ -80,6 +102,8 @@ _EXPORTS: dict[str, str] = {
     "FakePayoutProvider": "payment",
     "FakePixProvider": "payment",
     "FakeRevenueCatClient": "subscriptions",
+    "FakeSentMessage": "whatsapp",
+    "FakeWhatsAppProvider": "whatsapp",
     "FakeZapClient": "zap",
     "KeycloakActionsEmail": "keycloak",
     "MercadoPagoDelivery": "mercado_pago",
@@ -88,8 +112,12 @@ _EXPORTS: dict[str, str] = {
     "ZapSentStatus": "zap",
     "ZapSentText": "zap",
     "build_mercado_pago_delivery": "mercado_pago",
+    "make_cloud_api_webhook": "whatsapp",
+    "make_evolution_webhook": "whatsapp",
+    "make_whatsapp_inbound": "whatsapp",
     "make_zap_inbound": "zap",
     "make_zap_status": "zap",
+    "sign_cloud_api_webhook": "whatsapp",
     "sign_zap_webhook": "zap",
 }
 """Public name to the fake module that defines it."""
@@ -129,6 +157,7 @@ def __dir__() -> list[str]:
 
 
 __all__: list[str] = [
+    "FAKE_WEBHOOK_TOKEN_HEADER",
     "ApifyActorCall",
     "FakeApifyClient",
     "FakeCardProvider",
@@ -139,6 +168,8 @@ __all__: list[str] = [
     "FakePayoutProvider",
     "FakePixProvider",
     "FakeRevenueCatClient",
+    "FakeSentMessage",
+    "FakeWhatsAppProvider",
     "FakeZapClient",
     "KeycloakActionsEmail",
     "MercadoPagoDelivery",
@@ -147,7 +178,11 @@ __all__: list[str] = [
     "ZapSentStatus",
     "ZapSentText",
     "build_mercado_pago_delivery",
+    "make_cloud_api_webhook",
+    "make_evolution_webhook",
+    "make_whatsapp_inbound",
     "make_zap_inbound",
     "make_zap_status",
+    "sign_cloud_api_webhook",
     "sign_zap_webhook",
 ]

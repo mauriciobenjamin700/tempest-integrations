@@ -1,7 +1,7 @@
 # tempest-integrations
 
 Typed async clients for third-party providers, without a web framework:
-payments (OpenPix, Mercado Pago, Stripe), messaging (zap), identity
+payments (OpenPix, Mercado Pago, Stripe), messaging (WhatsApp via Evolution API, the Cloud API or zap), identity
 (Keycloak), subscriptions (RevenueCat), places (Google Places, gmaps-scraper),
 scraping (Apify), social (LinkedIn) and storage (Google Drive).
 
@@ -27,6 +27,10 @@ Python 3.12 or newer. Some providers need an extra, as in
 | `places` | `tempest-geo`, for the two places clients |
 | `zap-ws` | `websockets`, for the event stream |
 | `all` | every extra above |
+
+WhatsApp has one contract, `messaging.whatsapp.WhatsAppProvider`, over Evolution
+API and Meta's Cloud API: see
+[WhatsApp with several providers](https://mauriciobenjamin700.github.io/tempest-integrations/en/recipes/whatsapp-providers/).
 
 A Pix charge against the in-memory fake, with no account and no network:
 
