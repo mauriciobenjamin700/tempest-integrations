@@ -76,12 +76,22 @@ DEFAULT_SPEC_URL: str = "http://127.0.0.1:3000/openapi.json"
 SPEC_URL_ENV: str = "ZAP_OPENAPI_URL"
 """Environment variable overriding :data:`DEFAULT_SPEC_URL`."""
 
-SPEC_SHA256: str = "8e8a07cc157fe4569092079e205d2994eb47e0420aeb39d813a4a81ead16c0b1"
+SPEC_SHA256: str = "7ebac762210d416428c17aebc88c049069dc95c78adede76370000b2ce5ff229"
 """Hex sha256 of the vendored file, printed by ``--fetch`` to be pasted here.
 
 Empty means unpinned. Unlike the OpenPix digest this cannot be checked
 against a public URL, so it records *which bytes this checkout generated
 from*, not *which bytes the provider serves*.
+"""
+
+OPTIONAL_RESPONSE_FIELDS: dict[str, tuple[str, ...]] = {
+    "GroupMessage": ("location",),
+    "HistoryMessage": ("location",),
+}
+"""Fields of a response the document requires and the client does not.
+
+A gateway deployed before they existed omits them, and requiring them would
+refuse every message it answers.
 """
 
 READ_TIMEOUT_SECONDS: float = 30.0
@@ -165,6 +175,63 @@ def fetch_spec() -> tuple[int, str]:
     return len(rendered), hashlib.sha256(rendered).hexdigest()
 
 
+def _spell_nullable_refs(node: object) -> None:
+    """Rewrite each nullable ``$ref`` as a union with ``null``, in place.
+
+    The gateway writes ``{allOf: [{$ref}], nullable: true}``, the OpenAPI 3.0
+    form. The generator of ``tempest-fastapi-sdk`` reads ``allOf`` first and
+    drops the ``nullable`` beside it, so the field came out as a required copy
+    of the component and refused the ``null`` most messages carry. ``anyOf``
+    with ``null`` it renders as ``Component | None``.
+
+    Args:
+        node (object): Any value of the document.
+    """
+    if isinstance(node, list):
+        for item in node:
+            _spell_nullable_refs(item)
+        return
+    if not isinstance(node, dict):
+        return
+    all_of = node.get("allOf")
+    if (
+        node.get("nullable") is True
+        and isinstance(all_of, list)
+        and len(all_of) == 1
+        and set(all_of[0]) == {"$ref"}
+    ):
+        del node["allOf"], node["nullable"]
+        node["anyOf"] = [all_of[0], {"type": "null"}]
+    for value in node.values():
+        _spell_nullable_refs(value)
+
+
+def prepare(document: dict[str, Any]) -> dict[str, Any]:
+    """Adjust the document to what the generator reads and gateways send.
+
+    Args:
+        document (dict[str, Any]): The vendored document.
+
+    Returns:
+        dict[str, Any]: The same document, changed in place.
+
+    Raises:
+        ValueError: When the document no longer requires a field of
+            :data:`OPTIONAL_RESPONSE_FIELDS`, so a refresh cannot leave a stale
+            name in the mapping.
+    """
+    _spell_nullable_refs(document)
+    for name, optional in OPTIONAL_RESPONSE_FIELDS.items():
+        schema = document["components"]["schemas"][name]
+        stale = set(optional) - set(schema["required"])
+        if stale:
+            raise ValueError(f"{name} does not require {sorted(stale)}")
+        schema["required"] = [
+            field for field in schema["required"] if field not in optional
+        ]
+    return document
+
+
 def regenerate(destination: Path) -> list[Path]:
     """Generate the zap modules into ``destination``.
 
@@ -189,8 +256,17 @@ def regenerate(destination: Path) -> list[Path]:
     destination.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as staging:
         staging_path = Path(staging)
+        prepared = staging_path / SPEC_PATH.name
+        prepared.write_text(
+            yaml.safe_dump(
+                prepare(yaml.safe_load(SPEC_PATH.read_text(encoding="utf-8"))),
+                sort_keys=False,
+                allow_unicode=True,
+            ),
+            encoding="utf-8",
+        )
         generate_integration(
-            str(SPEC_PATH),
+            str(prepared),
             target=staging_path,
             name="zap",
             out=staging_path / "generated",

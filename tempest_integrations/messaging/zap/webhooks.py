@@ -28,6 +28,7 @@ from tempest_common.security import WebhookSignatureVerifier
 
 from tempest_integrations.messaging.zap.schemas import (
     AcceptedResponseStatus,
+    MessageLocation,
 )
 
 ZAP_WEBHOOK_SIGNATURE_HEADER: str = "x-zap-signature"
@@ -98,7 +99,7 @@ class ZapInboundMediaTypeEnum(BaseStrEnum):
     """The media category of an incoming message.
 
     The value of :attr:`ZapInboundMessage.media_type`. ``None`` there — not
-    a member here — means a plain text message.
+    a member here — means a plain text message or a location.
 
     Ported from zap-api's ``NormalizedMediaType``
     (``src/services/message-normalizer.ts``).
@@ -172,6 +173,7 @@ class ZapOutboundKindEnum(BaseStrEnum):
         REACTION: ``react``.
         STATUS: ``send_status``. :attr:`ZapStatusCallback.to` is then
             ``status@broadcast``, not a phone number.
+        LOCATION: ``send_location``.
 
     Examples:
         >>> ZapOutboundKindEnum.REACTION == "reaction"
@@ -185,6 +187,7 @@ class ZapOutboundKindEnum(BaseStrEnum):
     DOCUMENT = "document"
     REACTION = "reaction"
     STATUS = "status"
+    LOCATION = "location"
 
 
 class ZapJidServerEnum(BaseStrEnum):
@@ -281,7 +284,7 @@ class ZapInboundMessage(BaseSchema):
             profile. Not a verified identity.
         text (str | None): The text, or the media caption.
         media_type (ZapInboundMediaTypeEnum | None): The media category, or
-            ``None`` for a plain text message.
+            ``None`` for a plain text message or a location.
         media_url (str | None): Link to ``GET /message/{messageId}/media``
             on the gateway — absolute when the gateway has
             ``PUBLIC_BASE_URL`` set, root-relative otherwise. ``None`` with
@@ -298,6 +301,9 @@ class ZapInboundMessage(BaseSchema):
             in a private conversation, where it is :attr:`from_`.
         participant_number (str | None): Phone digits of :attr:`participant`,
             when the gateway knows them.
+        location (MessageLocation | None): The shared location, whose
+            ``live`` marks one the sender keeps updating. ``None`` for any
+            other message, and from a gateway that predates it.
 
     To answer in the group, send with ``chat=message.from_``; ``to`` only
     takes a phone number.
@@ -368,6 +374,7 @@ class ZapInboundMessage(BaseSchema):
         validation_alias="participantNumber",
         serialization_alias="participantNumber",
     )
+    location: MessageLocation | None = None
 
     @property
     def from_server(self) -> ZapJidServerEnum | None:

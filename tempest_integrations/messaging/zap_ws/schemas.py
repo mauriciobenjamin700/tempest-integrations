@@ -124,57 +124,47 @@ class SendFrame(BaseSchema):
     text: str = Field(min_length=1, max_length=4096)
 
 
-class ServerMessageFramePayload(BaseSchema):
-    """Schema generated for ServerMessageFramePayload.
+class ServerMessageFramePayloadLocation(BaseSchema):
+    """Shared location; null unless the message is a location pin.
 
     Attributes:
-        session (str | None): Undocumented in the spec.
-        remote_jid (str): Undocumented in the spec.
-        chat_type (ServerMessageFramePayloadChatType | None): Undocumented in the spec.
-        participant (str | None): Undocumented in the spec.
-        participant_number (str | None): Undocumented in the spec.
-        push_name (str | None): Undocumented in the spec.
-        message_id (str): Undocumented in the spec.
-        direction (ServerMessageFramePayloadDirection): Undocumented in the spec.
-        text (str | None): Undocumented in the spec.
-        media_type (str | None): Undocumented in the spec.
-        timestamp (str): Undocumented in the spec.
+        latitude (float): Latitude in degrees. (0,0) is treated as missing and never
+            delivered.
+        longitude (float): Longitude in degrees. (0,0) is treated as missing and never
+            delivered.
+        name (str | None): Name of the place, cut at 256 characters; `null` when absent.
+        address (str | None): Street address, cut at 1024 characters; `null` when
+            absent.
+        live (bool): `true` for a live location, which the sender keeps updating: the
+            updates repeat.
     """
 
-    model_config = ConfigDict(populate_by_name=True)
-
-    session: str | None = None
-    remote_jid: str = Field(
-        validation_alias="remoteJid",
-        serialization_alias="remoteJid",
+    latitude: float = Field(
+        description=(
+            "Latitude in degrees. (0,0) is treated as missing and never delivered."
+        ),
+        ge=-90,
+        le=90,
     )
-    chat_type: ServerMessageFramePayloadChatType | None = Field(
-        validation_alias="chatType",
-        serialization_alias="chatType",
-        default=None,
+    longitude: float = Field(
+        description=(
+            "Longitude in degrees. (0,0) is treated as missing and never delivered."
+        ),
+        ge=-180,
+        le=180,
     )
-    participant: str | None = None
-    participant_number: str | None = Field(
-        validation_alias="participantNumber",
-        serialization_alias="participantNumber",
-        default=None,
+    name: str | None = Field(
+        description="Name of the place, cut at 256 characters; `null` when absent.",
     )
-    push_name: str | None = Field(
-        validation_alias="pushName",
-        serialization_alias="pushName",
-        default=None,
+    address: str | None = Field(
+        description="Street address, cut at 1024 characters; `null` when absent.",
     )
-    message_id: str = Field(
-        validation_alias="messageId",
-        serialization_alias="messageId",
+    live: bool = Field(
+        description=(
+            "`true` for a live location, which the sender keeps updating: the updates "
+            "repeat."
+        ),
     )
-    direction: ServerMessageFramePayloadDirection
-    text: str | None
-    media_type: str | None = Field(
-        validation_alias="mediaType",
-        serialization_alias="mediaType",
-    )
-    timestamp: str
 
 
 class SocketHeaders(BaseSchema):
@@ -225,6 +215,65 @@ class UnsubscribeFrame(BaseSchema):
     )
 
 
+class ServerMessageFramePayload(BaseSchema):
+    """Schema generated for ServerMessageFramePayload.
+
+    Attributes:
+        session (str | None): Undocumented in the spec.
+        remote_jid (str): Undocumented in the spec.
+        chat_type (ServerMessageFramePayloadChatType | None): Undocumented in the spec.
+        participant (str | None): Undocumented in the spec.
+        participant_number (str | None): Undocumented in the spec.
+        push_name (str | None): Undocumented in the spec.
+        message_id (str): Undocumented in the spec.
+        direction (ServerMessageFramePayloadDirection): Undocumented in the spec.
+        text (str | None): Undocumented in the spec.
+        media_type (str | None): Undocumented in the spec.
+        location (ServerMessageFramePayloadLocation | None): Shared location; null
+            unless the message is a location pin.
+        timestamp (str): Undocumented in the spec.
+    """
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    session: str | None = None
+    remote_jid: str = Field(
+        validation_alias="remoteJid",
+        serialization_alias="remoteJid",
+    )
+    chat_type: ServerMessageFramePayloadChatType | None = Field(
+        validation_alias="chatType",
+        serialization_alias="chatType",
+        default=None,
+    )
+    participant: str | None = None
+    participant_number: str | None = Field(
+        validation_alias="participantNumber",
+        serialization_alias="participantNumber",
+        default=None,
+    )
+    push_name: str | None = Field(
+        validation_alias="pushName",
+        serialization_alias="pushName",
+        default=None,
+    )
+    message_id: str = Field(
+        validation_alias="messageId",
+        serialization_alias="messageId",
+    )
+    direction: ServerMessageFramePayloadDirection
+    text: str | None
+    media_type: str | None = Field(
+        validation_alias="mediaType",
+        serialization_alias="mediaType",
+    )
+    location: ServerMessageFramePayloadLocation | None = Field(
+        description="Shared location; null unless the message is a location pin.",
+        default=None,
+    )
+    timestamp: str
+
+
 class ServerMessageFrame(BaseSchema):
     """Schema generated for ServerMessageFrame.
 
@@ -249,6 +298,7 @@ __all__: list[str] = [
     "ServerMessageFramePayload",
     "ServerMessageFramePayloadChatType",
     "ServerMessageFramePayloadDirection",
+    "ServerMessageFramePayloadLocation",
     "ServerMessageFrameType",
     "SocketHeaders",
     "SubscribeFrame",

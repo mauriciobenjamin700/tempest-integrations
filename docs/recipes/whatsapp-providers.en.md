@@ -1,5 +1,5 @@
 ---
-description: "One WhatsApp contract for Evolution API and the Cloud API: WhatsAppProvider, webhook, media, location, the 24h window and FakeWhatsAppProvider."
+description: "One WhatsApp contract for Evolution API, the Cloud API and zap-api: WhatsAppProvider, webhook, media, location, the 24h window and FakeWhatsAppProvider."
 ---
 
 # WhatsApp with several providers
@@ -7,9 +7,6 @@ description: "One WhatsApp contract for Evolution API and the Cloud API: WhatsAp
 Each WhatsApp gateway names fields, endpoints and webhooks its own way. If the bot reads those names, changing provider rewrites the bot. The `WhatsAppProvider` contract avoids that: the service talks to the contract, and the provider becomes configuration.
 
 The contract covers a one-to-one conversation: sending text, image and location, downloading received media, reading the connection state and reading the webhook. No extra is needed.
-
-!!! info "zap-api"
-    A zap-api adapter is planned. For now, use the [zap client](zap.md) directly.
 
 ## The contract
 
@@ -53,7 +50,7 @@ asyncio.run(main())
 
 `answer` takes a `WhatsAppProvider`, not a concrete class. That is what makes it portable.
 
-- **One object, one number.** `account` is the instance name (Evolution) or the `phone_number_id` (Cloud API).
+- **One object, one number.** `account` is the instance name (Evolution), the `phone_number_id` (Cloud API) or the session (zap-api).
 - **In comes a `WhatsAppInboundMessage`**, with the fields in the table below.
 - **Out goes a `WhatsAppSendResult`**: `message_id`. A send that returns was accepted by the provider; that does not mean delivered.
 - **Failure is an exception**, always a `WhatsAppError`.
@@ -62,7 +59,7 @@ The fields of `WhatsAppInboundMessage`:
 
 | Field | What it holds |
 | --- | --- |
-| `provider` | which provider delivered it (`"evolution"`, `"cloud_api"`, `"fake"`) |
+| `provider` | which provider delivered it (`"evolution"`, `"cloud_api"`, `"zap"`, `"fake"`) |
 | `account` | the number that received it |
 | `message_id` | the provider's id; the deduplication key |
 | `sender` | the sender's phone, digits only |
@@ -94,7 +91,9 @@ from tempest_integrations.messaging.whatsapp import (
     CloudApiWhatsAppProvider,
     EvolutionWhatsAppProvider,
     WhatsAppProvider,
+    ZapWhatsAppProvider,
 )
+from tempest_integrations.messaging.zap import zap_http_client
 from tempest_integrations.testing.whatsapp import FakeWhatsAppProvider
 
 
@@ -110,6 +109,10 @@ class WhatsAppSettings:
     cloud_api_phone_number_id: str = "1234567890"
     cloud_api_app_secret: str = "<app secret>"
     cloud_api_verify_token: str = "<verify token>"
+    zap_url: str = "http://127.0.0.1:3000"
+    zap_api_key: str = "<api key>"
+    zap_session: str = "loja"
+    zap_webhook_secret: str = "<webhook secret>"
     timeout: float = 60.0
 
 
@@ -142,6 +145,15 @@ async def build(name: str) -> AsyncIterator[WhatsAppProvider]:
                 app_secret=settings.cloud_api_app_secret,
                 verify_token=settings.cloud_api_verify_token,
             )
+    elif name == "zap":
+        async with zap_http_client(
+            settings.zap_url, settings.zap_api_key, timeout=settings.timeout
+        ) as http:
+            yield ZapWhatsAppProvider(
+                http,
+                session=settings.zap_session,
+                webhook_secret=settings.zap_webhook_secret,
+            )
     elif name == "fake":
         yield FakeWhatsAppProvider()
     else:
@@ -150,7 +162,7 @@ async def build(name: str) -> AsyncIterator[WhatsAppProvider]:
 
 async def main() -> None:
     """Run the example."""
-    for name in ("evolution", "cloud_api", "fake"):
+    for name in ("evolution", "cloud_api", "zap", "fake"):
         async with build(name) as provider:
             print(provider.provider_name, provider.account)
 
@@ -158,18 +170,19 @@ async def main() -> None:
 asyncio.run(main())
 # evolution loja
 # cloud_api 1234567890
+# zap loja
 # fake fake
 ```
 
 In FastAPI, enter `async with build(...)` inside the `lifespan`: the provider lives as long as the service, and the `HTTPClient` is closed on shutdown.
 
-The `HTTPClient` carries the authentication: `apikey` for Evolution, `Authorization: Bearer` for the Cloud API. The provider reads no environment variable.
+The `HTTPClient` carries the authentication: `apikey` for Evolution, `Authorization: Bearer` for the Cloud API. For zap-api, `zap_http_client` sets `x-api-key`. The provider reads no environment variable.
 
 !!! warning "Raise the `timeout` if you handle media"
     A media download uses the `HTTPClient` timeout, 10 seconds by default. A large file on a slow network takes longer: configure a higher value, such as the `60.0` above.
 
-!!! warning "`idempotency_key` does nothing on these two"
-    Evolution and the Cloud API have no idempotency key, so the adapters ignore the argument and **do not retry** a send. Only `FakeWhatsAppProvider` deduplicates. To avoid answering twice, store the received `message_id` and ignore a repeat.
+!!! warning "`idempotency_key` only works on zap-api"
+    Evolution and the Cloud API have no idempotency key, so the adapters ignore the argument and **do not retry** a send. zap-api has one: with the key, a send is retried when the answer is lost and the gateway drops the copy; without it, the send is attempted once. `FakeWhatsAppProvider` deduplicates too. To avoid answering twice, store the received `message_id` and ignore a repeat.
 
 ## The webhook endpoint
 
@@ -394,6 +407,68 @@ What to configure on the server:
 !!! note "`@lid` senders"
     A `@lid` address is an opaque identifier, not a phone number. The adapter takes the number from `key.senderPn` or `key.remoteJidAlt`. If the payload carries neither, the message is dropped with a log warning.
 
+## zap-api: webhook and location
+
+*(since 0.6.0)* `ZapWhatsAppProvider` sits on the [zap client](zap.md). The API key selects the number; `session` is its name:
+
+```python
+import asyncio
+
+import httpx
+from tempest_integrations.messaging.whatsapp import (
+    WhatsAppLocation,
+    ZapWhatsAppProvider,
+)
+from tempest_integrations.messaging.zap import (
+    ZAP_WEBHOOK_SIGNATURE_HEADER,
+    MessageLocation,
+    zap_http_client,
+)
+from tempest_integrations.testing import make_zap_inbound, sign_zap_webhook
+
+
+def server(request: httpx.Request) -> httpx.Response:
+    """Play the gateway, accepting the send."""
+    return httpx.Response(
+        202, json={"id": "OUT1", "status": "queued", "deduped": False}
+    )
+
+
+async def main() -> None:
+    """Run the example."""
+    async with zap_http_client(
+        "http://127.0.0.1:3000",
+        "<api key>",
+        timeout=60.0,
+        transport=httpx.MockTransport(server),
+    ) as http:
+        provider = ZapWhatsAppProvider(http, session="loja", webhook_secret="secret")
+        pin = MessageLocation(
+            latitude=-5.09, longitude=-42.8, name="Casa", address=None, live=False
+        )
+        inbound = make_zap_inbound(text=None, location=pin)
+        body = inbound.model_dump_json(by_alias=True).encode()
+        (message,) = provider.parse_webhook(
+            body, {ZAP_WEBHOOK_SIGNATURE_HEADER: sign_zap_webhook(body, "secret")}
+        )
+        assert message.location is not None
+        print(message.type, message.location.name)  # location Casa
+
+        store = WhatsAppLocation(latitude=-5.08, longitude=-42.79, name="Loja Centro")
+        result = await provider.send_location(
+            message.sender, store, idempotency_key=f"reply-{message.message_id}"
+        )
+        print(result.message_id)  # OUT1
+
+
+asyncio.run(main())
+```
+
+- **Webhook.** The gateway signs the body with the secret registered for the webhook. The same endpoint receives the status of your sends, which `parse_webhook` returns as `[]`; to read them, use `parse_delivery` from the [zap client](zap.md).
+- **A live location** arrives as `LOCATION`, once per update. `message.raw["location"]["live"]` tells you.
+- **`0, 0` is refused** by the gateway, with `WhatsAppSendError`.
+- **Older gateway.** Without the `/message/send-location` route, sending a location raises `WhatsAppSendError` with `upstream_status` `404`.
+
 ## The ninth digit
 
 `sender` holds the digits **as the provider delivered them**, country code included. A Brazilian mobile number may arrive without its ninth digit. Matching it against your records is the service's job:
@@ -428,7 +503,7 @@ print("5586999990001" in brazilian_forms(message.sender))  # True
 
 ## Location, and when there is none
 
-Each provider declares its `capabilities`. An operation outside them raises `WhatsAppUnsupportedError` before any request. Evolution and the Cloud API do everything; the fake accepts a smaller set, to test the other path:
+Each provider declares its `capabilities`. An operation outside them raises `WhatsAppUnsupportedError` before any request. Evolution, the Cloud API and zap-api do everything; the fake accepts a smaller set, to test the other path:
 
 ```python
 import asyncio
@@ -607,4 +682,5 @@ All of them live in `tempest_integrations.errors`, descend from `WhatsAppError` 
 - Check `capabilities` before using what may be missing.
 - Evolution: header on the instance webhook and `DATABASE_SAVE_DATA_NEW_MESSAGE=true`.
 - Cloud API: `verify_subscription` on `GET`, and the 24h window may fail after the send.
+- zap-api: a secret on the webhook, and `idempotency_key` to retry a send without duplicating it.
 - `FakeWhatsAppProvider` tests the flow without a network.

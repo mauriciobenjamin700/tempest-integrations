@@ -242,6 +242,42 @@ components:
               type:
               - string
               - 'null'
+            location:
+              type:
+              - object
+              - 'null'
+              properties:
+                latitude:
+                  type: number
+                  minimum: -90
+                  maximum: 90
+                  description: Latitude in degrees. (0,0) is treated as missing and never delivered.
+                longitude:
+                  type: number
+                  minimum: -180
+                  maximum: 180
+                  description: Longitude in degrees. (0,0) is treated as missing and never delivered.
+                name:
+                  type:
+                  - string
+                  - 'null'
+                  description: Name of the place, cut at 256 characters; `null` when absent.
+                address:
+                  type:
+                  - string
+                  - 'null'
+                  description: Street address, cut at 1024 characters; `null` when absent.
+                live:
+                  type: boolean
+                  description: '`true` for a live location, which the sender keeps updating: the updates
+                    repeat.'
+              required:
+              - latitude
+              - longitude
+              - name
+              - address
+              - live
+              description: Shared location; null unless the message is a location pin.
             timestamp:
               type: string
           required:
@@ -255,6 +291,7 @@ components:
           - direction
           - text
           - mediaType
+          - location
           - timestamp
       required:
       - type

@@ -67,7 +67,7 @@ dublê. `charge_order` não muda.
 | Pagamento | [OpenPix / Woovi](recipes/openpix.md) | `payment.openpix` | `openpix`, para verificar o webhook |
 | Pagamento | [Stripe](recipes/stripe.md) | `payment.stripe` | nenhum |
 | Mensagem | [zap (gateway de WhatsApp)](recipes/zap.md) | `messaging.zap`, `messaging.zap_ws` | `zap-ws`, só para o `zap_ws` |
-| Mensagem | [WhatsApp: Evolution API e Cloud API](recipes/whatsapp-providers.md) | `messaging.whatsapp` | nenhum |
+| Mensagem | [WhatsApp: Evolution API, Cloud API e zap-api](recipes/whatsapp-providers.md) | `messaging.whatsapp` | nenhum |
 | Identidade | [Keycloak](recipes/keycloak.md) | `identity.keycloak` | nenhum |
 | Assinatura | [RevenueCat](recipes/revenuecat.md) | `subscriptions.revenuecat` | nenhum |
 | Lugares | [Google Places](recipes/places.md) | `places.google_places` | `places` |

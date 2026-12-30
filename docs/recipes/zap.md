@@ -94,9 +94,57 @@ print(fake.statuses[0].recipients)  # ('5511999999999',)
 
 Quem escreveu num grupo está em `message.participant`, e `message.chat_type` separa grupo de conversa particular. Um gateway anterior a esses campos deixa os dois em `None`, e o `send_status` depende de um gateway que já tenha a rota `/message/send-status`.
 
+## Localização
+
+*(desde a 0.6.0)* `send_location` manda um ponto no mapa, para uma pessoa (`to`) ou um grupo (`chat`). A localização que o contato manda chega em `message.location`:
+
+```python
+import asyncio
+
+from tempest_integrations.messaging.zap import (
+    MessageLocation,
+    SendLocationRequest,
+    ZapClient,
+    parse_delivery,
+)
+from tempest_integrations.testing import FakeZapClient, make_zap_inbound
+
+
+async def send_store(client: ZapClient, to: str) -> None:
+    """Send the pin of the store."""
+    await client.send_location(
+        body=SendLocationRequest(
+            to=to,
+            latitude=-5.0892,
+            longitude=-42.8019,
+            name="Loja Centro",
+            address="Av. Frei Serafim, 2000",
+        ),
+        idempotency_key="store-pin-1",
+    )
+
+
+fake = FakeZapClient()
+asyncio.run(send_store(fake, "5511999999999"))
+print(fake.locations[0].body.name)  # Loja Centro
+
+pin = MessageLocation(
+    latitude=-5.09, longitude=-42.8, name=None, address=None, live=False
+)
+received = make_zap_inbound(text=None, location=pin)
+inbound = parse_delivery(received.model_dump_json(by_alias=True).encode()).inbound
+assert inbound is not None and inbound.location is not None
+print(inbound.location.latitude, inbound.location.live)  # -5.09 False
+```
+
+- **`name` e `address`** são opcionais no envio. Na recepção, vêm `None` quando o contato não os mandou.
+- **`live`** é `True` numa localização em tempo real: ela se repete a cada atualização. O envio só faz ponto fixo.
+- **`0, 0`** é recusado com `400`, e nunca é entregue.
+- **Onde aparece:** no webhook, no WebSocket, no histórico da conversa e nas mensagens de grupo. É `None` em toda mensagem que não é localização e num gateway anterior ao campo. O `send_location` depende de um gateway que já tenha a rota `/message/send-location`.
+
 ## Testar sem gateway
 
-`FakeZapClient` é um `ZapClient` em memória. Ele cobre `send_text`, `send_status` e `get_message_media`:
+`FakeZapClient` é um `ZapClient` em memória. Ele cobre `send_text`, `send_status`, `send_location` e `get_message_media`:
 
 ```python
 import asyncio

@@ -8,7 +8,8 @@ touching the network. It implements the two methods ``ZapInbox`` calls —
 :meth:`send_text` (with ``idempotency_key`` deduplication, configurable
 response status and non-persistent mode) and :meth:`get_message_media` (backed
 by an in-memory map, answering ``404`` when absent) — plus
-:meth:`send_status`, which accepts sends the same way, and inherits
+:meth:`send_status` and :meth:`send_location`, which accept sends the same way,
+and inherits
 :meth:`fail_next` and :attr:`calls` from :class:`_Steerable`.
 
 The module also provides :func:`sign_zap_webhook`, :func:`make_zap_inbound`
@@ -30,6 +31,8 @@ from tempest_integrations.messaging.zap.client import ZapClient
 from tempest_integrations.messaging.zap.schemas import (
     AcceptedResponse,
     AcceptedResponseStatus,
+    MessageLocation,
+    SendLocationRequest,
     SendStatusRequest,
     SendTextRequest,
 )
@@ -136,6 +139,30 @@ class ZapSentStatus:
     status: AcceptedResponseStatus | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class ZapSentLocation:
+    """One location accepted by :class:`FakeZapClient`.
+
+    Attributes:
+        body (SendLocationRequest): The request model passed to
+            :meth:`FakeZapClient.send_location`.
+        to (str): Recipient phone digits (``body.to``) or group JID
+            (``body.chat``), whichever the request named.
+        idempotency_key (str | None): The idempotency key passed to
+            ``send_location``, when given.
+        outbound_id (str | None): The ``id`` returned in
+            :class:`AcceptedResponse`, or ``None`` in non-persistent mode.
+        status (AcceptedResponseStatus | None): The ``status`` returned in
+            :class:`AcceptedResponse`, or ``None`` in non-persistent mode.
+    """
+
+    body: SendLocationRequest
+    to: str
+    idempotency_key: str | None = None
+    outbound_id: str | None = None
+    status: AcceptedResponseStatus | None = None
+
+
 class FakeZapClient(_Steerable, ZapClient):
     """In-memory stand-in for :class:`ZapClient`: sending and inbound media.
 
@@ -159,6 +186,8 @@ class FakeZapClient(_Steerable, ZapClient):
             order.
         statuses (list[ZapSentStatus]): Accepted (non-deduplicated) status
             updates, in order.
+        locations (list[ZapSentLocation]): Accepted (non-deduplicated)
+            locations, in order.
         calls (list[str]): Method names invoked on this fake, in order.
     """
 
@@ -195,6 +224,7 @@ class FakeZapClient(_Steerable, ZapClient):
         self.media: dict[str, bytes] = dict(media) if media is not None else {}
         self.sent: list[ZapSentText] = []
         self.statuses: list[ZapSentStatus] = []
+        self.locations: list[ZapSentLocation] = []
         self._by_key: dict[str, AcceptedResponse] = {}
         self._counter: int = 0
 
@@ -340,6 +370,63 @@ class FakeZapClient(_Steerable, ZapClient):
             )
         return response
 
+    async def send_location(
+        self,
+        *,
+        body: SendLocationRequest | None = None,
+        idempotency_key: str | None = None,
+    ) -> AcceptedResponse:
+        """Record a location and return an :class:`AcceptedResponse`.
+
+        Shares the id sequence and the idempotency keys of :meth:`send_text`,
+        because on the gateway both go through one outbox.
+
+        Args:
+            body (SendLocationRequest | None): The location request payload.
+            idempotency_key (str | None): Optional idempotency key used to
+                deduplicate retries.
+
+        Returns:
+            AcceptedResponse: The simulated ``202`` response.
+
+        Raises:
+            ValueError: When ``body`` is ``None``.
+            httpx.HTTPStatusError: A ``400`` error, as the gateway answers,
+                when ``body`` names both ``to`` and ``chat``, or neither, or
+                when ``latitude`` and ``longitude`` are both ``0``.
+            BaseException: Whatever :meth:`fail_next` queued.
+        """
+        self._record("send_location")
+        if body is None:
+            raise ValueError("body is required")
+        recipient: str | None = body.to or body.chat
+        if recipient is None or (body.to and body.chat):
+            raise _refusal(
+                "POST",
+                "/message/send-location",
+                400,
+                "send_location takes exactly one of `to` and `chat`",
+            )
+        if body.latitude == 0 and body.longitude == 0:
+            raise _refusal(
+                "POST",
+                "/message/send-location",
+                400,
+                "`latitude` and `longitude` cannot both be 0",
+            )
+        response, is_new = self._accept(idempotency_key)
+        if is_new:
+            self.locations.append(
+                ZapSentLocation(
+                    body=body,
+                    to=recipient,
+                    idempotency_key=idempotency_key,
+                    outbound_id=response.id,
+                    status=None if response.status is None else self.status,
+                )
+            )
+        return response
+
     async def get_message_media(
         self,
         message_id: str,
@@ -416,6 +503,7 @@ def make_zap_inbound(
     chat_type: ZapChatTypeEnum | None = None,
     participant: str | None = None,
     participant_number: str | None = None,
+    location: MessageLocation | None = None,
 ) -> ZapInboundMessage:
     """Build a valid :class:`ZapInboundMessage` with sensible defaults.
 
@@ -443,6 +531,8 @@ def make_zap_inbound(
         chat_type (ZapChatTypeEnum | None): Kind of chat it arrived in.
         participant (str | None): JID of who wrote, in a group.
         participant_number (str | None): Phone digits of ``participant``.
+        location (MessageLocation | None): Shared location. The gateway sends
+            ``text`` as ``None`` with it.
 
     Returns:
         ZapInboundMessage: Validated inbound message schema.
@@ -461,6 +551,7 @@ def make_zap_inbound(
         chat_type=None if chat_type is None else chat_type.value,
         participant=participant,
         participant_number=participant_number,
+        location=location,
     )
 
 
@@ -530,6 +621,7 @@ def make_zap_status(
 
 __all__: list[str] = [
     "FakeZapClient",
+    "ZapSentLocation",
     "ZapSentStatus",
     "ZapSentText",
     "make_zap_inbound",

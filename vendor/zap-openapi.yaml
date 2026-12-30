@@ -29,6 +29,36 @@ components:
       name: x-api-key
       description: Per-consumer API key. Header only — there is no query-parameter fallback.
   schemas:
+    MessageLocation:
+      type: object
+      properties:
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+          description: Latitude in degrees. (0,0) is treated as missing and never delivered.
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+          description: Longitude in degrees. (0,0) is treated as missing and never delivered.
+        name:
+          type: string
+          nullable: true
+          description: Name of the place, cut at 256 characters; `null` when absent.
+        address:
+          type: string
+          nullable: true
+          description: Street address, cut at 1024 characters; `null` when absent.
+        live:
+          type: boolean
+          description: '`true` for a live location, which the sender keeps updating: the updates repeat.'
+      required:
+      - latitude
+      - longitude
+      - name
+      - address
+      - live
     HistoryMessage:
       type: object
       properties:
@@ -45,6 +75,11 @@ components:
         mediaType:
           type: string
           nullable: true
+        location:
+          allOf:
+          - $ref: '#/components/schemas/MessageLocation'
+          nullable: true
+          description: Shared location; null unless the message is a location pin.
         timestamp:
           type: string
           format: date-time
@@ -53,6 +88,7 @@ components:
       - direction
       - text
       - mediaType
+      - location
       - timestamp
     SendTextRequest:
       type: object
@@ -322,6 +358,42 @@ components:
       required:
       - text
       - recipients
+    SendLocationRequest:
+      type: object
+      properties:
+        to:
+          type: string
+          pattern: ^\d{10,15}$
+          description: Recipient phone number, digits only. Mutually exclusive with `chat`.
+        chat:
+          type: string
+          maxLength: 32
+          pattern: ^\d{5,20}(-\d{5,15})?@g\.us$
+          description: Group JID (`<id>@g.us`), as the inbound webhook delivers it. Mutually exclusive
+            with `to`.
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+          description: Latitude in degrees, -90 to 90. Cannot be 0 together with `longitude`.
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+          description: Longitude in degrees, -180 to 180. Cannot be 0 together with `latitude`.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: Name of the place, shown as the pin's title.
+        address:
+          type: string
+          minLength: 1
+          maxLength: 1024
+          description: Street address, shown under the name.
+      required:
+      - latitude
+      - longitude
     UploadImageForm:
       type: object
       properties:
@@ -652,6 +724,11 @@ components:
           type: boolean
           description: 'True when the message was recovered later instead of arriving live. Check it before
             answering: the conversation may be long over.'
+        location:
+          allOf:
+          - $ref: '#/components/schemas/MessageLocation'
+          nullable: true
+          description: Shared location; null unless the message is a location pin.
       required:
       - seq
       - messageId
@@ -664,6 +741,7 @@ components:
       - hasMedia
       - timestamp
       - backfilled
+      - location
     GroupSender:
       type: object
       properties:
@@ -963,6 +1041,94 @@ paths:
               backgroundColor: '#128C7E'
             schema:
               $ref: '#/components/schemas/SendStatusRequest'
+      responses:
+        '202':
+          description: 'Accepted and enqueued. The message is dispatched asynchronously; status transitions
+            arrive on the consumer webhook.
+
+
+            A gateway running without persistence (`DATABASE_URL` unset) sends inline instead of enqueueing,
+            and answers this same status and body with `id` and `status` null — there is no outbox row
+            to name or to report a status for. It is the only case where they are null, and the reason
+            the fields are nullable.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcceptedResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded for this consumer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /message/send-location:
+    post:
+      operationId: sendLocation
+      summary: Enqueue a location message
+      description: 'Send to a phone number with `to`, or to a group with `chat` (the `@g.us` JID the inbound
+        webhook delivers as `remoteJid`). Exactly one of the two: both, or neither, is a `400`.'
+      tags:
+      - Messages
+      security:
+      - apiKey: []
+      parameters:
+      - schema:
+          type: string
+          maxLength: 255
+          description: 'Optional. Guards against a retry becoming a duplicate message.
+
+
+            Because the send is asynchronous, a lost `202` leaves you unable to tell whether the message
+            was enqueued. Send a fresh key (a UUID) with each new message, and reuse that same key when
+            retrying it: the second call returns the original row with `deduped: true` instead of enqueueing
+            a second message. The key is scoped to your consumer, and stays claimed for as long as the
+            row exists — so reusing an old key for a *new* message answers `deduped: true` and sends nothing.
+
+
+            This header does not authenticate. Auth is `x-api-key` (Authorize, top right).'
+        required: false
+        description: 'Optional. Guards against a retry becoming a duplicate message.
+
+
+          Because the send is asynchronous, a lost `202` leaves you unable to tell whether the message
+          was enqueued. Send a fresh key (a UUID) with each new message, and reuse that same key when
+          retrying it: the second call returns the original row with `deduped: true` instead of enqueueing
+          a second message. The key is scoped to your consumer, and stays claimed for as long as the row
+          exists — so reusing an old key for a *new* message answers `deduped: true` and sends nothing.
+
+
+          This header does not authenticate. Auth is `x-api-key` (Authorize, top right).'
+        name: idempotency-key
+        in: header
+      requestBody:
+        content:
+          application/json:
+            example:
+              to: '5511999999999'
+              latitude: -5.0892
+              longitude: -42.8019
+              name: Loja Centro
+              address: Av. Frei Serafim, 2000 - Teresina, PI
+            schema:
+              $ref: '#/components/schemas/SendLocationRequest'
       responses:
         '202':
           description: 'Accepted and enqueued. The message is dispatched asynchronously; status transitions
