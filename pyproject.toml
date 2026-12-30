@@ -1,6 +1,6 @@
 [project]
 name = "tempest-integrations"
-version = "0.5.0"
+version = "0.6.0"
 description = "Framework-free clients for third-party services: OpenPix, Mercado Pago, Stripe, WhatsApp (Evolution API, Meta Cloud API, zap), RevenueCat, Google Places, Apify, LinkedIn, Google Drive and Keycloak. Works with FastAPI, Django or a plain script."
 readme = "README.md"
 requires-python = ">=3.12"
