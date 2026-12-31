@@ -175,39 +175,8 @@ def fetch_spec() -> tuple[int, str]:
     return len(rendered), hashlib.sha256(rendered).hexdigest()
 
 
-def _spell_nullable_refs(node: object) -> None:
-    """Rewrite each nullable ``$ref`` as a union with ``null``, in place.
-
-    The gateway writes ``{allOf: [{$ref}], nullable: true}``, the OpenAPI 3.0
-    form. The generator of ``tempest-fastapi-sdk`` reads ``allOf`` first and
-    drops the ``nullable`` beside it, so the field came out as a required copy
-    of the component and refused the ``null`` most messages carry. ``anyOf``
-    with ``null`` it renders as ``Component | None``.
-
-    Args:
-        node (object): Any value of the document.
-    """
-    if isinstance(node, list):
-        for item in node:
-            _spell_nullable_refs(item)
-        return
-    if not isinstance(node, dict):
-        return
-    all_of = node.get("allOf")
-    if (
-        node.get("nullable") is True
-        and isinstance(all_of, list)
-        and len(all_of) == 1
-        and set(all_of[0]) == {"$ref"}
-    ):
-        del node["allOf"], node["nullable"]
-        node["anyOf"] = [all_of[0], {"type": "null"}]
-    for value in node.values():
-        _spell_nullable_refs(value)
-
-
-def prepare(document: dict[str, Any]) -> dict[str, Any]:
-    """Adjust the document to what the generator reads and gateways send.
+def relax(document: dict[str, Any]) -> dict[str, Any]:
+    """Stop requiring :data:`OPTIONAL_RESPONSE_FIELDS`.
 
     Args:
         document (dict[str, Any]): The vendored document.
@@ -216,11 +185,9 @@ def prepare(document: dict[str, Any]) -> dict[str, Any]:
         dict[str, Any]: The same document, changed in place.
 
     Raises:
-        ValueError: When the document no longer requires a field of
-            :data:`OPTIONAL_RESPONSE_FIELDS`, so a refresh cannot leave a stale
-            name in the mapping.
+        ValueError: When the document no longer requires one of them, so a
+            refresh cannot leave a stale name in the mapping.
     """
-    _spell_nullable_refs(document)
     for name, optional in OPTIONAL_RESPONSE_FIELDS.items():
         schema = document["components"]["schemas"][name]
         stale = set(optional) - set(schema["required"])
@@ -256,17 +223,17 @@ def regenerate(destination: Path) -> list[Path]:
     destination.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as staging:
         staging_path = Path(staging)
-        prepared = staging_path / SPEC_PATH.name
-        prepared.write_text(
+        relaxed = staging_path / SPEC_PATH.name
+        relaxed.write_text(
             yaml.safe_dump(
-                prepare(yaml.safe_load(SPEC_PATH.read_text(encoding="utf-8"))),
+                relax(yaml.safe_load(SPEC_PATH.read_text(encoding="utf-8"))),
                 sort_keys=False,
                 allow_unicode=True,
             ),
             encoding="utf-8",
         )
         generate_integration(
-            str(prepared),
+            str(relaxed),
             target=staging_path,
             name="zap",
             out=staging_path / "generated",
