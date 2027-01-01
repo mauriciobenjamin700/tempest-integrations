@@ -20,6 +20,13 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `RateLimit` e `MediaProcessing`, sem o texto da Meta, que pode citar o token.
 - `testing`: `FakeInstagramClient` e `PublishedInstagramMedia`.
 
+### Corrigido
+
+- `payment.base._EnumSafeSchema` volta a existir. A 0.5.0 mudou o nome de lugar
+  sem apelido, e o `tempest-fastapi-sdk` até a 1.21.0 o importa: com a 0.5.0 ou a
+  0.6.0 instalada, `import tempest_fastapi_sdk.integrations.payment` falhava com
+  `ImportError` (`tests/test_sdk_private_names_guard.py`).
+
 ## [0.6.0] — 2026-12-30
 
 ### Adicionado

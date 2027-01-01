@@ -29,6 +29,9 @@ from tempest_common.schemas import BaseSchema
 
 from tempest_integrations._schema import EnumSafeSchema
 
+_EnumSafeSchema = EnumSafeSchema
+"""Former home of the class: ``tempest-fastapi-sdk`` up to 1.21.0 imports it here."""
+
 
 class PaymentStatusEnum(BaseStrEnum):
     """The state of a charge, in the vocabulary this package guarantees.
