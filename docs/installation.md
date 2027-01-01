@@ -9,7 +9,7 @@ uv add tempest-integrations
 ```
 
 Isso basta para Mercado Pago, Stripe, zap por HTTP, RevenueCat, Apify,
-LinkedIn e Keycloak. A base depende de `httpx`, `pydantic[email]` e `tempest-common`.
+Instagram, LinkedIn e Keycloak. A base depende de `httpx`, `pydantic[email]` e `tempest-common`.
 
 Precisa de Python 3.12 ou mais novo.
 

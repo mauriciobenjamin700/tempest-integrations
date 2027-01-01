@@ -14,7 +14,7 @@ Gerada das docstrings (em inglês), um domínio por página.
 | [`tempest_integrations.payment`](reference/payment.md) | contrato de Pix e cartão, Mercado Pago, OpenPix, Stripe |
 | [`tempest_integrations.places`](reference/places.md) | Google Places e gmaps-scraper |
 | [`tempest_integrations.scraping`](reference/scraping.md) | Apify |
-| [`tempest_integrations.social`](reference/social.md) | LinkedIn |
+| [`tempest_integrations.social`](reference/social.md) | Instagram, LinkedIn |
 | [`tempest_integrations.storage`](reference/storage.md) | Google Drive |
 | [`tempest_integrations.subscriptions`](reference/subscriptions.md) | RevenueCat |
 | [`tempest_integrations.testing`](reference/testing.md) | os dublês |

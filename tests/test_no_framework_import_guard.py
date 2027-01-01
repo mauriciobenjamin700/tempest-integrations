@@ -122,6 +122,7 @@ def test_the_walk_finds_every_subpackage() -> None:
         "places.gmaps_scraper.client",
         "places.google_places.client",
         "scraping.apify.client",
+        "social.instagram.client",
         "social.linkedin.client",
         "storage.google_drive.client",
         "subscriptions.revenuecat.client",

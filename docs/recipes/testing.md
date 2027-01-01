@@ -4,8 +4,8 @@ description: "Use os dublês de tempest_integrations.testing para rodar e testar
 
 # Testes com dublês
 
-`tempest_integrations.testing` traz dublês de zap, RevenueCat, Apify, LinkedIn e
-gmaps-scraper, dos contratos de pagamento, da Orders API do Mercado Pago e do
+`tempest_integrations.testing` traz dublês de zap, RevenueCat, Apify, Instagram,
+LinkedIn e gmaps-scraper, dos contratos de pagamento, da Orders API do Mercado Pago e do
 Keycloak. Eles guardam estado em memória e não chamam ninguém. Diferente de um mock, você
 **conduz** o dublê: paga uma cobrança, derruba a próxima chamada.
 
@@ -119,15 +119,18 @@ No cliente real, um id desconhecido é criado (`201`). O dublê responde `404`
 de propósito, para o teste com id errado aparecer. Mídia não cadastrada também
 dá `404` (`zap.set_media(id, bytes)` cadastra).
 
-## Lugares, Apify e LinkedIn
+## Lugares, Apify, Instagram e LinkedIn
 
 `FakeGmapsScraperClient` filtra os lugares cadastrados pelo raio e valida o
 job como o real. `FakeApifyClient` devolve itens por actor (`[]` sem
 cadastro) e falha por actor com `set_actor_error`. `FakeLinkedInClient`
-guarda posts, imagens e exclusões, e valida os URNs.
+guarda posts, imagens e exclusões, e valida os URNs. `FakeInstagramClient` roda
+o fluxo de publicação real sem esperar: `polls_until_ready=` simula vídeo
+demorado e `fail_processing_next()`, arquivo recusado
+([exemplo](instagram.md#video-demorado)).
 
 O dos lugares precisa do extra `places`
-(`uv add "tempest-integrations[places]"`), como o cliente dele. Os outros dois
+(`uv add "tempest-integrations[places]"`), como o cliente dele. Os outros
 não.
 
 ```python

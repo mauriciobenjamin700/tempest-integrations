@@ -69,6 +69,7 @@ plugins:
             - Recipes:
               - Apify: recipes/apify.md
               - Google Drive: recipes/google-drive.md
+              - Instagram: recipes/instagram.md
               - Keycloak: recipes/keycloak.md
               - LinkedIn: recipes/linkedin.md
               - Mercado Pago: recipes/mercado-pago.md
@@ -133,6 +134,7 @@ nav:
   - Receitas:
     - Apify: recipes/apify.md
     - Google Drive: recipes/google-drive.md
+    - Instagram: recipes/instagram.md
     - Keycloak: recipes/keycloak.md
     - LinkedIn: recipes/linkedin.md
     - Lugares: recipes/places.md

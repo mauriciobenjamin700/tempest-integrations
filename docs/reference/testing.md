@@ -34,6 +34,10 @@ Gerada das docstrings (em inglês). Voltar ao [índice da referência](../refere
 
 ::: tempest_integrations.testing.gmaps_scraper
 
+## `tempest_integrations.testing.instagram`
+
+::: tempest_integrations.testing.instagram
+
 ## `tempest_integrations.testing.linkedin`
 
 ::: tempest_integrations.testing.linkedin

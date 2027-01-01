@@ -73,6 +73,7 @@ dublê. `charge_order` não muda.
 | Lugares | [Google Places](recipes/places.md) | `places.google_places` | `places` |
 | Lugares | [gmaps-scraper](recipes/places.md) | `places.gmaps_scraper` | `places` |
 | Scraping | [Apify](recipes/apify.md) | `scraping.apify` | nenhum |
+| Social | [Instagram](recipes/instagram.md) | `social.instagram` | nenhum |
 | Social | [LinkedIn](recipes/linkedin.md) | `social.linkedin` | nenhum |
 | Storage | [Google Drive](recipes/google-drive.md) | `storage.google_drive` | `google-drive`, para autenticar com service account |
 

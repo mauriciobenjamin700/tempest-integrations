@@ -73,6 +73,7 @@ fake. `charge_order` does not change.
 | Places | [Google Places](recipes/places.md) | `places.google_places` | `places` |
 | Places | [gmaps-scraper](recipes/places.md) | `places.gmaps_scraper` | `places` |
 | Scraping | [Apify](recipes/apify.md) | `scraping.apify` | none |
+| Social | [Instagram](recipes/instagram.md) | `social.instagram` | none |
 | Social | [LinkedIn](recipes/linkedin.md) | `social.linkedin` | none |
 | Storage | [Google Drive](recipes/google-drive.md) | `storage.google_drive` | `google-drive`, to authenticate with a service account |
 

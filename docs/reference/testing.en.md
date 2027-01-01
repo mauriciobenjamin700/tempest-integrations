@@ -34,6 +34,10 @@ Generated from the docstrings. Back to the [reference index](../reference.md).
 
 ::: tempest_integrations.testing.gmaps_scraper
 
+## `tempest_integrations.testing.instagram`
+
+::: tempest_integrations.testing.instagram
+
 ## `tempest_integrations.testing.linkedin`
 
 ::: tempest_integrations.testing.linkedin
