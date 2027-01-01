@@ -4,8 +4,8 @@ description: "Use the fakes in tempest_integrations.testing to run and test flow
 
 # Testing with fakes
 
-`tempest_integrations.testing` ships fakes of zap, RevenueCat, Apify, LinkedIn and
-gmaps-scraper, of the payment contracts, of Mercado Pago's Orders API and of
+`tempest_integrations.testing` ships fakes of zap, RevenueCat, Apify, Instagram,
+LinkedIn and gmaps-scraper, of the payment contracts, of Mercado Pago's Orders API and of
 Keycloak. They keep state in memory and call nobody. Unlike a mock, you **steer** the fake: pay a
 charge, break the next call.
 
@@ -119,15 +119,18 @@ On the real client, an unknown id is created (`201`). The fake answers `404`
 on purpose, so a test with a wrong id shows up. Media that was not seeded also
 gives `404` (`zap.set_media(id, bytes)` seeds it).
 
-## Places, Apify and LinkedIn
+## Places, Apify, Instagram and LinkedIn
 
 `FakeGmapsScraperClient` filters seeded places by radius and validates the job
 like the real one. `FakeApifyClient` returns items per actor (`[]` when nothing
 is seeded) and fails per actor with `set_actor_error`. `FakeLinkedInClient`
-keeps posts, images and deletions, and validates URNs.
+keeps posts, images and deletions, and validates URNs. `FakeInstagramClient`
+runs the real publishing flow without waiting: `polls_until_ready=` simulates a
+slow video and `fail_processing_next()`, a refused file
+([example](instagram.md#slow-video)).
 
 The places one needs the `places` extra
-(`uv add "tempest-integrations[places]"`), as its client does. The other two
+(`uv add "tempest-integrations[places]"`), as its client does. The others
 do not.
 
 ```python

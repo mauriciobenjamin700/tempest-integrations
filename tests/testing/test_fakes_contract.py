@@ -29,12 +29,14 @@ from tempest_integrations.payment import (
 )
 from tempest_integrations.places.gmaps_scraper import GmapsScraperClient
 from tempest_integrations.scraping.apify import ApifyClient
+from tempest_integrations.social.instagram import InstagramClient
 from tempest_integrations.social.linkedin import LinkedInClient
 from tempest_integrations.subscriptions.revenuecat import RevenueCatClient
 from tempest_integrations.testing import (
     FakeApifyClient,
     FakeCardProvider,
     FakeGmapsScraperClient,
+    FakeInstagramClient,
     FakeLinkedInClient,
     FakePayoutProvider,
     FakePixProvider,
@@ -51,6 +53,7 @@ SEAMS: list[tuple[type[Any], type[Any]]] = [
     (FakeRevenueCatClient, RevenueCatClient),
     (FakeGmapsScraperClient, GmapsScraperClient),
     (FakeApifyClient, ApifyClient),
+    (FakeInstagramClient, InstagramClient),
     (FakeLinkedInClient, LinkedInClient),
     (FakeWhatsAppProvider, WhatsAppProvider),
 ]

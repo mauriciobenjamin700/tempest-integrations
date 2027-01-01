@@ -6,6 +6,20 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.7.0] — 2027-01-01
+
+### Adicionado
+
+- `social.instagram` (#5): publica foto, Reel, carrossel e Story numa conta
+  profissional. `InstagramClient` espera o Instagram processar a mídia e, se o
+  prazo acabar, devolve o `container_id` para retomar. `InstagramOAuthClient` faz
+  o Instagram Login e renova o token de 60 dias; o token e o segredo do app, que
+  esses endpoints exigem na URL, saem mascarados no log do `httpx`
+  (`tests/integrations/social/test_instagram.py`).
+- `errors`: `InstagramApiError` e as subclasses `Unauthorized`, `Forbidden`,
+  `RateLimit` e `MediaProcessing`, sem o texto da Meta, que pode citar o token.
+- `testing`: `FakeInstagramClient` e `PublishedInstagramMedia`.
+
 ## [0.6.0] — 2026-12-30
 
 ### Adicionado

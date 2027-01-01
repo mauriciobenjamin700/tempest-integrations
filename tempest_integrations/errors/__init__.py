@@ -23,6 +23,21 @@ from tempest_common.storage.errors import (
 from tempest_integrations.errors._common import (
     integration_disabled as integration_disabled,
 )
+from tempest_integrations.errors._instagram import (
+    InstagramApiError as InstagramApiError,
+)
+from tempest_integrations.errors._instagram import (
+    InstagramForbiddenError as InstagramForbiddenError,
+)
+from tempest_integrations.errors._instagram import (
+    InstagramMediaProcessingError as InstagramMediaProcessingError,
+)
+from tempest_integrations.errors._instagram import (
+    InstagramRateLimitError as InstagramRateLimitError,
+)
+from tempest_integrations.errors._instagram import (
+    InstagramUnauthorizedError as InstagramUnauthorizedError,
+)
 from tempest_integrations.errors._payment import (
     PayoutRejectedError as PayoutRejectedError,
 )
@@ -111,6 +126,11 @@ __all__: list[str] = [
     "GoogleDriveAuthRevokedError",
     "GoogleDriveError",
     "GooglePlacesError",
+    "InstagramApiError",
+    "InstagramForbiddenError",
+    "InstagramMediaProcessingError",
+    "InstagramRateLimitError",
+    "InstagramUnauthorizedError",
     "IntegrationDisabledError",
     "LinkedInApiError",
     "LinkedInForbiddenError",
