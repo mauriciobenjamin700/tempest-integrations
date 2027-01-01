@@ -380,6 +380,8 @@
       
         
       
+        
+      
     
     
     
@@ -468,6 +470,34 @@
     
   
     Google Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instagram
   
 
     
@@ -794,10 +824,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#places-apify-and-linkedin" class="md-nav__link">
+  <a href="#places-apify-instagram-and-linkedin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Places, Apify and LinkedIn
+        Places, Apify, Instagram and LinkedIn
       
     </span>
   </a>
@@ -1376,10 +1406,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#places-apify-and-linkedin" class="md-nav__link">
+  <a href="#places-apify-instagram-and-linkedin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Places, Apify and LinkedIn
+        Places, Apify, Instagram and LinkedIn
       
     </span>
   </a>
@@ -1440,8 +1470,8 @@
 
 
 <h1 id="testing-with-fakes">Testing with fakes<a class="headerlink" href="#testing-with-fakes" title="Permanent link">&para;</a></h1>
-<p><code>tempest_integrations.testing</code> ships fakes of zap, RevenueCat, Apify, LinkedIn and
-gmaps-scraper, of the payment contracts, of Mercado Pago's Orders API and of
+<p><code>tempest_integrations.testing</code> ships fakes of zap, RevenueCat, Apify, Instagram,
+LinkedIn and gmaps-scraper, of the payment contracts, of Mercado Pago's Orders API and of
 Keycloak. They keep state in memory and call nobody. Unlike a mock, you <strong>steer</strong> the fake: pay a
 charge, break the next call.</p>
 <p>Stripe, <code>OpenPixClient</code>, Google Places, Google Drive and the zap WebSocket have no
@@ -1541,13 +1571,16 @@ other exception for "I do not know whether it did".</p>
 <p>On the real client, an unknown id is created (<code>201</code>). The fake answers <code>404</code>
 on purpose, so a test with a wrong id shows up. Media that was not seeded also
 gives <code>404</code> (<code>zap.set_media(id, bytes)</code> seeds it).</p>
-<h2 id="places-apify-and-linkedin">Places, Apify and LinkedIn<a class="headerlink" href="#places-apify-and-linkedin" title="Permanent link">&para;</a></h2>
+<h2 id="places-apify-instagram-and-linkedin">Places, Apify, Instagram and LinkedIn<a class="headerlink" href="#places-apify-instagram-and-linkedin" title="Permanent link">&para;</a></h2>
 <p><code>FakeGmapsScraperClient</code> filters seeded places by radius and validates the job
 like the real one. <code>FakeApifyClient</code> returns items per actor (<code>[]</code> when nothing
 is seeded) and fails per actor with <code>set_actor_error</code>. <code>FakeLinkedInClient</code>
-keeps posts, images and deletions, and validates URNs.</p>
+keeps posts, images and deletions, and validates URNs. <code>FakeInstagramClient</code>
+runs the real publishing flow without waiting: <code>polls_until_ready=</code> simulates a
+slow video and <code>fail_processing_next()</code>, a refused file
+(<a href="../instagram/#slow-video">example</a>).</p>
 <p>The places one needs the <code>places</code> extra
-(<code>uv add "tempest-integrations[places]"</code>), as its client does. The other two
+(<code>uv add "tempest-integrations[places]"</code>), as its client does. The others
 do not.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>

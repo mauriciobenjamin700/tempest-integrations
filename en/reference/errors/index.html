@@ -378,6 +378,8 @@
       
         
       
+        
+      
     
     
     
@@ -466,6 +468,34 @@
     
   
     Google Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/instagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instagram
   
 
     
@@ -998,6 +1028,78 @@
     <span class="md-ellipsis">
       
         tempest_integrations.errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramApiError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramApiError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="InstagramApiError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramApiError.build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramForbiddenError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramForbiddenError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramMediaProcessingError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramMediaProcessingError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramRateLimitError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramRateLimitError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramUnauthorizedError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramUnauthorizedError
       
     </span>
   </a>
@@ -1958,6 +2060,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramApiError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramApiError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="InstagramApiError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramApiError.build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramForbiddenError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramForbiddenError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramMediaProcessingError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramMediaProcessingError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramRateLimitError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramRateLimitError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_integrations.errors.InstagramUnauthorizedError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InstagramUnauthorizedError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tempest_integrations.errors.PayoutRejectedError" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2668,6 +2842,529 @@ instead, while <code>except GooglePlacesError</code> keeps catching it.</p>
 
 
 
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.errors.InstagramApiError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InstagramApiError</span>
+
+
+<a href="#tempest_integrations.errors.InstagramApiError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="UpstreamError (tempest_integrations.errors._upstream.UpstreamError)" href="#tempest_integrations.errors.UpstreamError">UpstreamError</a></code></p>
+
+
+
+        <p>Raised when Instagram's API or OAuth endpoint refuses a call.</p>
+<p>The text Meta writes is not copied: some of its messages quote the access
+token. <code>details</code> keeps the numbers that identify the problem in Meta's
+documentation and support.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.errors.InstagramApiError.error_code">error_code</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meta's <code>error.code</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.errors.InstagramApiError.error_subcode">error_subcode</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meta's <code>error.error_subcode</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.errors.InstagramApiError.fbtrace_id">fbtrace_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identifier Meta's support asks for.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.errors.InstagramApiError.retry_after">retry_after</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Seconds until the limit ends, when Meta
+informs it.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_integrations.errors.InstagramApiError.container_id">container_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The media container involved, when there is
+one. After a failed publication, its status tells whether the
+post went out.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tempest_integrations.errors.InstagramApiError.build" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#tempest_integrations.errors.InstagramApiError.build" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">build</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">upstream_status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">error_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">error_subcode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">fbtrace_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">retry_after</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">container_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the error to raise.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>upstream_status</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Instagram's HTTP status, or <code>None</code>
+when no response arrived.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>reason</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Machine-readable classification.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>error_code</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meta's <code>error.code</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>error_subcode</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meta's <code>error.error_subcode</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fbtrace_id</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meta's trace identifier.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>retry_after</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Seconds until the limit ends.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>container_id</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The media container involved.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>message</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Human-readable override.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>Self</code></td>            <td>
+                  <code><span title="typing.Self">Self</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The error, or its registered subclass.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.errors.InstagramForbiddenError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InstagramForbiddenError</span>
+
+
+<a href="#tempest_integrations.errors.InstagramForbiddenError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="InstagramApiError (tempest_integrations.errors._instagram.InstagramApiError)" href="#tempest_integrations.errors.InstagramApiError">InstagramApiError</a></code></p>
+
+
+
+        <p>Raised when the token lacks a permission or the account is restricted.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.errors.InstagramMediaProcessingError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InstagramMediaProcessingError</span>
+
+
+<a href="#tempest_integrations.errors.InstagramMediaProcessingError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="InstagramApiError (tempest_integrations.errors._instagram.InstagramApiError)" href="#tempest_integrations.errors.InstagramApiError">InstagramApiError</a></code></p>
+
+
+
+        <p>Raised when Instagram cannot fetch or process the media.</p>
+<p><code>details["reason"]</code> tells a refused file from a slow one: with
+<code>"processing_timeout"</code> the container may still finish, and waiting on
+<code>container_id</code> again resumes it.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.errors.InstagramRateLimitError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InstagramRateLimitError</span>
+
+
+<a href="#tempest_integrations.errors.InstagramRateLimitError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="InstagramApiError (tempest_integrations.errors._instagram.InstagramApiError)" href="#tempest_integrations.errors.InstagramApiError">InstagramApiError</a></code></p>
+
+
+
+        <p>Raised on a call limit or on the 24-hour publishing limit (<code>503</code>).</p>
+<p><code>details["reason"]</code> is <code>"publishing_limit"</code> for the second one.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tempest_integrations.errors.InstagramUnauthorizedError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InstagramUnauthorizedError</span>
+
+
+<a href="#tempest_integrations.errors.InstagramUnauthorizedError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="InstagramApiError (tempest_integrations.errors._instagram.InstagramApiError)" href="#tempest_integrations.errors.InstagramApiError">InstagramApiError</a></code></p>
+
+
+
+        <p>Raised when the access token is invalid, revoked or expired.</p>
+<p>Keeps <code>status_code = 502</code> rather than <code>401</code> so an expired Instagram
+token is not mistaken by the end user's client for their own session
+expiring.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-class">
 

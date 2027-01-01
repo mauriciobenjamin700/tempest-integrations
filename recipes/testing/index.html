@@ -378,6 +378,8 @@
       
         
       
+        
+      
     
     
     
@@ -466,6 +468,34 @@
     
   
     Google Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instagram
   
 
     
@@ -792,10 +822,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#lugares-apify-e-linkedin" class="md-nav__link">
+  <a href="#lugares-apify-instagram-e-linkedin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lugares, Apify e LinkedIn
+        Lugares, Apify, Instagram e LinkedIn
       
     </span>
   </a>
@@ -1374,10 +1404,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#lugares-apify-e-linkedin" class="md-nav__link">
+  <a href="#lugares-apify-instagram-e-linkedin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lugares, Apify e LinkedIn
+        Lugares, Apify, Instagram e LinkedIn
       
     </span>
   </a>
@@ -1438,8 +1468,8 @@
 
 
 <h1 id="testes-com-dubles">Testes com dublês<a class="headerlink" href="#testes-com-dubles" title="Permanent link">&para;</a></h1>
-<p><code>tempest_integrations.testing</code> traz dublês de zap, RevenueCat, Apify, LinkedIn e
-gmaps-scraper, dos contratos de pagamento, da Orders API do Mercado Pago e do
+<p><code>tempest_integrations.testing</code> traz dublês de zap, RevenueCat, Apify, Instagram,
+LinkedIn e gmaps-scraper, dos contratos de pagamento, da Orders API do Mercado Pago e do
 Keycloak. Eles guardam estado em memória e não chamam ninguém. Diferente de um mock, você
 <strong>conduz</strong> o dublê: paga uma cobrança, derruba a próxima chamada.</p>
 <p>Stripe, <code>OpenPixClient</code>, Google Places, Google Drive e o WebSocket do zap não têm
@@ -1539,13 +1569,16 @@ exceção para "não sei se saiu".</p>
 <p>No cliente real, um id desconhecido é criado (<code>201</code>). O dublê responde <code>404</code>
 de propósito, para o teste com id errado aparecer. Mídia não cadastrada também
 dá <code>404</code> (<code>zap.set_media(id, bytes)</code> cadastra).</p>
-<h2 id="lugares-apify-e-linkedin">Lugares, Apify e LinkedIn<a class="headerlink" href="#lugares-apify-e-linkedin" title="Permanent link">&para;</a></h2>
+<h2 id="lugares-apify-instagram-e-linkedin">Lugares, Apify, Instagram e LinkedIn<a class="headerlink" href="#lugares-apify-instagram-e-linkedin" title="Permanent link">&para;</a></h2>
 <p><code>FakeGmapsScraperClient</code> filtra os lugares cadastrados pelo raio e valida o
 job como o real. <code>FakeApifyClient</code> devolve itens por actor (<code>[]</code> sem
 cadastro) e falha por actor com <code>set_actor_error</code>. <code>FakeLinkedInClient</code>
-guarda posts, imagens e exclusões, e valida os URNs.</p>
+guarda posts, imagens e exclusões, e valida os URNs. <code>FakeInstagramClient</code> roda
+o fluxo de publicação real sem esperar: <code>polls_until_ready=</code> simula vídeo
+demorado e <code>fail_processing_next()</code>, arquivo recusado
+(<a href="../instagram/#video-demorado">exemplo</a>).</p>
 <p>O dos lugares precisa do extra <code>places</code>
-(<code>uv add "tempest-integrations[places]"</code>), como o cliente dele. Os outros dois
+(<code>uv add "tempest-integrations[places]"</code>), como o cliente dele. Os outros
 não.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
